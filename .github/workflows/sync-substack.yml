@@ -1,0 +1,46 @@
+name: Sync Substack archive
+
+# Copies new newsletter issues from Substack into src/content/writing and
+# commits them, which triggers the normal site deploy.
+on:
+  schedule:
+    - cron: '17 14 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-substack
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Sync
+        id: sync
+        run: node scripts/sync-substack.mjs
+        continue-on-error: true
+      - name: Commit new issues
+        run: |
+          git add src/content/writing public/writing
+          if git diff --cached --quiet; then
+            echo "Nothing new."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Sync newsletter archive from Substack"
+            git push
+          fi
+      - name: Report sync problems
+        if: steps.sync.outcome == 'failure'
+        run: |
+          echo "The sync finished with errors. See the Sync step log."
+          exit 1
