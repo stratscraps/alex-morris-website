@@ -9,6 +9,11 @@
         {
           "label": "Strat Scraps on Substack",
           "url": "https://stratscraps.substack.com/"
+        },
+        {
+          "label": "The full archive",
+          "url": "/writing/",
+          "description": "Every free issue since 2020, searchable, hosted here as well as on Substack."
         }
       ]
     },

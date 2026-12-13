@@ -1,0 +1,270 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getIssues, issuePath, formatDate, SUBSTACK_URL } from '../../lib/writing';
+
+const issues = await getIssues();
+const years = [...new Set(issues.map((i) => i.data.date.getUTCFullYear()))];
+const first = issues[issues.length - 1];
+const description = `Every free issue of STRAT_SCRAPS since ${first ? first.data.date.getUTCFullYear() : 2020}, kept here as well as on Substack.`;
+---
+
+<Layout
+  title="STRAT_SCRAPS Archive - Alex Morris"
+  theme="dark"
+  description={description}
+  canonical="/writing/"
+>
+  <a href="/public-works" class="back-nav" style="color: #666;">&larr; Public Works</a>
+
+  <main class="archive">
+    <header class="archive-header">
+      <a href="/"><img src="/logo-light.svg" alt="Strat Scraps" class="archive-logo" /></a>
+      <p class="nav-text" style="color: #666; margin-bottom: 1rem;">Newsletter · {issues.length} issues</p>
+      <h1 class="heading-primary">STRAT_SCRAPS ARCHIVE</h1>
+      <p class="archive-description">
+        {description}
+        <a href={SUBSTACK_URL} target="_blank" rel="noopener noreferrer">Subscribe on Substack&nbsp;&nearr;</a>
+      </p>
+    </header>
+
+    <div class="archive-search">
+      <label for="q" class="nav-text">Search the archive</label>
+      <input id="q" type="search" placeholder="title, tag, or any phrase" autocomplete="off" spellcheck="false" />
+      <p class="archive-count nav-text" id="count" aria-live="polite"></p>
+    </div>
+
+    {years.map((year) => (
+      <section class="archive-year" data-year>
+        <h2 class="section-title">{year}</h2>
+        <ul class="archive-list">
+          {issues.filter((i) => i.data.date.getUTCFullYear() === year).map((issue) => (
+            <li
+              data-slug={issue.slug}
+              data-meta={`${issue.data.title} ${issue.data.subtitle} ${issue.data.tags.join(' ')}`.toLowerCase()}
+            >
+              <a href={issuePath(issue)}>
+                <time datetime={issue.data.date.toISOString()}>{formatDate(issue.data.date)}</time>
+                <span class="archive-title">{issue.data.title}</span>
+                {issue.data.subtitle && <span class="archive-subtitle">{issue.data.subtitle}</span>}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+
+    <p class="archive-empty" id="empty" hidden>Nothing in the archive matches that.</p>
+
+    <footer class="archive-footer nav-text">
+      <a href="/writing/rss.xml">RSS</a>
+      <a href={SUBSTACK_URL} target="_blank" rel="noopener noreferrer">Substack</a>
+      <a href="mailto:alex@stratscraps.com">Contact</a>
+    </footer>
+  </main>
+
+  <script is:inline>
+    (function () {
+      var input = document.getElementById('q');
+      var count = document.getElementById('count');
+      var empty = document.getElementById('empty');
+      var rows = Array.prototype.slice.call(document.querySelectorAll('.archive-list li'));
+      var sections = Array.prototype.slice.call(document.querySelectorAll('[data-year]'));
+      var bodies = null;
+      var loading = false;
+
+      // Full text is fetched once, the first time someone types.
+      function loadBodies() {
+        if (bodies || loading) return;
+        loading = true;
+        fetch('/writing/search.json')
+          .then(function (r) { return r.json(); })
+          .then(function (data) { bodies = data; apply(); })
+          .catch(function () { loading = false; });
+      }
+
+      function apply() {
+        var terms = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+        var shown = 0;
+        rows.forEach(function (row) {
+          var hay = row.getAttribute('data-meta') + ' ' + ((bodies && bodies[row.getAttribute('data-slug')]) || '');
+          var hit = terms.every(function (t) { return hay.indexOf(t) !== -1; });
+          row.hidden = !hit;
+          if (hit) shown++;
+        });
+        sections.forEach(function (s) {
+          s.hidden = !s.querySelector('li:not([hidden])');
+        });
+        empty.hidden = shown !== 0;
+        count.textContent = terms.length ? shown + (shown === 1 ? ' issue' : ' issues') + (bodies ? '' : ' (titles only, loading full text)') : '';
+        var url = new URL(window.location.href);
+        if (input.value) url.searchParams.set('q', input.value); else url.searchParams.delete('q');
+        history.replaceState(null, '', url);
+      }
+
+      input.addEventListener('input', function () { loadBodies(); apply(); });
+      var initial = new URLSearchParams(window.location.search).get('q');
+      if (initial) { input.value = initial; loadBodies(); apply(); }
+    })();
+  </script>
+</Layout>
+
+<style>
+  /* The site-wide back link is fixed; here it scrolls away so it never covers the text. */
+  .back-nav {
+    position: absolute;
+  }
+
+  .archive {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 5rem 2rem 6rem;
+  }
+
+  .archive-header {
+    text-align: center;
+    padding-bottom: 3rem;
+  }
+
+  .archive-logo {
+    width: 50px;
+    height: auto;
+    margin-bottom: 2.5rem;
+  }
+
+  .archive-description {
+    color: #888;
+    max-width: 500px;
+    margin: 1rem auto 0;
+    line-height: 1.6;
+    font-size: 14px;
+  }
+
+  .archive-description a {
+    color: var(--color-accent);
+    white-space: nowrap;
+  }
+
+  .archive-search {
+    margin-bottom: 3rem;
+  }
+
+  .archive-search label {
+    display: block;
+    color: #666;
+    margin-bottom: 0.75rem;
+  }
+
+  .archive-search input {
+    width: 100%;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid #444;
+    color: var(--color-white);
+    font: inherit;
+    font-size: 16px;
+    padding: 0.6rem 0;
+    border-radius: 0;
+    outline: none;
+  }
+
+  .archive-search input:focus-visible {
+    border-color: var(--color-accent);
+  }
+
+  .archive-search input::placeholder {
+    color: #555;
+  }
+
+  .archive-count {
+    color: #666;
+    margin-top: 0.75rem;
+    min-height: 1em;
+  }
+
+  .archive-year {
+    margin-bottom: 3rem;
+  }
+
+  .archive-year .section-title {
+    margin-bottom: 1rem;
+  }
+
+  .archive-list {
+    list-style: none;
+  }
+
+  .archive-list li {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .archive-list a {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    column-gap: 1.5rem;
+    padding: 0.9rem 0;
+  }
+
+  .archive-list time {
+    grid-row: span 2;
+    font-size: 12px;
+    color: #666;
+    padding-top: 0.25rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .archive-title {
+    font-size: 16px;
+    overflow-wrap: anywhere;
+  }
+
+  .archive-subtitle {
+    grid-column: 2;
+    font-size: 13px;
+    color: #888;
+    line-height: 1.5;
+    margin-top: 0.2rem;
+    overflow-wrap: anywhere;
+  }
+
+  .archive-list a:hover .archive-title,
+  .archive-list a:focus-visible .archive-title {
+    color: var(--color-accent);
+  }
+
+  .archive-empty {
+    color: #888;
+    text-align: center;
+    padding: 3rem 0;
+  }
+
+  .archive-footer {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    color: #666;
+    padding-top: 2rem;
+  }
+
+  .archive-footer a:hover {
+    color: var(--color-white);
+  }
+
+  @media (max-width: 600px) {
+    .archive {
+      padding: 5rem 1rem 4rem;
+    }
+
+    .archive-list a {
+      grid-template-columns: 1fr;
+    }
+
+    .archive-list time {
+      grid-row: auto;
+      padding: 0 0 0.25rem;
+    }
+
+    .archive-subtitle {
+      grid-column: 1;
+    }
+  }
+</style>

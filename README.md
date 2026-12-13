@@ -136,3 +136,39 @@ alex-morris-website/
 4. Vercel deploys automatically
 
 Built with [Astro](https://astro.build) • Deployed on [Vercel](https://vercel.com)
+
+---
+
+## Newsletter Archive (`/writing`)
+
+Every free STRAT_SCRAPS issue is mirrored from Substack into this repo, so the
+archive keeps working whatever happens to Substack.
+
+- `src/content/writing/<slug>.md` holds one issue per file (Markdown plus front matter).
+- `public/writing/img/<slug>/` holds that issue's images, saved at the size Substack displays them.
+- `src/pages/writing/` renders the index, the issue pages, the RSS feed and the search index.
+
+### Keeping it in sync
+
+`.github/workflows/sync-substack.yml` runs once a day. It copies any new issue,
+re-checks the five newest for edits, and commits the result, which triggers the
+normal deploy. It can also be started by hand from the Actions tab.
+
+To run it yourself:
+
+```bash
+npm run sync            # new issues, plus a re-check of the newest five
+npm run sync -- --all   # re-convert every issue
+npm run sync -- --files # also copy attached files (PDFs etc.) into public/writing/files
+npm run build && npm run verify
+```
+
+`npm run verify` checks the built site: every issue has a page, every image is
+served from this site, no archive link is broken, and no page is shorter than
+Substack's own word count.
+
+### What is not mirrored
+
+- Paid issues. This repo is public, so they are skipped.
+- Attached files, unless `--files` is passed. Their links still point at Substack.
+- Polls and subscribe/share buttons, which only work on Substack.
