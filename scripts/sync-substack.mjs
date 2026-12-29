@@ -26,6 +26,8 @@ const PUB_HOST = new URL(PUB).host;
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CONTENT_DIR = path.join(ROOT, 'src/content/writing');
 const PUBLIC_DIR = path.join(ROOT, 'public');
+const POPULAR_FILE = path.join(ROOT, 'src/data/writing-popular.json');
+const POPULAR_COUNT = 6;
 const IMG_BASE = '/writing/img';
 const FILE_BASE = '/writing/files';
 const RECHECK_NEWEST = 5;
@@ -462,6 +464,14 @@ async function main() {
     if (await writePost(p, slugs, counters, notes)) written++;
     if ((i + 1) % 20 === 0) console.log(`  ${i + 1}/${todo.length} checked`);
   }
+
+  // The most-liked issues, for the "start here" list. Only the slugs are stored, so the
+  // file (and the site) changes when the line-up changes, not on every new like.
+  const popular = [...free]
+    .sort((a, b) => (b.reaction_count || 0) - (a.reaction_count || 0) || b.post_date.localeCompare(a.post_date))
+    .slice(0, POPULAR_COUNT)
+    .map((p) => p.slug);
+  await fs.writeFile(POPULAR_FILE, `${JSON.stringify(popular, null, 2)}\n`);
 
   console.log(`Archive lists ${listing.length} posts: ${free.length} free, ${paid.length} paid (skipped).`);
   console.log(`Checked ${todo.length}, wrote ${written}. Assets downloaded: ${counters.downloaded} (${(counters.bytes / 1e6).toFixed(1)} MB), failed: ${counters.failed}.`);

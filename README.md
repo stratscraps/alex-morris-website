@@ -148,6 +148,17 @@ archive keeps working whatever happens to Substack.
 - `public/writing/img/<slug>/` holds that issue's images, saved at the size Substack displays them.
 - `src/pages/writing/` renders the index, the issue pages, the RSS feed and the search index.
 
+### How visitors find things
+
+- **Start here** lists the six most-liked issues. The daily sync keeps
+  `src/data/writing-popular.json` current.
+- **Browse by theme** comes from `src/data/writing-themes.json`, a copy of the themes and
+  pieces on stratscraps.net. It is edited by hand: the sync does not sort new issues into
+  themes. `slug` is the issue; `start` is the piece's opening words, copied exactly, so
+  the link can scroll to them.
+- **All issues** leads with each issue's subtitle, because the titles are nearly identical.
+- **Search** covers the full text, or jumps to an issue by number ("43", "v43").
+
 ### Keeping it in sync
 
 `.github/workflows/sync-substack.yml` runs once a day. It copies any new issue,

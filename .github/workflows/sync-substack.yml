@@ -30,7 +30,7 @@ jobs:
         continue-on-error: true
       - name: Commit new issues
         run: |
-          git add src/content/writing public/writing
+          git add src/content/writing public/writing src/data/writing-popular.json
           if git diff --cached --quiet; then
             echo "Nothing new."
           else

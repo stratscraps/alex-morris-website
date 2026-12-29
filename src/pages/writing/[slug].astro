@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import { getIssues, issuePath, formatDate, SUBSTACK_URL } from '../../lib/writing';
+import WritingNav from '../../components/WritingNav.astro';
+import { getIssues, issuePath, piecePath, headline, label, themesFor, formatDate, SUBSTACK_URL } from '../../lib/writing';
 
 export async function getStaticPaths() {
   const issues = await getIssues();
@@ -13,21 +14,24 @@ export async function getStaticPaths() {
 const { issue, newer, older } = Astro.props;
 const { Content } = await issue.render();
 const { title, subtitle, date, description, cover, tags, substackUrl } = issue.data;
+const related = themesFor(issue);
+const name = headline(issue);
+const pageTitle = name === title.trim() ? `${title.trim()} - STRAT_SCRAPS` : `${name} - ${title.trim()}`;
 ---
 
 <Layout
-  title={`${title} - STRAT_SCRAPS`}
+  title={pageTitle}
   theme="dark"
   description={description || subtitle || title}
   canonical={issuePath(issue)}
   image={cover}
   article={{ published: date.toISOString() }}
 >
-  <a href="/writing/" class="back-nav" style="color: #666;">&larr; Archive</a>
+  <WritingNav />
 
-  <main class="issue">
+  <main class="issue" id="main">
     <header class="issue-header">
-      <p class="nav-text issue-meta">
+      <p class="issue-meta">
         <time datetime={date.toISOString()}>{formatDate(date)}</time>
         <span aria-hidden="true">·</span>
         <a href={substackUrl} target="_blank" rel="noopener noreferrer">On Substack&nbsp;&nearr;</a>
@@ -41,8 +45,36 @@ const { title, subtitle, date, description, cover, tags, substackUrl } = issue.d
     </article>
 
     <footer class="issue-footer">
+      <nav class="issue-nav" aria-label="Next and previous issues">
+        {older ? (
+          <a href={issuePath(older)} rel="prev">
+            <span class="issue-nav-dir">&larr; Older</span>
+            <span class="issue-nav-title">{headline(older)}</span>
+            <span class="issue-nav-label">{label(older)}</span>
+          </a>
+        ) : <span />}
+        {newer ? (
+          <a href={issuePath(newer)} rel="next" class="issue-nav-newer">
+            <span class="issue-nav-dir">Newer &rarr;</span>
+            <span class="issue-nav-title">{headline(newer)}</span>
+            <span class="issue-nav-label">{label(newer)}</span>
+          </a>
+        ) : <span />}
+      </nav>
+
+      {related.map(({ theme, more }) => (
+        <section class="issue-related">
+          <h2>More on {theme.title}</h2>
+          <ul>
+            {more.map((piece) => <li><a href={piecePath(piece.issues[0])}>{piece.title}</a></li>)}
+          </ul>
+          <a href={`/writing/#theme-${theme.slug}`} class="issue-related-all">All {theme.pieces.length} pieces</a>
+        </section>
+      ))}
+
       {tags.length > 0 && (
-        <p class="issue-tags nav-text">
+        <p class="issue-tags">
+          <span>Tagged</span>
           {tags.map((tag) => <a href={`/writing/?q=${encodeURIComponent(tag)}`}>{tag}</a>)}
         </p>
       )}
@@ -51,46 +83,33 @@ const { title, subtitle, date, description, cover, tags, substackUrl } = issue.d
         STRAT_SCRAPS goes out by email.
         <a href={SUBSTACK_URL} target="_blank" rel="noopener noreferrer">Subscribe on Substack&nbsp;&nearr;</a>
       </p>
-
-      <nav class="issue-nav" aria-label="More issues">
-        {older ? (
-          <a href={issuePath(older)} class="issue-nav-older">
-            <span class="nav-text">&larr; Older</span>
-            <span>{older.data.title}</span>
-          </a>
-        ) : <span />}
-        {newer ? (
-          <a href={issuePath(newer)} class="issue-nav-newer">
-            <span class="nav-text">Newer &rarr;</span>
-            <span>{newer.data.title}</span>
-          </a>
-        ) : <span />}
-      </nav>
+      <p class="issue-subscribe"><a href="/writing/">Browse the whole archive</a></p>
     </footer>
   </main>
 </Layout>
 
 <style>
-  /* The site-wide back link is fixed; here it scrolls away so it never covers the text. */
-  .back-nav {
-    position: absolute;
-  }
-
   .issue {
     max-width: 720px;
     margin: 0 auto;
-    padding: 6rem 2rem 6rem;
+    padding: 2.5rem 2rem 4rem;
   }
 
   .issue-header {
     margin-bottom: 3rem;
   }
 
+  .issue a:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
   .issue-meta {
-    color: #666;
+    color: #a3a3a3;
     display: flex;
     gap: 0.75rem;
     flex-wrap: wrap;
+    font-size: 13px;
     margin-bottom: 1.25rem;
   }
 
@@ -107,8 +126,8 @@ const { title, subtitle, date, description, cover, tags, substackUrl } = issue.d
   }
 
   .issue-subtitle {
-    color: #999;
-    font-size: 16px;
+    color: #c4c4c4;
+    font-size: 18px;
     line-height: 1.6;
     margin-top: 1rem;
     overflow-wrap: anywhere;
@@ -120,60 +139,101 @@ const { title, subtitle, date, description, cover, tags, substackUrl } = issue.d
     border-top: 1px solid rgba(255, 255, 255, 0.12);
   }
 
-  .issue-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1.25rem;
-    color: #666;
-    margin-bottom: 2rem;
-  }
-
-  .issue-tags a:hover {
-    color: var(--color-accent);
-  }
-
-  .issue-subscribe {
-    color: #999;
-    font-size: 14px;
-    line-height: 1.6;
-    margin-bottom: 3rem;
-  }
-
-  .issue-subscribe a {
-    color: var(--color-accent);
-    white-space: nowrap;
-  }
-
   .issue-nav {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 2rem;
-    font-size: 14px;
     line-height: 1.5;
+    margin-bottom: 3rem;
   }
 
   .issue-nav a {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 0.3rem;
     overflow-wrap: anywhere;
   }
 
-  .issue-nav .nav-text {
-    color: #666;
+  .issue-nav-dir {
+    font-size: 13px;
+    color: var(--color-accent);
+  }
+
+  .issue-nav-title {
+    font-size: 15px;
+  }
+
+  .issue-nav-label {
+    font-size: 12px;
+    color: #a3a3a3;
   }
 
   .issue-nav-newer {
     text-align: right;
   }
 
-  .issue-nav a:hover span:last-child {
+  .issue-nav a:hover .issue-nav-title,
+  .issue-related li a:hover,
+  .issue-tags a:hover {
+    color: var(--color-accent);
+  }
+
+  .issue-related {
+    margin-bottom: 2.5rem;
+  }
+
+  .issue-related h2 {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.4;
+    margin-bottom: 0.5rem;
+  }
+
+  .issue-related ul {
+    list-style: none;
+  }
+
+  .issue-related li a {
+    display: block;
+    padding: 0.45rem 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #d6d6d6;
+  }
+
+  .issue-related-all {
+    display: inline-block;
+    padding: 0.45rem 0;
+    font-size: 14px;
+    color: var(--color-accent);
+  }
+
+  .issue-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.25rem;
+    font-size: 13px;
+    margin-bottom: 1.5rem;
+  }
+
+  .issue-tags span {
+    color: #a3a3a3;
+  }
+
+  .issue-subscribe {
+    color: #c4c4c4;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 0.75rem;
+  }
+
+  .issue-subscribe a {
     color: var(--color-accent);
   }
 
   @media (max-width: 600px) {
     .issue {
-      padding: 5rem 1rem 4rem;
+      padding: 1.5rem 1rem 3rem;
     }
 
     .issue-header h1 {
@@ -183,6 +243,12 @@ const { title, subtitle, date, description, cover, tags, substackUrl } = issue.d
 </style>
 
 <style is:global>
+  /* Where a theme or search link lands. */
+  ::target-text {
+    background: #2f6b4d;
+    color: #fff;
+  }
+
   /* Issue body. The markdown is rendered outside Astro's scoping, so these are global. */
   .prose {
     font-size: 15px;
@@ -275,7 +341,7 @@ const { title, subtitle, date, description, cover, tags, substackUrl } = issue.d
   .prose .gallery-caption {
     font-size: 12px;
     line-height: 1.6;
-    color: #888;
+    color: #a8a8a8;
     margin-top: 0.75rem;
     text-align: center;
   }
@@ -340,7 +406,7 @@ const { title, subtitle, date, description, cover, tags, substackUrl } = issue.d
     font-size: 10px;
     text-transform: uppercase;
     letter-spacing: 0.2em;
-    color: #666;
+    color: #a3a3a3;
     font-weight: 400;
     margin: 0 0 1rem;
   }
