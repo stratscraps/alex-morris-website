@@ -19,28 +19,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - name: Sync
-        id: sync
-        run: node scripts/sync-substack.mjs
-        continue-on-error: true
-      - name: Commit new issues
+      - name: Probe
         run: |
-          git add src/content/writing public/writing src/data/writing-popular.json
-          if git diff --cached --quiet; then
-            echo "Nothing new."
-          else
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit -m "Sync newsletter archive from Substack"
-            git push
-          fi
-      - name: Report sync problems
-        if: steps.sync.outcome == 'failure'
-        run: |
-          echo "The sync finished with errors. See the Sync step log."
-          exit 1
+          for u in https://stratscraps.substack.com/feed "https://stratscraps.substack.com/api/v1/archive?sort=new&limit=1" https://stratscraps.substack.com/api/v1/posts/stratscraps_v140 https://stratscraps.substack.com/p/stratscraps_v140 https://stratscraps.substack.com/sitemap.xml; do
+            curl -sSL -m 20 -A "stratscraps-archive-sync" -o out -w "%{http_code} %{size_download} %{content_type} $u\n" "$u"; head -c 160 out | tr '\n' ' '; echo; done
+          img=$(grep -rhoE 'https://substackcdn.com/[^ "<)]+' public/writing src/content/writing | head -1 || true); echo "img $img"
+          curl -sSL -m 20 -o out -w "%{http_code} %{size_download} %{content_type} cdn\n" "https://substackcdn.com/image/fetch/w_200,c_limit,f_webp/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F4c523bf8-dead-4499-aa64-1bde5dfa2f01_893x1157.jpeg" || true
