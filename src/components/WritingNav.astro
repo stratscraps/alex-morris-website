@@ -1,0 +1,87 @@
+---
+import { SUBSTACK_URL } from '../lib/writing';
+
+const { current = '' } = Astro.props;
+---
+
+<a href="#main" class="skip-link">Skip to content</a>
+<nav class="writing-nav" aria-label="Newsletter archive">
+  <a href="/" class="writing-nav-logo"><img src="/logo-light.svg" alt="Strat Scraps home" width="44" height="44" /></a>
+  <div class="writing-nav-links">
+    <a href="/writing/" aria-current={current === 'archive' ? 'page' : undefined}>Archive</a>
+    <a href="/writing/random/" rel="nofollow">Random</a>
+    <a href="/public-works/" class="writing-nav-wide">Public Works</a>
+    <a href={SUBSTACK_URL} target="_blank" rel="noopener noreferrer" class="writing-nav-cta">Subscribe&nbsp;&nearr;</a>
+  </div>
+</nav>
+
+<style>
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    z-index: 200;
+    background: var(--color-accent);
+    color: #000;
+    padding: 0.75rem 1rem;
+    font-size: 13px;
+  }
+
+  .skip-link:focus {
+    left: 1rem;
+    top: 1rem;
+  }
+
+  .writing-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 1rem 2rem;
+  }
+
+  .writing-nav-logo img {
+    display: block;
+  }
+
+  .writing-nav-links {
+    display: flex;
+    gap: 1.5rem;
+    font-size: 13px;
+    color: #b5b5b5;
+  }
+
+  .writing-nav-links a {
+    padding: 0.75rem 0;
+    white-space: nowrap;
+  }
+
+  .writing-nav-links a:hover,
+  .writing-nav-links a[aria-current] {
+    color: var(--color-white);
+  }
+
+  .writing-nav-links .writing-nav-cta {
+    color: var(--color-accent);
+  }
+
+  .writing-nav a:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+  }
+
+  @media (max-width: 600px) {
+    .writing-nav {
+      padding: 0.75rem 1rem;
+    }
+
+    .writing-nav-links {
+      gap: 1.1rem;
+    }
+
+    .writing-nav-wide {
+      display: none;
+    }
+  }
+</style>

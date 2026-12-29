@@ -1,0 +1,418 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import WritingNav from '../../components/WritingNav.astro';
+import { getIssues, issuePath, piecePath, headline, label, themesFor, formatDate, SUBSTACK_URL } from '../../lib/writing';
+
+export async function getStaticPaths() {
+  const issues = await getIssues();
+  return issues.map((issue, i) => ({
+    params: { slug: issue.slug },
+    props: { issue, newer: issues[i - 1] ?? null, older: issues[i + 1] ?? null },
+  }));
+}
+
+const { issue, newer, older } = Astro.props;
+const { Content } = await issue.render();
+const { title, subtitle, date, description, cover, tags, substackUrl } = issue.data;
+const related = themesFor(issue);
+const name = headline(issue);
+const pageTitle = name === title.trim() ? `${title.trim()} - STRAT_SCRAPS` : `${name} - ${title.trim()}`;
+---
+
+<Layout
+  title={pageTitle}
+  theme="dark"
+  description={description || subtitle || title}
+  canonical={issuePath(issue)}
+  image={cover}
+  article={{ published: date.toISOString() }}
+>
+  <WritingNav />
+
+  <main class="issue" id="main">
+    <header class="issue-header">
+      <p class="issue-meta">
+        <time datetime={date.toISOString()}>{formatDate(date)}</time>
+        <span aria-hidden="true">·</span>
+        <a href={substackUrl} target="_blank" rel="noopener noreferrer">On Substack&nbsp;&nearr;</a>
+      </p>
+      <h1>{title}</h1>
+      {subtitle && <p class="issue-subtitle">{subtitle}</p>}
+    </header>
+
+    <article class="prose">
+      <Content />
+    </article>
+
+    <footer class="issue-footer">
+      <nav class="issue-nav" aria-label="Next and previous issues">
+        {older ? (
+          <a href={issuePath(older)} rel="prev">
+            <span class="issue-nav-dir">&larr; Older</span>
+            <span class="issue-nav-title">{headline(older)}</span>
+            <span class="issue-nav-label">{label(older)}</span>
+          </a>
+        ) : <span />}
+        {newer ? (
+          <a href={issuePath(newer)} rel="next" class="issue-nav-newer">
+            <span class="issue-nav-dir">Newer &rarr;</span>
+            <span class="issue-nav-title">{headline(newer)}</span>
+            <span class="issue-nav-label">{label(newer)}</span>
+          </a>
+        ) : <span />}
+      </nav>
+
+      {related.map(({ theme, more }) => (
+        <section class="issue-related">
+          <h2>More on {theme.title}</h2>
+          <ul>
+            {more.map((piece) => <li><a href={piecePath(piece.issues[0])}>{piece.title}</a></li>)}
+          </ul>
+          <a href={`/writing/#theme-${theme.slug}`} class="issue-related-all">All {theme.pieces.length} pieces</a>
+        </section>
+      ))}
+
+      {tags.length > 0 && (
+        <p class="issue-tags">
+          <span>Tagged</span>
+          {tags.map((tag) => <a href={`/writing/?q=${encodeURIComponent(tag)}`}>{tag}</a>)}
+        </p>
+      )}
+
+      <p class="issue-subscribe">
+        STRAT_SCRAPS goes out by email.
+        <a href={SUBSTACK_URL} target="_blank" rel="noopener noreferrer">Subscribe on Substack&nbsp;&nearr;</a>
+      </p>
+      <p class="issue-subscribe"><a href="/writing/">Browse the whole archive</a></p>
+    </footer>
+  </main>
+</Layout>
+
+<style>
+  .issue {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 2.5rem 2rem 4rem;
+  }
+
+  .issue-header {
+    margin-bottom: 3rem;
+  }
+
+  .issue a:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  .issue-meta {
+    color: #a3a3a3;
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    font-size: 13px;
+    margin-bottom: 1.25rem;
+  }
+
+  .issue-meta a:hover {
+    color: var(--color-accent);
+  }
+
+  .issue-header h1 {
+    font-size: 30px;
+    font-weight: 400;
+    line-height: 1.25;
+    letter-spacing: 0.01em;
+    overflow-wrap: anywhere;
+  }
+
+  .issue-subtitle {
+    color: #c4c4c4;
+    font-size: 18px;
+    line-height: 1.6;
+    margin-top: 1rem;
+    overflow-wrap: anywhere;
+  }
+
+  .issue-footer {
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .issue-nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    line-height: 1.5;
+    margin-bottom: 3rem;
+  }
+
+  .issue-nav a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    overflow-wrap: anywhere;
+  }
+
+  .issue-nav-dir {
+    font-size: 13px;
+    color: var(--color-accent);
+  }
+
+  .issue-nav-title {
+    font-size: 15px;
+  }
+
+  .issue-nav-label {
+    font-size: 12px;
+    color: #a3a3a3;
+  }
+
+  .issue-nav-newer {
+    text-align: right;
+  }
+
+  .issue-nav a:hover .issue-nav-title,
+  .issue-related li a:hover,
+  .issue-tags a:hover {
+    color: var(--color-accent);
+  }
+
+  .issue-related {
+    margin-bottom: 2.5rem;
+  }
+
+  .issue-related h2 {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.4;
+    margin-bottom: 0.5rem;
+  }
+
+  .issue-related ul {
+    list-style: none;
+  }
+
+  .issue-related li a {
+    display: block;
+    padding: 0.45rem 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #d6d6d6;
+  }
+
+  .issue-related-all {
+    display: inline-block;
+    padding: 0.45rem 0;
+    font-size: 14px;
+    color: var(--color-accent);
+  }
+
+  .issue-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.25rem;
+    font-size: 13px;
+    margin-bottom: 1.5rem;
+  }
+
+  .issue-tags span {
+    color: #a3a3a3;
+  }
+
+  .issue-subscribe {
+    color: #c4c4c4;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 0.75rem;
+  }
+
+  .issue-subscribe a {
+    color: var(--color-accent);
+  }
+
+  @media (max-width: 600px) {
+    .issue {
+      padding: 1.5rem 1rem 3rem;
+    }
+
+    .issue-header h1 {
+      font-size: 24px;
+    }
+  }
+</style>
+
+<style is:global>
+  /* Where a theme or search link lands. */
+  ::target-text {
+    background: #2f6b4d;
+    color: #fff;
+  }
+
+  /* Issue body. The markdown is rendered outside Astro's scoping, so these are global. */
+  .prose {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #e4e4e4;
+    overflow-wrap: break-word;
+  }
+
+  .prose > * + * {
+    margin-top: 1.4rem;
+  }
+
+  .prose h2,
+  .prose h3,
+  .prose h4,
+  .prose h5,
+  .prose h6 {
+    color: var(--color-white);
+    line-height: 1.35;
+    font-weight: 500;
+    margin-top: 3rem;
+  }
+
+  .prose h2 { font-size: 22px; }
+  .prose h3 { font-size: 18px; }
+  .prose h4 { font-size: 16px; }
+  .prose h5,
+  .prose h6 { font-size: 14px; color: #bbb; }
+
+  .prose a {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  .prose a:hover {
+    color: var(--color-white);
+  }
+
+  .prose strong { font-weight: 700; color: var(--color-white); }
+
+  .prose ul,
+  .prose ol {
+    padding-left: 1.5rem;
+  }
+
+  .prose li + li,
+  .prose li > ul,
+  .prose li > ol {
+    margin-top: 0.5rem;
+  }
+
+  .prose li > p + p {
+    margin-top: 0.75rem;
+  }
+
+  .prose blockquote {
+    border-left: 2px solid var(--color-accent);
+    padding-left: 1.25rem;
+    color: #bbb;
+  }
+
+  .prose blockquote > * + * {
+    margin-top: 1rem;
+  }
+
+  .prose hr {
+    border: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    margin: 3rem 0;
+  }
+
+  .prose figure {
+    margin: 2.25rem 0;
+    text-align: center;
+  }
+
+  .prose img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 2px;
+  }
+
+  .prose figure a {
+    display: inline-block;
+  }
+
+  .prose figcaption,
+  .prose .gallery-caption {
+    font-size: 12px;
+    line-height: 1.6;
+    color: #a8a8a8;
+    margin-top: 0.75rem;
+    text-align: center;
+  }
+
+  .prose .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 0.5rem;
+  }
+
+  .prose .gallery figure {
+    margin: 0;
+  }
+
+  .prose pre {
+    background: #111 !important;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 1.25rem;
+    font-size: 13px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .prose code {
+    font-family: inherit;
+  }
+
+  .prose :not(pre) > code {
+    background: #111;
+    padding: 0.1em 0.35em;
+  }
+
+  .prose mark {
+    padding: 0 0.2em;
+  }
+
+  .prose .embed iframe {
+    width: 100%;
+    border: 0;
+    display: block;
+  }
+
+  .prose .embed-video iframe {
+    aspect-ratio: 16 / 9;
+    height: auto;
+  }
+
+  .prose .embed-audio iframe {
+    height: 175px;
+  }
+
+  .prose .footnotes {
+    margin-top: 3.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 13px;
+    color: #aaa;
+  }
+
+  .prose .footnotes h2 {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: #a3a3a3;
+    font-weight: 400;
+    margin: 0 0 1rem;
+  }
+
+  .prose sup a {
+    text-decoration: none;
+    padding: 0 0.15em;
+  }
+</style>

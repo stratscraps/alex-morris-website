@@ -1,0 +1,40 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Page not found - Alex Morris" theme="dark">
+  <main class="missing">
+    <a href="/"><img src="/logo-light.svg" alt="Strat Scraps home" width="50" height="50" /></a>
+    <h1 class="heading-primary">Page not found</h1>
+    <p>That address doesn't go anywhere. These do:</p>
+    <ul>
+      <li><a href="/writing/">Newsletter archive</a></li>
+      <li><a href="/public-works/">Public Works</a></li>
+      <li><a href="/private-works/">Private Practice</a></li>
+    </ul>
+  </main>
+</Layout>
+
+<style>
+  .missing {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 5rem 1.5rem;
+    line-height: 1.6;
+  }
+
+  .missing h1 {
+    margin-top: 2rem;
+  }
+
+  .missing ul {
+    list-style: none;
+    margin-top: 1rem;
+  }
+
+  .missing li a {
+    display: inline-block;
+    padding: 0.5rem 0;
+    color: var(--color-accent);
+  }
+</style>

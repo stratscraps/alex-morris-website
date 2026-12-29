@@ -7,7 +7,12 @@
       "title": "Newsletter",
       "links": [
         {
-          "label": "Strat Scraps on Substack",
+          "label": "Read the newsletter",
+          "url": "/writing/",
+          "description": "Every free issue since 2020. Search it, browse by theme, or start with reader favorites."
+        },
+        {
+          "label": "Subscribe on Substack",
           "url": "https://stratscraps.substack.com/"
         }
       ]

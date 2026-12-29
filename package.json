@@ -6,10 +6,17 @@
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "sync": "node scripts/sync-substack.mjs",
+    "verify": "node scripts/verify-archive.mjs"
   },
   "dependencies": {
-    "astro": "^4.0.0",
-    "@astrojs/mdx": "^2.0.0"
+    "@astrojs/mdx": "^2.0.0",
+    "astro": "^4.0.0"
+  },
+  "devDependencies": {
+    "cheerio": "^1.2.0",
+    "turndown": "^7.2.5",
+    "turndown-plugin-gfm": "^1.0.2"
   }
 }

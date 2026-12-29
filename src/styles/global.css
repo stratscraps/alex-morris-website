@@ -183,6 +183,22 @@ a {
   opacity: 1;
 }
 
+/* On the scrolling pages these sit in the page instead of floating over the text. */
+.page-dark .back-nav,
+.page-light .back-nav {
+  position: absolute;
+}
+
+.page-dark .contact-link,
+.page-light .contact-link {
+  position: static;
+  transform: none;
+  display: block;
+  width: max-content;
+  margin: 0 auto;
+  padding: 1rem 1rem 3rem;
+}
+
 /* Section styling */
 .section {
   padding: 4rem 2rem;

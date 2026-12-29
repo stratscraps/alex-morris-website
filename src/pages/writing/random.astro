@@ -1,0 +1,26 @@
+---
+import { getIssues } from '../../lib/writing';
+
+const slugs = (await getIssues()).map((issue) => issue.slug);
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>A random issue - STRAT_SCRAPS</title>
+    <style is:inline>
+      body { background: #1a1a1a; color: #fff; font-family: monospace; padding: 2rem; }
+      a { color: #4CAF7C; }
+    </style>
+    <script is:inline define:vars={{ slugs }}>
+      // replace() keeps this page out of the history, so Back returns to where the reader was.
+      window.location.replace('/writing/' + slugs[Math.floor(Math.random() * slugs.length)] + '/');
+    </script>
+  </head>
+  <body>
+    <p>Picking an issue. If nothing happens, <a href="/writing/">go to the archive</a>.</p>
+  </body>
+</html>

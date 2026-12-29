@@ -2,9 +2,22 @@
 interface Props {
   title: string;
   theme?: 'dark' | 'light' | 'split';
+  description?: string;
+  canonical?: string;
+  image?: string | null;
+  article?: { published: string };
 }
 
-const { title, theme = 'split' } = Astro.props;
+const {
+  title,
+  theme = 'split',
+  description = 'Alex Morris - Public Works & Private Practice',
+  canonical,
+  image,
+  article,
+} = Astro.props;
+
+const absolute = (path: string) => new URL(path, Astro.site).href;
 ---
 
 <!DOCTYPE html>
@@ -12,8 +25,21 @@ const { title, theme = 'split' } = Astro.props;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Alex Morris - Public Works & Private Practice" />
+    <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/logo-dark.svg" />
+    {canonical && (
+      <>
+        <link rel="canonical" href={absolute(canonical)} />
+        <link rel="alternate" type="application/rss+xml" title="STRAT_SCRAPS" href="/writing/rss.xml" />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={absolute(canonical)} />
+        <meta property="og:type" content={article ? 'article' : 'website'} />
+        <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
+      </>
+    )}
+    {canonical && image && <meta property="og:image" content={absolute(image)} />}
+    {article && <meta property="article:published_time" content={article.published} />}
     <title>{title}</title>
   </head>
   <body class={theme === 'dark' ? 'page-dark' : theme === 'light' ? 'page-light' : ''}>
