@@ -1,6 +1,16 @@
 {
   "items": [
     {
+      "name": "The Permission Line",
+      "url": "/permission-line/",
+      "description": "Vandalism or gift? Sort 24 things people did to a street, then see the rule you follow.",
+      "image": "/builds/permission-line.svg",
+      "color": "#00a08a",
+      "ink": "#111",
+      "font": "archivo",
+      "wide": false
+    },
+    {
       "name": "It's Funny Because It's True",
       "url": "https://scraps-the-joke-is-on-us.stratscraps.chatgpt.site/#flip",
       "description": "Human truths hidden in comedy, filed in a Rolodex.",
@@ -88,7 +98,7 @@
       "color": "#e4e4e0",
       "ink": "#111111",
       "font": "mono",
-      "wide": true
+      "wide": false
     },
     {
       "name": "The Scrapbook",

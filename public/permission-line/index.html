@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Permission Line | Alex Morris</title>
+<meta name="description" content="Vandalism or gift? Sort 24 things people did to a street, then see the rule you follow.">
+<meta property="og:title" content="The Permission Line">
+<meta property="og:description" content="Vandalism or gift? Sort 24 things people did to a street, then see the rule you follow.">
+<link rel="canonical" href="https://www.stratscraps.com/permission-line/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@500;700;900&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color-scheme:light;background:#ffb5c8;color:#1a1410;font:500 17px/1.45 Overpass,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+body[data-s="0"]{--panel:#ffb5c8;--ink:#1a1410;--sky:#8fd0e0}
+body[data-s="1"]{--panel:#ffd21f;--ink:#1a1410;--sky:#c9ecf5}
+body[data-s="2"]{--panel:#ff9166;--ink:#1a1410;--sky:#f6a5a0}
+body[data-s="3"]{--panel:#2b2370;--ink:#fff;--sky:#120f33}
+[hidden]{display:none!important}
+h1,h2,h3,p{margin:0}
+h1,h2{font-weight:900;font-size:clamp(32px,6vw,46px);line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
+button{font:700 17px/1.2 Overpass,"Helvetica Neue",Arial,sans-serif;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--ink,#1a1410);outline-offset:3px}
+.go{background:#1a1410;color:#fff;border:0;border-radius:6px;min-height:52px;padding:14px 26px}
+.quiet{background:none;border:2px solid currentColor;border-radius:6px;min-height:48px;padding:10px 18px}
+
+.home{display:inline-block;padding:12px 4px;color:inherit;font-weight:700}
+
+/* the walk */
+#walk{height:100%;min-height:560px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:var(--panel);color:var(--ink);transition:background .5s}
+#top{display:flex;align-items:center;gap:12px;height:52px;padding:0 max(14px,3vw)}
+#back{border:0;background:none;min-width:44px;min-height:44px;margin-left:-8px;padding:0 8px;text-align:left}
+#back:disabled{visibility:hidden}
+#where{flex:1;text-align:center;font-weight:700;font-size:15px}
+#pips{display:flex;gap:4px;width:92px;justify-content:flex-end}
+#pips i{width:11px;height:11px;border-radius:50%;border:2px solid currentColor}
+#pips i.on{background:currentColor}
+#stage{display:block;width:100%;height:100%;background:var(--sky);transition:background .5s}
+#stage text{font-family:Overpass,"Helvetica Neue",Arial,sans-serif;font-weight:900}
+#panel{min-height:338px;padding:18px max(16px,3vw) 16px;display:grid;align-content:center;justify-items:center}
+#talk{max-width:600px;text-align:center;display:grid;gap:14px;justify-items:center}
+#talk .btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+#place{width:100%;max-width:760px;display:grid;gap:12px}
+#act{font-weight:900;font-size:clamp(21px,3.2vw,28px);line-height:1.15;text-align:center;text-wrap:balance;min-height:2.3em;display:grid;align-content:end}
+#facts{display:grid;justify-items:center;gap:4px;min-height:86px;align-content:center}
+#was{font-size:15px;line-height:1.3;text-align:center;text-decoration:line-through;opacity:.75}
+#plate{background:#fff;color:#1a1410;border-radius:7px;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 5px #1a1410,0 3px 0 rgb(0 0 0/.25);padding:12px 26px 10px;font-weight:700;line-height:1.25;text-align:center;max-width:100%;text-wrap:balance;position:relative}
+#plate::before,#plate::after{content:"";position:absolute;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#8d8781}
+#plate::before{left:11px}#plate::after{right:11px}
+#plate.flip{animation:flip .55s ease-out}
+@keyframes flip{from{transform:perspective(500px) rotateX(-180deg)}to{transform:perspective(500px) rotateX(0)}}
+#line{position:relative;height:84px;margin:0 6px;touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none;border-radius:8px;-webkit-tap-highlight-color:transparent}
+#line .t{position:absolute;inset:0 22px}
+#line .t::before{content:"";position:absolute;left:-22px;right:-22px;top:26px;height:8px;border-radius:4px;background:var(--ink)}
+#line .t::after{content:"";position:absolute;left:50%;top:18px;width:4px;height:24px;margin-left:-2px;background:var(--ink)}
+#gap{position:absolute;top:24px;height:12px;background:#00a08a;z-index:1}
+.dot{position:absolute;top:30px;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:4px solid #1a1410;background:#fff;z-index:2}
+#old{width:22px;height:22px;margin:-11px 0 0 -11px;border-width:3px}
+#now.ready{background:transparent;border-style:dashed;border-color:var(--ink);opacity:.7}
+#now.two{background:#00a08a}
+#now.set{transform:scale(1.18);transition:transform .15s}
+#line .ends{position:absolute;inset:54px 0 auto;display:flex;justify-content:space-between;font-weight:900;font-size:18px}
+#under{display:grid;justify-items:center;min-height:48px;align-content:center;font-size:15px;text-align:center}
+.keys{display:none}
+@media(hover:hover) and (pointer:fine){.keys{display:inline}}
+#legL,#legR,#armL{transform-box:fill-box;transform-origin:50% 0}
+#legL{transform:rotate(-9deg)}#legR{transform:rotate(9deg)}
+.walking #legL{animation:step .42s infinite alternate ease-in-out}
+.walking #legR,.walking #armL{animation:step .42s infinite alternate-reverse ease-in-out}
+@keyframes step{from{transform:rotate(-26deg)}to{transform:rotate(26deg)}}
+@media(max-height:640px){#panel{min-height:300px;padding-block:8px}#place{gap:6px}#act{font-size:20px}#facts{min-height:76px}#walk{min-height:500px}}
+
+/* guess and reading */
+.band{padding:clamp(32px,5vw,60px) max(5vw,16px)}.band>*{max-width:1000px;margin-inline:auto}
+#guess{min-height:100%;background:#ffd21f;display:grid;align-content:center}
+#guess h2{margin-bottom:22px}
+#opts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+#opts button{background:#fff;border:3px solid #1a1410;border-radius:6px;min-height:58px;padding:12px 16px;text-align:left}
+@media(hover:hover){#opts button:hover{background:#1a1410;color:#fff}}
+#wall{position:relative;background:#c8472d;color:#fff;padding-block:clamp(40px,8vw,84px) 150px;overflow:hidden;
+background-image:linear-gradient(#ad3a23 3px,transparent 3px),linear-gradient(90deg,#ad3a23 3px,transparent 3px),linear-gradient(90deg,#ad3a23 3px,transparent 3px);background-size:100% 26px,64px 52px,64px 52px;background-position:0 0,0 0,32px 26px;background-blend-mode:normal}
+#wall::before{content:"";position:absolute;inset:0;background:#c8472d;opacity:.55}
+#wall::after{content:"";position:absolute;inset:auto 0 0;height:66px;background:linear-gradient(#cfc8c0 30px,#4a4a50 30px)}
+#wall>*{position:relative;z-index:1}
+#rule{font-size:clamp(40px,9vw,84px);line-height:.98;letter-spacing:-.02em}
+#called{font-size:19px;margin-bottom:18px;font-weight:700}
+#reader{position:absolute;right:max(6vw,20px);bottom:14px;height:128px;width:64px;max-width:none;margin:0}
+#why{background:#ffb5c8}
+#why h2,#map h2,#work h2{font-size:clamp(28px,4.4vw,38px);margin-bottom:8px}
+#ev{max-width:62ch;margin-inline:0;margin-bottom:26px;font-size:18px}
+.wrap{max-width:1000px}
+.ax{display:flex;justify-content:space-between;font-weight:700;font-size:15px}
+.fx{display:grid;gap:2px 20px;padding:10px 0;border-top:2px solid #1a1410;align-items:center}
+.fx .b{position:relative;height:30px}
+.fx .b::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:#1a1410}
+.fx .b i{position:absolute;top:5px;bottom:5px;background:#1a1410}
+.fx .b i.g{background:#00806e}
+.fx .b b{position:absolute;top:4px;font-size:16px;padding:0 7px;white-space:nowrap}
+.fx.top strong{font-weight:900;font-size:21px}
+.finds{display:grid;gap:22px 32px;margin-top:30px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.finds h3{font-size:21px;line-height:1.15;font-weight:900;margin-bottom:4px}
+#work{background:#1a1410;color:#fff;--ink:#fff}
+#ask{font-size:clamp(24px,4vw,36px);line-height:1.2;font-weight:700;max-width:1000px;text-wrap:balance}
+#work h2{font-size:18px;font-weight:700;color:#ffb5c8;margin-bottom:12px;letter-spacing:0}
+#map{background:#fff}
+#map>div>p{max-width:62ch;margin-bottom:16px}
+.row{display:grid;gap:2px 20px;padding:9px 0;border-top:1px solid #1a1410;align-items:center}
+.row .tr{position:relative;height:26px;margin-inline:12px}
+.tr::before{content:"";position:absolute;inset:12px -12px auto;height:2px;background:#1a1410}
+.tr i{position:absolute;top:8px;height:10px;background:#00a08a}
+.tr b,.tr em{position:absolute;top:2px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:#fff;border:3px solid #1a1410}
+.tr em{background:#00a08a}
+.key{display:inline-block;width:16px;height:16px;border-radius:50%;border:3px solid #1a1410;vertical-align:-2px;background:#fff}.key.k2{background:#00a08a}
+#end{background:#ffd21f}#end .btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:18px}
+#end p{font-size:15px;max-width:1000px}
+@media(min-width:700px){.fx,.row{grid-template-columns:270px minmax(0,1fr)}.ax{margin-left:290px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body data-s="0">
+
+<main id="walk">
+  <div id="top"><button id="back" disabled>Back</button><span id="where">The Permission Line</span><span id="pips" aria-hidden="true"></span></div>
+  <svg id="stage" role="img" aria-label="A drawn street"></svg>
+  <div id="panel">
+    <div id="talk"><h1 id="th">The Permission Line</h1><p id="tp">24 things people did to a street that wasn’t theirs. Put each one somewhere between vandalism and gift. Then walk back, because one fact about each will have changed.</p><div class="btns" id="tb"><button class="go">Start walking</button></div></div>
+    <div id="place" hidden>
+      <div aria-live="polite"><p id="act"></p><div id="facts"><p id="was"></p><p id="plate"></p></div></div>
+      <div id="line" role="slider" tabindex="0" aria-label="Vandalism to gift" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><div class="t"><div id="gap"></div><span class="dot" id="old"></span><span class="dot" id="now"></span></div><div class="ends"><span>Vandalism</span><span>Gift</span></div></div>
+      <div id="under"><span id="hint"></span><button class="quiet" id="leave">Leave it there</button></div>
+    </div>
+  </div>
+</main>
+
+<section id="guess" class="band" hidden><h2 id="gh">Before you look. What do you think moved you most?</h2><div id="opts"></div></section>
+
+<article id="reading" hidden>
+  <section id="wall" class="band"><p id="called"></p><h1 id="rule" tabindex="-1"></h1></section>
+  <section id="why" class="band"><div class="wrap"><h2>What moved you</h2><p id="ev"></p><div class="ax"><span>Toward vandalism</span><span>Toward gift</span></div><div id="fx"></div><div class="finds" id="finds"></div></div></section>
+  <section id="work" class="band"><h2>Take it to work</h2><p id="ask"></p></section>
+  <section id="map" class="band"><div class="wrap"><h2>Every act, both times</h2><p>Biggest move first. <span class="key"></span> first pass, <span class="key k2"></span> after the fact changed.</p><div class="ax"><span>Vandalism</span><span>Gift</span></div><div id="rows"></div></div></section>
+  <section id="end" class="band"><div class="btns"><button class="go" id="more" hidden>Walk the rest</button><button class="go" id="copy">Copy my reading</button><button class="quiet" id="again">Start over</button><a class="home" href="/public-works#builds">More from Alex Morris</a><span id="copied" role="status"></span></div><p id="note"></p></section>
+</article>
+
+<script>
+{
+/* ---------- content ---------- */
+// Six facts. Pole 1 is the state named in `one`. Every fact is tested on four acts: twice flipping 0 to 1, twice 1 to 0.
+const FACTS={
+ sell:{q:'Whether a company did it',one:'A company did it',
+  neg:{rule:'It’s a gift until a company signs it.',iff:'nobody’s selling anything',ask:'For you, the logo is the expensive part. What would the brand make if it couldn’t sign it for a year?'},
+  pos:{rule:'It’s a gift if a company stands behind it.',iff:'a company stands behind it',ask:'A company’s name made it safer for you. Which brands have earned that, and which are borrowing it?'}},
+ perm:{q:'Whether they asked',one:'Nobody asked',
+  neg:{rule:'It’s a gift if they asked first.',iff:'they asked first',ask:'You reward asking. What could a brand ask a street for, out loud, and risk hearing no?'},
+  pos:{rule:'It’s only a gift if nobody asked.',iff:'they didn’t ask',ask:'Approval kills it for you. What’s the last thing your client did that nobody signed off?'}},
+ last:{q:'Whether it lasts',one:'It’s permanent',
+  neg:{rule:'It’s a gift if it goes away.',iff:'it goes away',ask:'You forgive what fades. What would the campaign be if it had to be gone by Monday?'},
+  pos:{rule:'It’s a gift if it stays.',iff:'it stays',ask:'You want commitment. What could a brand leave on a street for ten years, and who would look after it?'}},
+ craft:{q:'Whether it’s any good',one:'It’s badly made',
+  neg:{rule:'It’s a gift if it’s good.',iff:'it’s good',ask:'Good work buys forgiveness from you. How good does it have to be before people stop asking who approved it?'},
+  pos:{rule:'It’s a gift if you can tell a person made it.',iff:'you can tell a person made it',ask:'Polish makes you suspicious. Which part of the work should the client stop fixing?'}},
+ local:{q:'Whether they live there',one:'They’re not from here',
+  neg:{rule:'It’s a gift if they have to live with it.',iff:'they have to live with it',ask:'You trust people who are stuck with the result. Who at the client has to walk past this every day?'},
+  pos:{rule:'It’s a gift if a stranger left it.',iff:'a stranger left it',ask:'You like an outsider’s hand. What can a newcomer say about this category that the leader can’t?'}},
+ whose:{q:'Who it belonged to',one:'It belonged to a person',
+  neg:{rule:'It’s a gift until it lands on somebody.',iff:'it isn’t on someone’s own property',ask:'You check who has to clean it up. Who pays for this idea and isn’t in the meeting?'},
+  pos:{rule:'It’s a gift if it’s given to someone.',iff:'there’s a person on the receiving end',ask:'For you a gift needs an address. Who is this for? One name.'}}
+};
+const OTHER={
+ use:{rule:'It’s a gift if it’s useful.',ask:'You pay for use. What job on this street is nobody doing?'},
+ fun:{rule:'It’s a gift if it’s good for nothing.',ask:'You like it best with no benefit attached. What would your client make if there were nothing to list on the back?'},
+ all:{rule:'It’s all a gift to you.',ask:'You’d let nearly anything stay. What would a brand have to do to a street before you’d scrub it off?'},
+ none:{rule:'Hands off. All of it.',ask:'You’d scrub off nearly everything. What’s the one change to a street you’d defend?'},
+ thing:{rule:'You judge the thing, not the story.',ask:'The backstory didn’t move you. If nobody ever reads the case study, does the work still hold up?'},
+ many:{rule:'Every detail counts with you.',ask:'One wrong detail costs an act its welcome. Which one does the client hope nobody notices?'},
+ cases:{rule:'You take it case by case.',ask:'You moved a lot, but no one fact explains it. What would someone have to tell you first, every time?'}
+};
+const STREETS=['The shops, morning','The houses, afternoon','The park, dusk','The underpass, night'];
+// s street, f fact, a starting pole, u useful, n short name, t what happened, w [text for pole 0, text for pole 1]
+const ACTS=[
+ {s:0,f:'sell',a:0,u:1,n:'The new bench',t:'A bench turns up at a bus stop that never had one.',w:['A retired welder made it.','A mattress company made it. Its name is on the back.'],d:bench},
+ {s:0,f:'perm',a:1,u:1,n:'The crosswalk',t:'Someone paints a crosswalk where everybody already crosses.',w:['The city signed it off.','They didn’t ask the city.'],d:zebra},
+ {s:0,f:'last',a:0,u:0,n:'The hopscotch',t:'A hopscotch court runs the whole length of the block.',w:['It’s chalk. Rain will take it.','It’s road paint. It’ll be there for years.'],d:hop},
+ {s:0,f:'craft',a:1,u:0,n:'The dog portrait',t:'A neighborhood dog is painted on a shop’s shutter.',w:['It’s beautiful. You’d know that dog anywhere.','It looks like a potato with ears.'],d:dog},
+ {s:0,f:'local',a:0,u:1,n:'The free books',t:'A shelf of free books is screwed to the corner wall.',w:['The person who put it up lives upstairs.','The person who put it up was in town for a weekend.'],d:books},
+ {s:0,f:'whose',a:1,u:1,n:'The toilet arrow',t:'A stenciled arrow points to the nearest public toilet.',w:['It’s on the wall of an empty bank.','It’s on the wall of a family bakery.'],d:arrow},
+
+ {s:1,f:'sell',a:1,u:1,n:'The potholes',t:'Every pothole on the street gets filled overnight.',w:['Two neighbors did it and told nobody.','A tire company did it and stamped its logo on each one.'],d:holes},
+ {s:1,f:'perm',a:0,u:0,n:'The sunflower fence',t:'A long gray fence is now sunflowers, end to end.',w:['The owner said yes.','The owner found out in the morning.'],d:fence},
+ {s:1,f:'last',a:1,u:0,n:'The names in cement',t:'Two people write their names in wet cement.',w:['That slab gets replaced next week.','The cement has set. They’re in there for good.'],d:cement},
+ {s:1,f:'craft',a:0,u:1,n:'The slow-down signs',t:'Homemade SLOW DOWN signs go up on every lamp post.',w:['They look better than the city’s.','The lettering is awful. One says SLOW DWON.'],d:slow},
+ {s:1,f:'local',a:1,u:1,n:'The fruit trees',t:'A row of fruit trees gets planted along the curb.',w:['The planter has lived here 40 years.','The planter drove in from across the city.'],d:trees},
+ {s:1,f:'whose',a:0,u:0,n:'The googly eyes',t:'Someone glues googly eyes to a mailbox.',w:['It’s the post office’s mailbox.','It’s the mailbox of the man at number 12.'],d:eyes},
+
+ {s:2,f:'sell',a:0,u:0,n:'The paper birds',t:'Hundreds of paper birds hang in one tree.',w:['A choir teacher folded them all winter.','An airline hung them for a launch.'],d:birds},
+ {s:2,f:'perm',a:1,u:0,n:'The bronze pigeon',t:'A bronze pigeon appears on a plinth that stood empty for years.',w:['The parks department invited it.','Nobody at the parks department knew.'],d:pigeon},
+ {s:2,f:'last',a:0,u:1,n:'The hill steps',t:'Someone builds steps up the muddy slope where people slip.',w:['They’re planks. They lift out in a minute.','They’re poured concrete.'],d:steps},
+ {s:2,f:'craft',a:1,u:1,n:'The pallet table',t:'A picnic table made of old pallets shows up on the grass.',w:['It’s better built than the park’s own tables.','It wobbles, and it has splinters.'],d:table},
+ {s:2,f:'local',a:0,u:0,n:'The painted poem',t:'A poem is painted along the path, one line every few steps.',w:['The writer walks this path every day.','The writer flew in, painted it and flew home.'],d:poem},
+ {s:2,f:'whose',a:1,u:0,n:'The carved stump',t:'A face is carved into the stump of a dead tree.',w:['The city planted that tree, and cut it down.','A family planted that tree for their grandmother.'],d:stump},
+
+ {s:3,f:'sell',a:1,u:0,n:'The disco ball',t:'A disco ball now hangs in the underpass.',w:['A night-shift nurse hung it.','A phone company hung it. There’s a hashtag.'],d:disco},
+ {s:3,f:'perm',a:0,u:1,n:'The stair lights',t:'String lights go up on a staircase that was always dark.',w:['The city gave them the key to the power box.','They picked the lock on the power box.'],d:lights},
+ {s:3,f:'last',a:1,u:1,n:'The bench armrests',t:'The armrests come off a bench so people can lie down.',w:['They’re unscrewed, in a bag beside it.','They’re sawn off.'],d:arms},
+ {s:3,f:'craft',a:0,u:0,n:'The six-foot name',t:'A name goes up in spray paint, six feet tall.',w:['The letters are perfect. That took years of practice.','It’s a scrawl, and the paint ran.'],d:tag},
+ {s:3,f:'local',a:1,u:0,n:'The colored pillars',t:'Every pillar is painted a different color.',w:['The kids who skate here did it.','A design studio from another city did it.'],d:pillars},
+ {s:3,f:'whose',a:0,u:1,n:'The clinic directions',t:'Directions to a free clinic, painted three feet high.',w:['It’s on the rail company’s wall.','It’s on the side of a plumber’s van.'],d:clinic}
+];
+
+/* ---------- drawing. Each act is centered on x=0. Wall meets sidewalk at y=220, curb at 252, road to 300. ---------- */
+function R(x,y,w,h,f,r=0,e=''){return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" rx="${r}" ${e}/>`}
+function C(x,y,r,f,e=''){return `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${e}/>`}
+function P(d,f,e=''){return `<path d="${d}" fill="${f}" ${e}/>`}
+function L(d,c,w=4,e=''){return `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${e}/>`}
+function T(x,y,s,z,f,e=''){return `<text x="${x}" y="${y}" font-size="${z}" fill="${f}" text-anchor="middle" ${e}>${s}</text>`}
+function G(t,s){return `<g transform="${t}">${s}</g>`}
+function each(n,fn){return Array.from({length:n},(_,i)=>fn(i)).join('')}
+function shade(x,y,w){return `<ellipse cx="${x}" cy="${y}" rx="${w}" ry="5" fill="#000" opacity=".2"/>`}
+function suitcase(x,y){return shade(x,y,20)+R(x-17,y-34,34,32,'#0f7f96',4)+R(x-17,y-22,34,4,'#0a5c6d')+L(`M${x-7} ${y-34}v-14h14v14`,'#1a1410',3)+C(x-10,y,3,'#1a1410')+C(x+10,y,3,'#1a1410')}
+function seat(wood,metal,mid){return shade(0,250,88)+R(-66,206,8,44,metal)+R(58,206,8,44,metal)+R(-66,160,6,48,metal)+R(60,160,6,48,metal)+R(-80,158,160,mid?30:12,wood,3)+(mid?'':R(-80,176,160,12,wood,3))+R(-84,200,168,12,wood,3)+R(-84,209,168,3,'#000',0,'opacity=".25"')}
+
+function bench(p){return seat(p?'#fff':'#ffd21f','#2d2d33',p)+(p?R(-80,158,160,30,'#4b3fd1',3)+T(0,180,'MATTRESSES',15,'#fff'):'')+L('M112 250V120','#2d2d33',5)+R(94,96,36,30,'#0f7f96',4)+T(112,117,'BUS',14,'#fff')}
+function zebra(p){return each(7,i=>P(`M${-96+i*28} 254h16l${(i-3)*4+2} 46h-20z`,'#fff'))+(p?G('translate(108 226)',R(-11,-4,22,26,'#e8e3dc',2)+R(-12,-6,24,5,'#9a948d')+P('M-11 2h22v7q-4 6-7 0t-7 2-8-2z','#fff')+L('M-10 -5q10-18 20 0','#6b665f',2)):L('M112 250V150','#6b665f',5)+G('translate(112 144) rotate(45)',R(-17,-17,34,34,'#ffd21f',3,'stroke="#1a1410" stroke-width="3"'))+L('M110 138v10l-6 10m6-10 7 10m-13-16h13','#1a1410',3)+C(111,131,3.5,'#1a1410'))}
+function hop(p){let c=p?'#ffd21f':'#fff',w=p?4:2.4,e=p?'':'stroke-dasharray="7 2 11 2" opacity=".95"',b=(x,y,h=20)=>L(`M${x} ${y}h22v${h}h-22z`,c,w,e);return each(3,k=>{let o=-138+k*92;return b(o,227)+b(o+23,227)+b(o+46,224,12)+b(o+46,237,12)+b(o+69,227)})+(p?'':G('translate(110 214)',R(-12,20,14,5,'#ffb5c8',2)+R(6,24,12,5,'#fff',2)))}
+function dog(p){let s=R(-88,70,176,150,'#c5c0b9')+each(14,i=>R(-88,74+i*10.4,176,2,'#a49f98'))+R(-94,60,188,14,'#2d2d33',3);return s+(p?
+ P('M-42 150q-14-44 30-46 50-6 54 38 4 46-40 48-40 0-44-40z','#c98d4e')+P('M-34 116q-20-24-26 0 6 14 22 10zM34 112q12-28 26-8 0 16-20 16z','#9b6431')+C(-14,140,4,'#1a1410')+C(16,134,6,'#1a1410')+C(2,158,6,'#1a1410')+L('M-14 172q18 4 30-6','#1a1410',3)
+ :P('M-40 206q-2-40 4-66 8-34 36-34t36 34q6 26 4 66z','#c98d4e')+P('M-34 120q-26 4-24 44 14 6 26-22zM34 120q26 4 24 44-14 6-26-22z','#7a4a22')+P('M-14 150q14-30 28 0 10 30-14 32-24-2-14-32z','#f6e2c4')+P('M-5 108h10l4 34h-18z','#f6e2c4')+C(-17,138,5.5,'#1a1410')+C(17,138,5.5,'#1a1410')+C(-15,136,1.8,'#fff')+C(19,136,1.8,'#fff')+P('M-9 152q9-7 18 0-3 10-9 10t-9-10z','#1a1410')+L('M0 162v6m0 0q-9 8-16 1m16-1q9 8 16 1','#1a1410',3)+P('M-5 172h10v8q-5 6-10 0z','#e8637f')+R(-32,194,64,9,'#0f7f96',3)+C(0,206,6,'#ffd21f'))}
+function books(p){let c=['#d9573b','#ffd21f','#0f7f96','#fff','#4b3fd1','#ffb5c8','#00a08a','#1a1410'];return R(-64,118,128,92,'#7a4a22',3)+R(-57,125,114,34,'#4e2d12')+R(-57,166,114,37,'#4e2d12')+each(12,i=>{let h=22+(i*7)%10;return R(-55+i*9.2,159-h,8,h,c[i%8],1)})+each(10,i=>{let h=24+(i*5)%11;return R(-55+i*9.6,203-h,8.4,h,c[(i*3+2)%8],1)})+T(0,112,'FREE',20,'#fff')+(p?suitcase(98,250):R(-30,38,60,44,'#fff',2)+R(-25,43,50,34,'#ffe9a8')+R(-1.5,43,3,34,'#fff')+R(-34,82,68,7,'#7a4a22')+C(-18,78,8,'#3f8f4f')+C(-6,76,7,'#3f8f4f')+C(14,78,8,'#e8637f'))}
+function arrow(p){return (p?R(-120,100,84,84,'#fff',3)+R(-115,105,74,74,'#ffe9a8')+R(-115,150,74,6,'#7a4a22')+P('M-108 150q0-16 14-16t14 16zM-76 150q0-12 12-12t12 12z','#c98d4e')+P('M-126 100h96l-8-20h-80z','#d9573b')+P('M-110 80h16l-4 20h-16zM-78 80h16l0 20h-16z','#fff')+T(38,96,'BAKERY',24,'#fff'):R(-120,96,84,96,'#8d8781')+each(4,i=>G(`rotate(${i%2?3:-4} -78 ${114+i*20})`,R(-126,106+i*21,96,14,'#b98a56')))+T(38,96,'BANK',28,'#6b665f'))+P('M-14 142h66v-18l42 32-42 32v-18h-66z','#1a1410')+T(18,164,'WC',21,p?'#ffe3d6':'#fff')}
+
+function holes(p){let h=(x,y,r)=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.27}" fill="#34343a" stroke="#1d1d21" stroke-width="2"/>`+each(7,i=>C(x-r*.7+i*r*.23,y+((i*5)%7-3)*r*.045,1.3,"#6b6b74"))+(p?`<ellipse cx="${x}" cy="${y}" rx="${r*.55}" ry="${r*.15}" fill="none" stroke="#ff5a36" stroke-width="4"/><ellipse cx="${x}" cy="${y}" rx="${r*.18}" ry="${r*.06}" fill="#ff5a36"/>`:'');return h(-74,268,38)+h(14,284,46)+h(94,266,32)+(p?'':L('M116 250L98 168','#b98a56',6)+P('M112 226l14-3 7 26q-9 7-16 2z','#8d8781')+L('M92 170l12-4','#b98a56',6))}
+function fence(p){let f=(x,y,z)=>L(`M${x} ${y}V218`,'#2f7a3f',5)+P(`M${x} ${y+42}q22-16 26 2-14 10-26-2z`,'#2f7a3f')+each(12,i=>`<ellipse cx="${x}" cy="${y-z*.78}" rx="${z*.24}" ry="${z*.42}" fill="${i%2?'#ffb300':'#ffd21f'}" transform="rotate(${i*30} ${x} ${y})"/>`)+C(x,y,z*.5,'#6b3b14')+C(x,y,z*.28,'#4a260a');return each(17,i=>P(`M${-153+i*18} 220V124l8-8 8 8v96z`,i%2?'#8fc7dd':'#9bd0e4'))+f(-104,158,26)+f(-50,148,30)+f(8,164,25)+f(60,146,31)+f(112,162,25)+(p?'':G('rotate(-4 -20 200)',R(-44,184,48,30,'#fff',2,'stroke="#1a1410" stroke-width="2"')+T(-20,206,'YES!',18,'#1a1410')))}
+function cement(p){return P('M-96 224h192l12 27h-216z','#e4dfd8')+P('M-96 224h192l12 27h-216z','none','stroke="#9a948d" stroke-width="2"')+T(0,247,'JO + SAM',25,'#8d8781','transform="skewX(-4)" letter-spacing="2"')+(p?'':each(2,i=>G(`translate(${i?118:-118} 250)`,P('M-12 0L-3-40h6L12 0z','#ff7a1a')+P('M-8-16h16l2 8h-20z','#fff')+R(-17,-3,34,6,'#ff7a1a',2)))+R(-118,196,236,12,'#fff',2,'stroke="#1a1410" stroke-width="2"')+each(8,i=>P(`M${-110+i*29} 208l8-12h12l-8 12z`,'#ff7a1a')))}
+function slow(p){let pole=x=>R(x-4,60,8,192,'#4a4a50')+R(x-9,244,18,8,'#4a4a50');return pole(-64)+pole(66)+(p?G('rotate(-9 -64 130)',R(-114,96,100,66,'#d8b483',1)+T(-64,124,'SLOW',25,'#1a1410','transform="rotate(4 -64 124)"')+T(-60,150,'DWON',22,'#1a1410','transform="rotate(-6 -60 150)"'))+G('rotate(7 66 140)',R(18,112,96,60,'#d8b483',1)+T(60,138,'SLO W',22,'#1a1410')+T(68,162,'dOWN',21,'#1a1410')):[-64,66].map(x=>R(x-46,94,92,74,'#0f7f96',8)+R(x-41,99,82,64,'none',5,'stroke="#fff" stroke-width="3"')+T(x,127,'SLOW',24,'#fff')+T(x,152,'DOWN',24,'#ffd21f')).join(''))}
+function trees(p){let t=(x,k)=>R(x-22,240,44,8,'#7a4a22',4)+R(x-4,170,8,74,'#8a5a2b')+C(x,150,30,'#3f8f4f')+C(x-16,164,20,'#3f8f4f')+C(x+18,162,21,'#357d44')+each(6,i=>C(x-20+(i*17)%42,138+(i*13+k)%36,5,'#ff5a36'));return (p?shade(100,286,70)+P('M36 282v-24q0-8 8-8h20l16-22h42l14 22h18q10 0 10 10v22z','#d9573b')+P('M72 250l12-16h16v16zM106 234h14l10 16h-24z','#c9ecf5')+C(62,282,12,'#1a1410')+C(138,282,12,'#1a1410')+C(62,282,5,'#c5c0b9')+C(138,282,5,'#c5c0b9'):'')+t(-104,0)+t(-20,9)+t(64,4)+(p?'':L('M112 250V200h26v50M112 222h26M138 200V168','#fff',5))}
+function eyes(p){let e=(x,y,r,dx,dy)=>C(x,y,r,'#fff','stroke="#1a1410" stroke-width="3"')+C(x+dx,y+dy,r*.55,'#1a1410');return p?R(-5,170,10,82,'#7a4a22')+shade(0,251,24)+P('M-46 172v-34q0-22 22-22h50q22 0 22 22v34z','#c5c0b9')+P('M-46 172v-34q0-22 22-22t22 22v34z','#e4dfd8')+R(34,126,5,-0,'#d9573b')+L('M36 144v-34h14','#d9573b',6)+T(22,160,'12',20,'#1a1410')+e(-34,132,13,4,3)+e(-10,130,16,-4,4):shade(0,251,56)+R(-44,236,14,16,'#8f2415')+R(30,236,14,16,'#8f2415')+P('M-52 238V140q0-52 52-52t52 52v98z','#d9573b')+P('M20 238V96q32 12 32 44v98z','#b8432b')+R(-34,168,60,8,'#5c170c',2)+T(-4,206,'MAIL',22,'#fff')+e(-22,134,19,5,5)+e(18,130,23,-6,6)}
+
+function birds(p){let b=(x,y,c,k)=>L(`M${x} ${y-24}V${y-6}`,'#fff',1,'opacity=".7"')+G(`translate(${x} ${y}) scale(${k%2?-1:1} 1)`,P('M-13 0L2-7 0 4z',c)+P('M2-7L14-2 0 4z','#fff')+P('M-2-3L2-18 6-4z',c));let c=['#ffd21f','#fff','#8fd0e0','#ffb5c8','#ff5a36'];return shade(0,250,60)+P('M-12 250q8-60-4-108h30q-8 60 6 108z','#4a2418')+L('M4 150q-40-20-70-22M8 146q40-30 76-26M4 140V90','#4a2418',9)+C(-58,96,42,'#7b3a5e')+C(0,66,54,'#8d4468')+C(62,94,44,'#7b3a5e')+C(8,104,40,'#8d4468')+each(17,i=>b(-90+(i*67)%183,72+(i*43)%97,c[i%5],i))+(p?R(-58,196,120,34,'#fff',3)+P('M-48 214l22-9 4-8h5l-2 10 12 3-13 4-6 8h-4l2-8z','#4b3fd1')+T(25,218,'NOW FLYING',11,'#4b3fd1'):'')}
+function pigeon(p){return shade(0,250,60)+P('M-46 250l6-14h80l6 14z','#a7a098')+R(-34,160,68,78,'#cfc8c0')+R(12,160,22,78,'#b3aca4')+R(-42,150,84,12,'#e4dfd8')+(p?'':R(-24,182,48,26,'#8a5a16',2)+R(-18,189,36,3,'#ffd98a')+R(-18,197,26,3,'#ffd98a'))+P('M-46 122q18-38 54-34 6-26 24-26 16 2 16 18l10 7-12 3q0 46-36 50l-30-2z','#9a6a24')+P('M-46 122q30-30 52-18 6 22-22 28z','#6f4a14')+P('M20 66q12-6 18 2-10 2-18-2z','#c9923d')+C(34,76,3.5,'#1a1410')+L('M-4 138v12m14-14v14','#6f4a14',5)}
+function steps(p){return P('M-150 252Q-60 246 10 180T150 88V252z','#6b3a26')+P('M-150 252Q-60 246 10 180T150 88V100Q70 118 24 186T-150 252z','#8a5036')+each(7,i=>{let x=-88+i*31,y=236-i*21;return p?R(x,y,44,252-y,'#d9d4cd')+R(x,y,44,6,'#fff')+R(x,y+6,5,18,'#b3aca4'):R(x,y,46,9,i%2?'#e0a45c':'#d2934a',2)+R(x+4,y+9,5,9,'#7a4a22')+R(x+36,y+9,5,9,'#7a4a22')})}
+function table(p){let s=(y,x,w,c)=>R(x,y,w,9,c,1);let g=p?'#c49a63':'#e0a45c',d=p?'#8f6a3c':'#a86d2c';return shade(0,250,104)+G(p?'rotate(-5 0 250)':'',L('M-52 172L-78 250M52 172L78 250',d,11)+s(204,-104,46,d)+s(204,58,46,d)+s(204,-108,52,g)+s(204,56,52,g)+(p?each(5,i=>R(-86+i*35,160+(i%2)*3,31,10,i%2?'#b58a54':g))+L('M-40 160l-4-9M20 160l7-8M66 162l2-11',d,2.5):R(-88,158,176,12,g,2)+R(-88,167,176,3,d))+L('M-70 218H70',d,8))+(p?R(70,244,18,7,'#fff',1):R(-14,138,18,20,'#fff',2)+C(22,150,8,'#ff5a36'))}
+function poem(p){let l=(x,y,w,k)=>L(`M${x} ${y}`+each(Math.round(w/12),i=>`q3-${8+((i+k)*5)%7} 6 0t6 0`),'#fff',3.5);return l(-128,236,96,1)+l(-10,242,120,3)+l(-110,262,120,2)+l(24,272,96,5)+l(-60,290,132,4)+(p?suitcase(118,248):P('M88 226q14-14 22 0l3 18q-14 8-27 0z','#fff')+R(86,234,26,5,'#ffd21f')+L('M78 238l-18 8','#7a4a22',4))}
+function stump(p){return shade(0,250,76)+P('M-60 250q10-20 8-88h104q-2 68 10 88-20 6-28-4-16 10-36 2-24 10-36-2-10 8-22 4z','#8a5036')+P('M22 164h30q-2 66 10 86-20 6-28-4z','#6b3a26')+'<ellipse cx="0" cy="162" rx="52" ry="13" fill="#e3b27c"/><ellipse cx="0" cy="162" rx="33" ry="8" fill="none" stroke="#b98a56" stroke-width="2.5"/><ellipse cx="0" cy="162" rx="14" ry="3.5" fill="none" stroke="#b98a56" stroke-width="2.5"/>'+P('M-32 192q9-9 18 0-9 9-18 0zM10 192q9-9 18 0-9 9-18 0z','#f3d3a6')+C(-23,192,3.5,'#3a1c10')+C(19,192,3.5,'#3a1c10')+P('M-6 192q8 16 0 22-8 0-9-4 6-8 9-18z','#e3b27c')+L('M-24 224q22 14 44 0','#f3d3a6',5)+L('M-34 182q10-8 20-2M8 180q10-6 20 2','#3a1c10',3)+(p?each(5,i=>L(`M${78+i*9} 250v-${18+(i*7)%12}`,'#2f7a3f',3)+C(78+i*9,230-(i*7)%12,6,['#ffd21f','#fff','#ffb5c8','#fff','#ffd21f'][i]))+R(-116,222,44,28,'#e4dfd8',3)+T(-94,241,'NANA',14,'#6b665f'):R(78,238,44,12,'#ff7a1a',3)+R(70,230,20,18,'#ff7a1a',3)+R(120,241,34,6,'#c5c0b9',3)+L('M74 230q8-12 18 0','#1a1410',4))}
+
+function disco(p){return each(16,i=>{let a=i*.72,r=70+(i*29)%80;return `<ellipse cx="${Math.cos(a)*r*1.1}" cy="${130+Math.sin(a)*r*.62}" rx="6" ry="4" fill="${['#ff7ab8','#ffd21f','#7de3ff'][i%3]}" opacity=".85"/>`})+L('M0 40v42','#c5c0b9',3)+C(0,120,40,'#b9c4e6')+`<g>${each(5,r=>each(7,c=>{let y=90+r*13,w=Math.sqrt(Math.max(0,1600-(y+6-120)**2)),x=-w+c*w*2/7;return R(x+1,y,w*2/7-2,11,['#fff','#8fa0d8','#dfe6ff','#7de3ff','#ff9fd0','#6a78b8'][(r*3+c*2)%6],1)}))}</g>`+(p?R(-84,184,168,34,'#ff3d8b',4)+T(0,208,'#LIGHTITUP',22,'#fff'):'')}
+function lights(p){return P('M-110 252V140l20 0v22h32v24h32v24h32v24h32v18z','#4d4a72')+P('M-90 140h-20v112h20zM-58 162h-32v6h32zM-26 186h-32v6h32zM6 210h-32v6h32zM38 234H6v6h32z','#7a77a8')+L('M-118 74Q-70 130-30 118T50 158 124 190','#1a1410',3)+[[-104,90],[-78,110],[-50,119],[-20,120],[10,134],[42,154],[74,170],[104,183]].map(([x,y])=>C(x,y+8,17,'#ffd21f','opacity=".22"')+C(x,y+8,7,'#ffe98f')).join('')+R(84,200,40,50,'#8d8aa8',3)+(p?P('M124 200l20 8v46l-20-4z','#6d6a8a')+R(92,208,24,34,'#1a1410')+L('M97 214h14M97 222h14M97 230h14','#ff5a36',3)+G('rotate(35 74 246)',L('M69 240v-8q5-7 10 0','#c5c0b9',3)+R(66,240,16,13,'#c9923d',2)):C(112,224,3,'#1a1410')+L('M112 226v8','#1a1410',2)+C(112,240,6,'none','stroke="#ffd21f" stroke-width="3"')+L('M112 246v10l4-2','#ffd21f',3))}
+function arms(p){return seat('#7de3ff','#c5c0b9',0)+(p?[-28,28].map(x=>R(x-3,192,6,8,'#c5c0b9')+R(x-3,190,6,3,'#fff')).join('')+G('translate(104 236) rotate(-18)',P('M-34 0h44v12l-44-4z','#dfe6ff')+L('M-34 8l44 5','#8d8aa8',2,'stroke-dasharray="2 4"')+R(8,-3,20,18,'#ff7a1a',5)+R(14,3,8,7,'#1b1740',3)):[-28,28].map(x=>C(x-3,199,2,'#1a1410')+C(x+4,199,2,'#1a1410')).join('')+P('M92 250l5-36h32l5 36z','#e3b27c')+L('M102 214q11-20 22 0','#e3b27c',3)+L('M106 218v-20h14M112 218v-14h16','#c5c0b9',5))}
+function tag(p){return p?L('M-104 190V104l26 50 22-54 4 84M-30 144q0-34 24-32t18 40-32 26-10-34M70 112q-34-10-34 14t30 22-4 40-34-6M122 104q-36-4-32 20t28 24-2 42-32-8','#ff3d8b',9)+[[-104,190,28],[-52,184,18],[-8,178,34],[62,188,22],[106,190,30]].map(([x,y,h])=>L(`M${x} ${y}v${h}`,'#ff3d8b',3)).join('')
+ :T(4,192,'MOSS',98,'#120f33','stroke="#120f33" stroke-width="22" stroke-linejoin="round" textLength="250" lengthAdjust="spacingAndGlyphs"')+T(-2,186,'MOSS',98,'#7de3ff','stroke="#fff" stroke-width="10" stroke-linejoin="round" paint-order="stroke" textLength="250" lengthAdjust="spacingAndGlyphs"')+`<g clip-path="inset(0)">${T(-2,186,'MOSS',98,'url(#moss)','textLength="250" lengthAdjust="spacingAndGlyphs"')}</g>`+P('M-116 112l5 11 11 5-11 5-5 11-5-11-11-5 11-5zM128 92l4 9 9 4-9 4-4 9-4-9-9-4 9-4z','#fff')}
+function pillars(p){let c=['#ff3d8b','#ffd21f','#7de3ff','#ff7a1a'];return c.map((k,i)=>{let x=-126+i*70;return R(x,40,42,212,k)+R(x+28,40,14,212,'#000',0,'opacity=".22"')+R(x-6,36,54,12,'#6d6a8a')+shade(x+21,252,28)}).join('')+(p?suitcase(0,280):R(-34,268,68,7,'#e3b27c',4)+C(-20,278,5,'#fff')+C(20,278,5,'#fff'))}
+function clinic(p){let m=(y,c)=>R(-104,y-32,34,34,'#fff',4)+P(`M${-92} ${y-27}h10v7h7v10h-7v7h-10v-7h-7v-10h7z`,'#ff3d5a')+T(-4,y-3,'CLINIC',34,c)+P(`M62 ${y-20}h20v-10l24 16-24 16v-10H62z`,c);return p?shade(0,284,136)+P('M-128 280V126q0-10 10-10h196q22 0 32 26l12 38q12 6 12 20v80z','#fff')+P('M88 132h6q12 4 20 32l4 16H88z','#8fd0e0')+T(-66,234,'PLUMBING',17,'#8d8aa8')+R(-128,256,262,8,'#0f7f96')+C(-78,280,18,'#1a1410')+C(82,280,18,'#1a1410')+C(-78,280,7,'#c5c0b9')+C(82,280,7,'#c5c0b9')+G('translate(-14 74) scale(.84)',m(136,'#1b1740')):m(150,'#ffd21f')+T(0,190,'FREE. LEFT AT THE LIGHTS.',17,'#fff')}
+
+/* backdrops: x runs across six stations of 420, with room to spare at both ends */
+const W=420,X0=-1260,N=12;
+function back(s){
+ const tile=fn=>each(N,i=>G(`translate(${X0+i*W} 0)`,fn(i)));
+ if(s===0){const c=['#d9573b','#e8a13a','#d9573b','#5f9e8f','#c2607a','#e07b4a'];
+  return tile(i=>P('M-210 90h60V40h70v26h90V20h60v50h80V44h60v46h-420z','#74b9cb'))+tile(i=>{let k=((i-3)%6+6)%6,col=k===5?'#c98a5a':c[k];return R(-210,24,420,196,col)+each(9,r=>L(`M-210 ${46+r*20}H210`,'#000',1.2,'opacity=".1"'))+R(-210,16,420,12,'#f3e3d3')+R(-210,28,420,5,'#000',0,'opacity=".15"')+R(-210,210,420,10,'#000',0,'opacity=".2"')+R(-192,112,52,108,'#1f3b47',2)+R(-186,118,40,60,'#9fd6e6')+P('M-200 112h68l-8-20h-52z','#fff')+P('M-186 92h13l-4 20h-13zM-160 92h13l2 20h-13z',col)+C(-148,190,3,'#ffd21f')})+R(X0-210,220,N*W,32,'#d8d1c9')+tile(()=>each(6,j=>R(-210+j*70,220,1.5,32,'#a7a098')))+R(X0-210,250,N*W,4,'#a7a098')+R(X0-210,254,N*W,60,'#4a4a50')}
+ if(s===1){return tile(i=>P('M-210 150q60-50 130-30t130-14 160 34v80h-420z','#a5d9a0'))+tile(i=>{let a=i%2,b=['#f0785a','#4fa3c4','#f4f0e8','#c2607a'][i%4];return R(-168,96,150,124,b)+P('M-184 98l91-62 91 62z',a?'#5a3a4a':'#7a4a3a')+R(-150,118,34,40,'#fff')+R(-146,122,26,32,'#bfe6f2')+R(-88,140,34,80,'#2d4a5a')+C(-60,182,3,'#ffd21f')+R(40,120,130,100,['#f4f0e8','#c2607a','#4fa3c4','#f0785a'][i%4])+P('M28 122l77-54 77 54z',a?'#7a4a3a':'#5a3a4a')+R(62,142,36,36,'#fff')+R(66,146,28,28,'#bfe6f2')+R(118,142,36,36,'#fff')+R(122,146,28,28,'#bfe6f2')})+R(X0-210,206,N*W,18,'#4f9d57')+tile(()=>each(14,j=>C(-200+j*30,206,17,'#4f9d57')))+R(X0-210,222,N*W,30,'#e0dad2')+R(X0-210,250,N*W,4,'#a7a098')+R(X0-210,254,N*W,60,'#55555c')}
+ if(s===2){return C(600,120,54,'#ffe08a')+tile(i=>P('M-210 176q80-70 190-34t230-20v110h-420z','#c8647e'))+tile(i=>P('M-210 196q110-44 210-14t210-10v90h-420z','#8d4468')+R(-196,130,8,80,'#4a2440')+`<ellipse cx="-192" cy="112" rx="28" ry="48" fill="#6b3256"/><ellipse cx="180" cy="140" rx="22" ry="38" fill="#7b3a5e"/>`+R(177,160,6,50,'#4a2440'))+R(X0-210,216,N*W,100,'#5a8a5f')+tile(()=>P('M-210 230h420v74h-420z','#d79a76')+P('M-210 228h420v5h-420z','#b87a5a')+each(5,j=>L(`M${-190+j*86} 224l-3-10m3 10l4-12`,'#3f6b45',3)))}
+ return R(X0-210,-40,N*W,300,'#1b1740')+tile(i=>R(-210,58,420,162,'#3a3668')+L('M-210 112h420M-210 166h420','#2b2756',2)+R(-196,40,34,212,'#565289')+R(-172,40,10,212,'#3f3b70')+P('M-34 44h68l96 176h-260z','#ffe98f','opacity=".13"')+R(-34,40,68,7,'#ffe98f',3))+R(X0-210,8,N*W,34,'#4a467c')+R(X0-210,38,N*W,5,'#2b2756')+tile(()=>each(3,j=>R(-150+j*140,-24,96,24,'#ffd21f',4)+R(-142+j*140,-18,80,10,'#1b1740')+R(-150+j*140,0,96,4,'#c5c0b9')))+R(X0-210,220,N*W,32,'#6d6a96')+R(X0-210,250,N*W,4,'#4a467c')+R(X0-210,254,N*W,60,'#262250')
+}
+function walker(){return `<ellipse cx="0" cy="0" rx="20" ry="4" fill="#000" opacity=".25"/><g id="legL"><path d="M-6-36h9V-3h7v4H-6z" fill="#1a1410"/></g><g id="legR"><path d="M-3-36h9V-3h7v4H-3z" fill="#3a3230"/></g><path d="M-14-32q-2-40 14-44 16 4 14 44z" fill="#fff"/><path d="M-14-32q-1-10 0-18h28q1 8 0 18z" fill="#1d6fd1"/><g id="armL"><path d="M-4-66h8v28h-8z" fill="#e4dfd8"/></g><circle cx="1" cy="-86" r="11" fill="#a8663f"/><path d="M-11-86q-2-15 12-15 13 0 12 11-12 2-15-3-2 6-9 7z" fill="#1a1410"/>`}
+
+/* ---------- state ---------- */
+const $=id=>document.getElementById(id),KEY='permission-line-1',still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const byStreet=[0,1,2,3].map(s=>ACTS.map((a,i)=>i).filter(i=>ACTS[i].s===s));
+const STEPS=[];byStreet.forEach((ids,s)=>{STEPS.push({k:'in',s});ids.forEach((a,j)=>STEPS.push({k:'put',s,a,j,p:1}));STEPS.push({k:'turn',s});[...ids].reverse().forEach((a,j)=>STEPS.push({k:'put',s,a,j:5-j,p:2,m:j}))});
+const fresh=()=>({v:1,i:0,view:'walk',r1:{},r2:{},guess:null});
+let S=fresh(),busy=false,cam=0,val=50,shown=-1,drawn='',timers=[];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const ok=d=>d&&d.v===1&&d.i>=0&&d.i<=STEPS.length&&d.r1&&d.r2;
+const later=(f,t)=>timers.push(setTimeout(f,still?Math.min(t,250):t));
+
+/* ---------- the reading. Pure: takes both passes, returns what they show ---------- */
+function read(r1,r2){
+ const done=ACTS.map((a,i)=>i).filter(i=>i in r1&&i in r2),avg=v=>v.length?v.reduce((x,y)=>x+y,0)/v.length:0;
+ const mv=i=>r2[i]-r1[i],to1=i=>ACTS[i].a?-mv(i):mv(i); // to1: movement caused by the fact becoming pole 1
+ const facts=Object.keys(FACTS).map(f=>{const ids=done.filter(i=>ACTS[i].f===f),v=ids.map(to1),e=avg(v),sd=Math.sqrt(avg(v.map(x=>(x-e)**2)));
+  return {f,ids,e,same:v.filter(x=>x*e>0).length,sd}}).sort((a,b)=>Math.abs(b.e)-Math.abs(a.e));
+ // spread is pooled over all six facts, so answers that jump about everywhere don't pass for a rule
+ const CUT=2.2,spread=Math.sqrt(avg(facts.map(x=>x.sd**2)));facts.forEach(x=>x.firm=Math.abs(x.e)/(spread/Math.sqrt(x.ids.length||1)+3));
+ const [A,B,D]=facts,close=facts.filter(x=>Math.abs(x.e)>=8&&Math.abs(x.e)>=.7*Math.abs(A.e)),side=x=>FACTS[x.f][x.e<0?'neg':'pos'],big=avg(done.map(i=>Math.abs(mv(i))));
+ const first=avg(done.map(i=>r1[i])),use=avg(done.filter(i=>ACTS[i].u).map(i=>r1[i]))-avg(done.filter(i=>!ACTS[i].u).map(i=>r1[i]));
+ const all=[...done.map(i=>r1[i]),...done.map(i=>r2[i])],giftShare=all.filter(x=>x>50).length/all.length;
+ let kind,rule,ask,pair=null;
+ if(close.length>=4&&A.firm>=CUT){kind='many';rule=OTHER.many.rule;ask=OTHER.many.ask}
+ else if(Math.abs(A.e)>=8&&A.firm>=CUT){kind='fact';ask=side(A).ask;
+  if(Math.abs(B.e)>=8&&Math.abs(B.e)>=.7*Math.abs(A.e)&&B.firm>=CUT&&!(Math.abs(D.e)>=.9*Math.abs(B.e)&&D.firm>=CUT)){pair=B;rule=`It’s a gift if ${side(A).iff} and ${side(B).iff}.`}else rule=side(A).rule}
+ else{kind=big>=12?'cases':giftShare>=.85&&avg(all)>=68?'all':giftShare<=.15&&avg(all)<=32?'none':use>=15?'use':use<=-15?'fun':'thing';rule=OTHER[kind].rule;ask=OTHER[kind].ask}
+ // bad news against good news, judged by the player's own direction on each fact
+ const live=facts.filter(x=>Math.abs(x.e)>=5),down=[],up=[];
+ live.forEach(x=>x.ids.forEach(i=>{const worse=(ACTS[i].a===0)===(x.e<0);(worse?down:up).push(worse?-mv(i):mv(i))}));
+ return {done,facts,close,A,B,kind,rule,ask,pair,big,first,use,mv,to1,crossed:done.filter(i=>(r1[i]-50)*(r2[i]-50)<0),down:avg(down),up:avg(up),pairs:Math.min(down.length,up.length)}
+}
+const n0=x=>Math.round(Math.abs(x)),pts=x=>`${n0(x)} ${n0(x)===1?'point':'points'}`,dir=x=>x<0?'toward vandalism':'toward gift',num=n=>['no','one','two','three','four','five','six'][n]??n;
+function findings(r){
+ const o=[],add=(h,p)=>o.push([h,p]),per=r.A.ids.length;
+ if(r.kind==='fact'){const x=[...r.A.ids].sort((a,b)=>r.to1(a)*Math.sign(r.A.e)-r.to1(b)*Math.sign(r.A.e))[0],m=r.mv(x),al=r.to1(x)*Math.sign(r.A.e),a=ACTS[x];
+  if(al<=2)add('The one that broke your rule',`${a.n}. Then: “${a.w[1-a.a]}” ${m===0?'You left it exactly where it was.':`You moved it ${pts(m)} ${dir(m)}, against your own rule.`}`);
+  else if(per>=3)add('You never broke it',`All ${num(per)} times ${r.pair?'the first':'that'} fact changed, you moved the same way.`)}
+ if(r.pairs>=3&&Math.abs(r.down-r.up)>=8)r.down>r.up?add('Bad news beat good news',`Learning something bad cost an act ${pts(r.down)}. Learning something good earned it ${n0(r.up)}.`):add('You forgive fast',`Learning something good earned an act ${pts(r.up)}. Learning something bad cost it ${n0(r.down)}.`);
+ if(r.kind!=='use'&&r.kind!=='fun'&&Math.abs(r.use)>=12)r.use>0?add('Useful got a head start',`On the first pass, acts with a job to do sat ${pts(r.use)} closer to gift than acts that were only for looking at.`):add('Useless got a head start',`On the first pass, acts that were only for looking at sat ${pts(r.use)} closer to gift than acts with a job to do.`);
+ const b=[...r.done].sort((x,y)=>Math.abs(r.mv(y))-Math.abs(r.mv(x)))[0];
+ if(Math.abs(r.mv(b))>=10)add('Your biggest swing',`${ACTS[b].n} went ${pts(r.mv(b))} ${dir(r.mv(b))}. “${ACTS[b].w[1-ACTS[b].a]}”`);
+ if(o.length<4&&r.crossed.length)add(`${r.crossed.length} of ${r.done.length} changed sides`,'Same act, one new fact, and it crossed the middle of the line.');
+ return o.slice(0,4)
+}
+function evidence(r){const per=r.A.ids.length;
+ if(r.kind==='fact'){const one=x=>`“${FACTS[x.f].one}” moved an act ${pts(x.e)} ${dir(x.e)} on average`;
+  return `The line is 100 points long. ${one(r.A)}${r.pair?`, and ${one(r.pair)}`:''}. ${r.A.firm<2.8?`You hold it loosely, though: the ${num(per)} answers behind it are spread wide.`:r.pair?(Math.abs(r.facts[2].e)<.6*Math.abs(r.pair.e)?'Nothing else came close.':''):Math.abs(r.B.e)<.5*Math.abs(r.A.e)?'Nothing else came close.':r.close.length>1?`“${FACTS[r.B.f].one}” wasn’t far behind.`:''}`.trim()}
+ if(r.kind==='many')return `You moved for nearly everything: ${r.close.length<6?num(r.close.length)+' of the six facts':'all six facts'} pulled about as hard as each other. The strongest was “${FACTS[r.A.f].one}”, ${pts(r.A.e)} ${dir(r.A.e)} on average.`;
+ if(r.kind==='cases')return `You moved acts ${pts(r.big)} on average, but the same fact pushed some up and others down. No single fact explains your answers. “${FACTS[r.A.f].one}” came closest, ${pts(r.A.e)} ${dir(r.A.e)} on average.`;
+ if(r.kind==='use')return `The new facts barely moved you. What did the work was the act itself: useful ones started ${pts(r.use)} closer to gift than the rest.`;
+ if(r.kind==='fun')return `The new facts barely moved you. What did the work was the act itself: ones that were only for looking at started ${pts(r.use)} closer to gift than useful ones.`;
+ return `One fact changed on every act, and you moved ${n0(r.big)===0?'nothing':`only ${pts(r.big)} on average`}. Who did it, who agreed and how well it was made didn’t change your mind.`}
+function called(r){const g=S.guess;if(!g)return '';if(r.kind==='many'||r.kind==='cases')return g==='none'?'You guessed nothing would move you. Plenty did.':`You guessed ${FACTS[g].q[0].toLowerCase()+FACTS[g].q.slice(1)}. It’s not that simple.`;const top=r.kind==='fact'?r.A.f:'none',low=k=>k==='none'?'nothing would':FACTS[k].q[0].toLowerCase()+FACTS[k].q.slice(1);
+ if(g===top||(r.pair&&g===r.pair.f))return 'You called it.';
+ if(top==='none')return `You guessed ${low(g)}. Your answers don’t show that.`;
+ return g==='none'?`You guessed nothing would move you. This did.`:`You guessed ${low(g)}. It was ${low(top)}.`}
+
+/* ---------- street ---------- */
+const stage=$('stage');
+function pole(i){const st=STEPS[S.i],a=ACTS[i];return (i in S.r2||(st?.p===2&&st.a===i&&shown===i))?1-a.a:a.a}
+function paint(s){
+ const sig=s+':'+byStreet[s].map(pole).join('');if(sig===drawn)return;
+ const re=drawn[0]!==String(s);drawn=sig;
+ if(re)stage.innerHTML=`<defs><linearGradient id="moss" x1="0" y1="0" x2="0" y2="1"><stop offset=".25" stop-color="#7de3ff"/><stop offset=".8" stop-color="#ff3d8b"/></linearGradient><linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b4a8f"/><stop offset=".6" stop-color="#f6a5a0"/></linearGradient></defs>${s===2?'<rect width="100%" height="100%" fill="url(#dusk)"/>':''}<g id="world">${back(s)}<g id="acts"></g></g><g id="me">${walker()}</g>`;
+ $('acts').innerHTML=byStreet[s].map((a,j)=>G(`translate(${j*W} 0)`,ACTS[a].d(pole(a)))).join('')
+}
+function look(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!$('world'))return;const k=Math.min(h/300,w/304),st=STEPS[S.i],bk=st&&(st.p===2||st.k==='turn'),off=Math.min(148,w/k/2-22);
+ $('world').setAttribute('transform',`translate(${w/2-cam*k} ${h-300*k}) scale(${k})`);
+ $('me').setAttribute('transform',`translate(${w/2+(bk?off:-off)*k} ${h-7*k}) scale(${bk?-k*.92:k*.92} ${k*.92})`)}
+let raf=0;
+function go(x,then){cancelAnimationFrame(raf);const from=cam,d=x-from;if(still||!d){cam=x;look();then?.();return}
+ const t0=performance.now(),ms=Math.min(1100,520+Math.abs(d)*.3);stage.classList.add('walking');
+ const f=t=>{const q=Math.min(1,Math.max(0,(t-t0)/ms)),e=q<.5?2*q*q:1-(2-2*q)**2/2;cam=from+d*e;look();if(q<1)raf=requestAnimationFrame(f);else{stage.classList.remove('walking');then?.()}};raf=requestAnimationFrame(f)}
+
+/* ---------- screens ---------- */
+function show(){
+ timers.forEach(clearTimeout);timers=[];busy=false;
+ $('walk').hidden=S.view!=='walk';$('guess').hidden=S.view!=='guess';$('reading').hidden=S.view!=='read';
+ save();
+ if(S.view==='guess'){scrollTo(0,0);return}
+ if(S.view==='read'){reading();return}
+ const st=STEPS[S.i];if(!st){S.view='guess';return show()}
+ document.body.dataset.s=st.s;
+ if(S.i)$('where').textContent=STREETS[st.s];else $('where').innerHTML='<a class="home" href="/public-works#builds">More from Alex Morris</a>';
+ $('pips').innerHTML=S.i?each(4,s=>`<i class="${byStreet[s].every(a=>a in S.r2)?'on':''}"></i>`):'';
+ $('back').disabled=!STEPS.slice(0,S.i).some(x=>x.k==='put');
+ const put=st.k==='put';$('talk').hidden=put;$('place').hidden=!put;
+ if(put)placing(st);else talking(st)
+}
+function talking(st){
+ shown=-1;paint(st.s);let h,p,b='Keep walking',early=false;
+ if(st.k==='turn'){h='Turn around.';p=st.s?'Same six things, one new fact each.':'Same street, same six things. One fact about each has changed. Move it, or leave it where it was.';b='Walk back';go(5*W)}
+ else{cam=0;look();
+  if(!st.s){h='The Permission Line';p='24 things people did to a street that wasn’t theirs. Put each one somewhere between vandalism and gift. Then walk back, because one fact about each will have changed.';b='Start walking'}
+  else{const ids=byStreet[st.s-1],m=i=>S.r2[i]-S.r1[i],x=[...ids].sort((a,b)=>Math.abs(m(b))-Math.abs(m(a)))[0];
+   h=STREETS[st.s]+'.';p=Math.abs(m(x))<5?'Nothing on that street moved you much.':`Biggest swing on that street: ${ACTS[x].n.toLowerCase()}, ${pts(m(x))} ${dir(m(x))}.`;early=st.s>=2}}
+ $('th').textContent=h;$('tp').textContent=p;
+ $('tb').innerHTML=`<button class="go" id="next">${b}</button>${early?'<button class="quiet" id="early">Read me now</button>':''}`;
+ $('next').onclick=()=>{S.i++;show();$('line').focus({preventScroll:true})};
+ if(early)$('early').onclick=()=>{S.view='guess';show()};
+ if(S.i)$('next').focus({preventScroll:true})
+}
+function placing(st){
+ const a=ACTS[st.a],two=st.p===2,old=S.r1[st.a];
+ shown=-1;paint(st.s);
+ const arrive=()=>{if(two&&STEPS[S.i]===st){shown=st.a;paint(st.s)}};
+ go(st.j*W,arrive);
+ $('act').textContent=a.t;
+ $('was').hidden=!two;$('was').textContent=a.w[a.a];
+ $('plate').textContent=two?a.w[1-a.a]:a.w[a.a];
+ $('plate').classList.remove('flip');if(two){void $('plate').offsetWidth;$('plate').classList.add('flip')}
+ val=two?old:50;$('old').hidden=!two;if(two)$('old').style.left=old+'%';
+ $('now').className='dot ready';$('leave').hidden=!two;$('hint').hidden=two;
+ $('hint').innerHTML=st.s===0&&st.p===1&&st.j<2?'Tap the line, or drag and let go.<span class="keys"> Keys 1 to 9 work too.</span>':'';
+ stage.setAttribute('aria-label','Drawing: '+a.t);
+ dot()
+}
+function dot(){const st=STEPS[S.i],two=st.p===2,old=S.r1[st.a];$('now').style.left=val+'%';$('line').setAttribute('aria-valuenow',Math.round(val));
+ $('line').setAttribute('aria-valuetext',val===50?'in the middle':`${Math.round(val)} out of 100, ${val<50?'nearer vandalism':'nearer gift'}`);
+ $('gap').hidden=!two;if(two){$('gap').style.left=Math.min(val,old)+'%';$('gap').style.width=Math.abs(val-old)+'%'}
+ $('now').hidden=two&&val===old&&$('now').classList.contains('ready')}
+function touch(v){val=Math.max(0,Math.min(100,v));$('now').className='dot'+(STEPS[S.i].p===2?' two':'');dot()}
+function commit(){if(busy)return;busy=true;const st=STEPS[S.i],old=S.r1[st.a];
+ if(st.p===2&&Math.abs(val-old)<=2)val=old;val=Math.round(val);
+ touch(val);$('now').classList.add('set');(st.p===2?S.r2:S.r1)[st.a]=val;save();
+ later(()=>{S.i++;show()},st.p===2?620:420)}
+const line=$('line');let drag=false;
+const at=e=>{const b=line.firstElementChild.getBoundingClientRect();return (e.clientX-b.left)/b.width*100};
+line.addEventListener('pointerdown',e=>{if(busy||e.button>0)return;drag=true;try{line.setPointerCapture(e.pointerId)}catch{}touch(at(e))});
+line.addEventListener('pointermove',e=>{if(drag&&!busy)touch(at(e))});
+line.addEventListener('pointerup',e=>{if(!drag)return;drag=false;if(!busy){touch(at(e));commit()}});
+line.addEventListener('pointercancel',()=>{drag=false;if(!busy)placing(STEPS[S.i])});
+addEventListener('keydown',e=>{if(S.view!=='walk'||e.metaKey||e.ctrlKey||e.altKey)return;const st=STEPS[S.i];
+ if(e.key==='Backspace'&&!$('back').disabled){e.preventDefault();undo();return}
+ if(st?.k!=='put'||busy)return;
+ if(e.key==='ArrowLeft'||e.key==='ArrowDown'){e.preventDefault();touch(val-5)}
+ else if(e.key==='ArrowRight'||e.key==='ArrowUp'){e.preventDefault();touch(val+5)}
+ else if(e.key==='Home'){e.preventDefault();touch(0)}else if(e.key==='End'){e.preventDefault();touch(100)}
+ else if(/^[1-9]$/.test(e.key)){e.preventDefault();touch((e.key-1)*12.5);commit()}
+ else if((e.key==='Enter'||e.key===' ')&&(e.target===line||e.target===document.body)&&!e.repeat){e.preventDefault();commit()}});
+$('leave').onclick=()=>{if(busy)return;val=S.r1[STEPS[S.i].a];commit();line.focus({preventScroll:true})};
+function undo(){let i=S.i;if(busy){timers.forEach(clearTimeout)}else do i--;while(i>0&&STEPS[i].k!=='put');
+ const st=STEPS[i];if(st?.k!=='put')return;delete (st.p===2?S.r2:S.r1)[st.a];S.i=i;show()}
+$('back').onclick=()=>{undo();line.focus({preventScroll:true})};
+
+$('opts').innerHTML=[...Object.entries(FACTS).map(([k,f])=>[k,f.q]),['none','Nothing. I judge the thing itself']].map(([k,t])=>`<button data-k="${k}">${t}</button>`).join('');
+$('opts').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.guess=b.dataset.k;S.view='read';show();$('rule').focus({preventScroll:true})};
+
+function reading(){
+ document.body.dataset.s=0;scrollTo(0,0);
+ const r=read(S.r1,S.r2),max=Math.max(30,...r.facts.map(x=>Math.abs(x.e))),per=r.done.length/6;
+ $('called').textContent=called(r);$('rule').textContent=r.rule;$('ev').textContent=evidence(r);$('ask').textContent=r.ask;
+ if(!$('reader'))$('wall').insertAdjacentHTML('beforeend',`<svg id="reader" viewBox="-26 -104 52 110" aria-hidden="true">${G('scale(-1 1)',walker().replace(/ id="\w+"/g,''))}</svg>`);
+ $('fx').innerHTML=r.facts.map((x,i)=>{const w=Math.abs(x.e)/max*38,g=x.e>0;return `<div class="fx ${r.kind==='fact'&&(!i||x===r.pair)?'top':''}"><strong>${FACTS[x.f].one}</strong><div class="b"><i class="${g?'g':''}" style="width:${w}%;${g?'left':'right'}:50%"></i><b style="${g?'left':'right'}:${50+w}%">${n0(x.e)}</b></div></div>`}).join('');
+ const F=findings(r);$('finds').innerHTML=F.map(([h,p])=>`<div><h3>${h}</h3><p>${p}</p></div>`).join('');
+ $('rows').innerHTML=[...r.done].sort((a,b)=>Math.abs(r.mv(b))-Math.abs(r.mv(a))).map(i=>{const a=S.r1[i],b=S.r2[i];return `<div class="row"><strong>${ACTS[i].n}</strong><div class="tr" role="img" aria-label="First ${a}, then ${b}, out of 100"><i style="left:${Math.min(a,b)}%;width:${Math.abs(a-b)}%"></i><b style="left:${a}%"></b><em style="left:${b}%"></em></div></div>`}).join('');
+ $('more').hidden=per>=4;$('copy').className=per>=4?'go':'quiet';
+ $('note').textContent=`The acts are invented. Each fact was tested on ${num(per)} acts, half getting better news and half worse, so read a gap under about 8 points as noise.${per<4?' This is an early reading, and it can still change.':''}`;
+ $('copied').textContent='';
+ $('copy').onclick=async()=>{const t=['The Permission Line',r.rule,'',evidence(r),'',...r.facts.map(x=>`${FACTS[x.f].one}: ${Math.round(Math.abs(x.e))?`${pts(x.e)} ${dir(x.e)}`:'no change'}`),'',...F.map(([h,p])=>`${h}. ${p}`),'',r.ask].join('\n');
+  try{await navigator.clipboard.writeText(t);$('copied').textContent='Copied.'}catch{$('copied').textContent='Copying is blocked here. Select the text instead.'}}
+}
+$('more').onclick=()=>{S.view='walk';S.guess=null;show()};
+let sure=0;$('again').onclick=()=>{const b=$('again');if(!sure){sure=1;b.textContent='Clear all answers?';setTimeout(()=>{sure=0;b.textContent='Start over'},4000);return}sure=0;b.textContent='Start over';S=fresh();drawn='';cam=0;show();scrollTo(0,0)};
+
+const ro=new ResizeObserver(look);ro.observe(stage);
+const hot=self.claude?.hot;hot?.snapshot?.(()=>S);
+const start=d=>{let o=ok(d)?d:null;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch{}if(ok(o))S=o;show()};
+hot?.ready?hot.ready(start):start(hot?.data);
+self.__pl={read,ACTS,FACTS,STEPS,get S(){return S}};
+}
+</script>
+</body></html>
