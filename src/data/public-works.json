@@ -7,8 +7,8 @@
       "items": [
         {
           "name": "The Newsletter",
-          "url": "/writing/",
-          "description": "Every free issue since 2020. Search it, browse by theme, or start with reader favorites.",
+          "url": "https://stratscraps.substack.com/",
+          "description": "STRAT_SCRAPS, by email. Read the latest and subscribe on Substack.",
           "image": "/works/newsletter.svg",
           "color": "#f1ede4",
           "ink": "#111",
@@ -16,10 +16,10 @@
           "wide": true
         },
         {
-          "name": "Subscribe",
-          "url": "https://stratscraps.substack.com/",
-          "description": "Get STRAT_SCRAPS by email, on Substack.",
-          "image": "/works/subscribe.svg",
+          "name": "The Archive",
+          "url": "/writing/",
+          "description": "All the free newsletter issues since 2020. Search them, or browse by theme.",
+          "image": "/works/archive.svg",
           "color": "#8fd0ff",
           "ink": "#111",
           "font": "archivo",
