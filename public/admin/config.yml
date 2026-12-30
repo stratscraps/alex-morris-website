@@ -58,21 +58,19 @@ collections:
         file: "src/data/builds.json"
         fields:
           - { label: "Page Title", name: "pageTitle", widget: "string" }
-          - { label: "Subtitle", name: "pageSubtitle", widget: "string" }
           - { label: "Description", name: "pageDescription", widget: "text" }
-          - label: "Sections"
-            name: "sections"
+          - label: "Builds (newest first)"
+            name: "items"
             widget: "list"
             fields:
-              - { label: "Section Title", name: "title", widget: "string" }
-              - label: "Builds"
-                name: "items"
-                widget: "list"
-                fields:
-                  - { label: "Name", name: "name", widget: "string" }
-                  - { label: "URL", name: "url", widget: "string" }
-                  - { label: "Description", name: "description", widget: "text" }
-                  - { label: "Screenshot (1200x750)", name: "image", widget: "image", required: false }
+              - { label: "Name", name: "name", widget: "string" }
+              - { label: "URL", name: "url", widget: "string" }
+              - { label: "Description", name: "description", widget: "string" }
+              - { label: "Tile Art (optional)", name: "image", widget: "image", required: false }
+              - { label: "Tile Color", name: "color", widget: "color", default: "#ff5130" }
+              - { label: "Lettering Color", name: "ink", widget: "color", default: "#111111" }
+              - { label: "Lettering", name: "font", widget: "select", options: ["archivo", "condensed", "serif", "mono"], default: "archivo" }
+              - { label: "Double Width", name: "wide", widget: "boolean", default: false, required: false }
 
       - name: "private-works"
         label: "Private Practice Page"

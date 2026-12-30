@@ -1,81 +1,136 @@
 {
   "pageTitle": "BUILDS",
-  "pageSubtitle": "Games · Tools · Archives",
-  "pageDescription": "Things I made to think with. They live all over the internet. This is the list.",
-  "sections": [
+  "pageDescription": "Games, tools, and archives by Alex Morris. A running list of finished things.",
+  "items": [
     {
-      "title": "Play",
-      "items": [
-        {
-          "name": "Signal",
-          "url": "https://stratscraps-signal.netlify.app/",
-          "description": "A strategy game about reading markets. The market knows something you don't.",
-          "image": "/builds/signal.jpg"
-        },
-        {
-          "name": "Handy Concepts",
-          "url": "https://handy-concepts.netlify.app/",
-          "description": "554 ideas that have a name, from the Abilene paradox to zugzwang. Deal a card or read the index.",
-          "image": "/builds/handy-concepts.jpg"
-        },
-        {
-          "name": "scrap.cards",
-          "url": "https://scrap.cards/",
-          "description": "One-line thoughts, tips, and ephemera, meant to be flipped through at random.",
-          "image": "/builds/scrap-cards.jpg"
-        },
-        {
-          "name": "Working Models",
-          "url": "https://claude.ai/artifact/5cwgoeLFdeofoK2UUgoGti",
-          "description": "Eight classic models, from desire paths to brand contagion, running live. Drag things and see what breaks."
-        }
-      ]
+      "name": "It's Funny Because It's True",
+      "url": "https://scraps-the-joke-is-on-us.stratscraps.chatgpt.site/#flip",
+      "description": "Human truths hidden in comedy, filed in a Rolodex.",
+      "image": "/builds/its-funny.svg",
+      "color": "#ff5130",
+      "ink": "#111111",
+      "font": "archivo",
+      "wide": false
     },
     {
-      "title": "Use",
-      "items": [
-        {
-          "name": "Ad Creation Toolbox",
-          "url": "https://stratscraps-ad-toolbox.netlify.app/",
-          "description": "36 tools for making ads, as an interactive map. Built on Shlomo Genchin's original.",
-          "image": "/builds/ad-toolbox.jpg"
-        },
-        {
-          "name": "WRKFLW",
-          "url": "https://wrkflw-strategy.netlify.app/",
-          "description": "A deep prompt builder to run with the LLM of your choice.",
-          "image": "/builds/wrkflw.jpg"
-        },
-        {
-          "name": "Ask the Archive",
-          "url": "https://research.stratscraps.com/",
-          "description": "Ask 200+ newsletter issues what they think about a topic. Paid subscribers only.",
-          "image": "/builds/archive.jpg"
-        }
-      ]
+      "name": "Sideways",
+      "url": "https://sideways.stratscraps.chatgpt.site/",
+      "description": "Everything I've saved, written, and scribbled, mapped by subject.",
+      "image": "/builds/sideways.svg",
+      "color": "#f7f7f5",
+      "ink": "#111111",
+      "font": "archivo",
+      "wide": true
     },
     {
-      "title": "Read",
-      "items": [
-        {
-          "name": "The Scrapbook",
-          "url": "https://scrapbook.stratscraps.com/",
-          "description": "The strategy and planning scrapbook, now a living website.",
-          "image": "/builds/scrapbook.jpg"
-        },
-        {
-          "name": "Stratscraps.net",
-          "url": "https://www.stratscraps.net/",
-          "description": "Every original piece from the newsletter, organized by theme.",
-          "image": "/builds/library.jpg"
-        },
-        {
-          "name": "Creatives on Strategists",
-          "url": "https://creativeonstrategy.stratscraps.net/",
-          "description": "I asked 106 agency people how strategy works inside their buildings.",
-          "image": "/builds/creatives.jpg"
-        }
-      ]
+      "name": "Commonplace",
+      "url": "https://commonplace-alex-collect.stratscraps.chatgpt.site/",
+      "description": "Keep what you read, watch, hear, and think.",
+      "image": "/builds/commonplace.svg",
+      "color": "#e0162b",
+      "ink": "#ffffff",
+      "font": "condensed",
+      "wide": false
+    },
+    {
+      "name": "Working Models",
+      "url": "https://claude.ai/artifact/5cwgoeLFdeofoK2UUgoGti",
+      "description": "Eight classic models, running live. Drag things.",
+      "image": "/builds/working-models.svg",
+      "color": "#0b0b0a",
+      "ink": "#f1ede4",
+      "font": "condensed",
+      "wide": false
+    },
+    {
+      "name": "Handy Concepts",
+      "url": "https://handy-concepts.netlify.app/",
+      "description": "554 ideas that have a name. Deal a card.",
+      "image": "/builds/handy-concepts.svg",
+      "color": "#1414ff",
+      "ink": "#ffffff",
+      "font": "archivo",
+      "wide": false
+    },
+    {
+      "name": "Signal",
+      "url": "https://stratscraps-signal.netlify.app/",
+      "description": "A strategy game about reading markets. The market knows something you don't.",
+      "image": "/builds/signal.svg",
+      "color": "#04140a",
+      "ink": "#3dff7c",
+      "font": "mono",
+      "wide": true
+    },
+    {
+      "name": "scrap.cards",
+      "url": "https://scrap.cards/",
+      "description": "One-line thoughts to flip through at random.",
+      "image": "/builds/scrap-cards.svg",
+      "color": "#ffd400",
+      "ink": "#111111",
+      "font": "archivo",
+      "wide": false
+    },
+    {
+      "name": "Ad Creation Toolbox",
+      "url": "https://stratscraps-ad-toolbox.netlify.app/",
+      "description": "36 tools for making ads. Built on Shlomo Genchin's original.",
+      "image": "/builds/ad-toolbox.svg",
+      "color": "#000000",
+      "ink": "#ffffff",
+      "font": "archivo",
+      "wide": false
+    },
+    {
+      "name": "WRKFLW",
+      "url": "https://wrkflw-strategy.netlify.app/",
+      "description": "A deep prompt builder for writing briefs.",
+      "image": "/builds/wrkflw.svg",
+      "color": "#e4e4e0",
+      "ink": "#111111",
+      "font": "mono",
+      "wide": false
+    },
+    {
+      "name": "Ask the Archive",
+      "url": "https://research.stratscraps.com/",
+      "description": "Put a question to 200+ newsletters. Paid subscribers only.",
+      "image": "/builds/ask-the-archive.svg",
+      "color": "#24211e",
+      "ink": "#ffffff",
+      "font": "serif",
+      "wide": false
+    },
+    {
+      "name": "The Scrapbook",
+      "url": "https://scrapbook.stratscraps.com/",
+      "description": "The strategy and planning scrapbook, now a living website.",
+      "image": "/builds/scrapbook.svg",
+      "color": "#ffffff",
+      "ink": "#111111",
+      "font": "serif",
+      "wide": true
+    },
+    {
+      "name": "Stratscraps.net",
+      "url": "https://www.stratscraps.net/",
+      "description": "Every original piece from the newsletter, by theme.",
+      "image": "/builds/stratscraps-net.svg",
+      "color": "#4caf7c",
+      "ink": "#111111",
+      "font": "archivo",
+      "wide": false
+    },
+    {
+      "name": "Creatives on Strategists",
+      "url": "https://creativeonstrategy.stratscraps.net/",
+      "description": "What 106 agency people really think.",
+      "image": "/builds/creatives-on-strategists.svg",
+      "color": "#ff9fc0",
+      "ink": "#111111",
+      "font": "archivo",
+      "wide": false
     }
   ]
 }
