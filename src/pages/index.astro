@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import homepageData from '../data/homepage.json';
 
-const { siteTitle, logoAlt, publicWorks, privateWorks, contactEmail, contactLabel, buildsLabel } = homepageData;
+const { siteTitle, logoAlt, publicWorks, privateWorks, contactEmail, contactLabel } = homepageData;
 ---
 
 <Layout title={siteTitle} theme="split">
@@ -43,12 +43,7 @@ const { siteTitle, logoAlt, publicWorks, privateWorks, contactEmail, contactLabe
     </a>
   </div>
 
-  <a href="/builds" class="builds-link"
-     data-cms="homepage" data-cms-path="buildsLabel">
-    {buildsLabel}
-  </a>
-
-  <a href={`mailto:${contactEmail}`} class="contact-link"
+  <a href={`mailto:${contactEmail}`} class="work-link"
      data-cms="homepage" data-cms-path="contactLabel">
     {contactLabel}
   </a>
@@ -61,7 +56,7 @@ const { siteTitle, logoAlt, publicWorks, privateWorks, contactEmail, contactLabe
 
 <style>
   /* Sits on the seam between the two halves, above the logo badge. */
-  .builds-link {
+  .work-link {
     position: fixed;
     top: 2rem;
     left: 50%;
@@ -77,8 +72,8 @@ const { siteTitle, logoAlt, publicWorks, privateWorks, contactEmail, contactLabe
     transition: background-color 200ms;
   }
 
-  .builds-link:hover { background: #6fce9c; }
-  .builds-link:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
+  .work-link:hover { background: #6fce9c; }
+  .work-link:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
 
   .logo-badge {
     background: rgba(255, 255, 255, 0.95);

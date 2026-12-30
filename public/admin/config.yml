@@ -30,12 +30,11 @@ collections:
               - { label: "Heading", name: "heading", widget: "string" }
               - { label: "Subtitle", name: "subtitle", widget: "string" }
               - { label: "Link", name: "link", widget: "string" }
-          - { label: "Builds Link Label", name: "buildsLabel", widget: "string" }
           - { label: "Contact Email", name: "contactEmail", widget: "string" }
           - { label: "Contact Label", name: "contactLabel", widget: "string" }
 
       - name: "public-works"
-        label: "Public Works Page (builds are edited under Builds Page)"
+        label: "Public Works Page (builds are edited under Builds)"
         file: "src/data/public-works.json"
         fields:
           - { label: "Page Title", name: "pageTitle", widget: "string" }
@@ -59,11 +58,9 @@ collections:
                   - { label: "Double Width", name: "wide", widget: "boolean", default: false, required: false }
 
       - name: "builds"
-        label: "Builds Page"
+        label: "Builds"
         file: "src/data/builds.json"
         fields:
-          - { label: "Page Title", name: "pageTitle", widget: "string" }
-          - { label: "Description", name: "pageDescription", widget: "text" }
           - label: "Builds (newest first)"
             name: "items"
             widget: "list"

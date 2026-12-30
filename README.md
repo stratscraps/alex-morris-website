@@ -57,8 +57,8 @@ Vercel automatically rebuilds and deploys on every push to `main`.
 
 ### Public Works Links
 
-Edit `src/data/public-works.json`, or use `/admin`. Builds live in `src/data/builds.json`
-and appear on both `/builds` and `/public-works`; put new ones first. Each tile looks like:
+Edit `src/data/public-works.json`, or use `/admin`. Builds live in `src/data/builds.json`;
+put new ones first. `/builds` redirects to that section. Each tile looks like:
 
 ```json
 {

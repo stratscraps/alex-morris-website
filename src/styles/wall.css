@@ -1,4 +1,4 @@
-/* Page frame shared by /builds and /public-works. TileWall reads --cols and --gap. */
+/* Page frame for /public-works. TileWall reads --cols and --gap. */
 .wall {
   --cols: 4;
   --gap: 20px;

@@ -7,8 +7,8 @@ import '../../styles/wall.css';
 
 const { pageTitle, pageDescription, sections } = publicWorksData;
 
-// Builds come from builds.json, so a new one lands here and on /builds.
-// They sit after the first section.
+// Builds have their own file and sit after the first section. New ones go at the
+// top of builds.json (or via /admin). /builds redirects to #builds (vercel.json).
 const walls = sections.map((section, i) => ({
   title: section.title,
   items: section.items,
@@ -36,7 +36,7 @@ walls.splice(1, 0, {
     </header>
 
     {walls.map((wall, i) => (
-      <section>
+      <section id={wall.cmsFile === 'builds' ? 'builds' : undefined}>
         {wall.titlePath
           ? <h2 data-cms={wall.cmsFile} data-cms-path={wall.titlePath}>{wall.title}</h2>
           : <h2>{wall.title}</h2>}

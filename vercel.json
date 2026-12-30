@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/builds", "destination": "/public-works#builds", "permanent": false },
+    { "source": "/builds/", "destination": "/public-works#builds", "permanent": false }
+  ]
+}
