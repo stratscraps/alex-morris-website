@@ -8,7 +8,7 @@
         {
           "name": "The Newsletter",
           "url": "https://stratscraps.substack.com/",
-          "description": "STRAT_SCRAPS, by email. Read the latest and subscribe on Substack.",
+          "description": "STRAT_SCRAPS. Read the latest and subscribe on Substack.",
           "image": "/works/photos/alpaca-delivery.webp",
           "alt": "An alpaca standing in a delivery truck among boxes",
           "preview": "/works/previews/alpaca-delivery.webp",
@@ -17,7 +17,7 @@
         {
           "name": "The Archive",
           "url": "/writing/",
-          "description": "All the free newsletter issues since 2020. Search them, or browse by theme.",
+          "description": "All the free newsletter issues since 2020. Search, or browse by theme.",
           "image": "/works/photos/sauce-binder.webp",
           "alt": "Condiment packets filed in a ring binder",
           "preview": "/works/previews/sauce-binder.webp",

@@ -12,7 +12,7 @@
     {
       "name": "The Permission Line",
       "url": "/permission-line/",
-      "description": "Vandalism or gift? Sort 24 things people did to a street, then see the rule you follow.",
+      "description": "Decide if something is vandalism or a gift to the community, then see the rule you follow.",
       "image": "/works/photos/cave-painting-car.webp",
       "alt": "Cave paintings on the wing of a rusting car",
       "preview": "/works/previews/cave-painting-car.webp",
@@ -39,7 +39,7 @@
     {
       "name": "Commonplace",
       "url": "https://commonplace-alex-collect.stratscraps.chatgpt.site/",
-      "description": "Keep what you read, watch, hear, and think.",
+      "description": "Keep what you read, watch, hear, and think, shared with friends.",
       "image": "/works/photos/zip-bag.webp",
       "alt": "An empty zip-top bag",
       "preview": "/works/previews/zip-bag.webp",
@@ -57,7 +57,7 @@
     {
       "name": "Handy Concepts",
       "url": "https://handy-concepts.netlify.app/",
-      "description": "554 ideas that have a name. Deal a card.",
+      "description": "554 concepts or ideas as note cards.",
       "image": "/works/photos/hand-in-armchair.webp",
       "alt": "A hand sitting in an orange armchair",
       "preview": "/works/previews/hand-in-armchair.webp",
@@ -66,7 +66,7 @@
     {
       "name": "Signal",
       "url": "https://stratscraps-signal.netlify.app/",
-      "description": "A strategy game about reading markets. The market knows something you don't.",
+      "description": "A strategy game about reading markets. I made this to learn product strategy.",
       "image": "/works/photos/camera-pigeon.webp",
       "alt": "A pigeon with camera lenses for an eye",
       "preview": "/works/previews/camera-pigeon.webp",
@@ -120,7 +120,7 @@
     {
       "name": "Creatives on Strategists",
       "url": "https://creativeonstrategy.stratscraps.net/",
-      "description": "What 106 agency people really think.",
+      "description": "What creatives think about strategy.",
       "image": "/works/photos/banana-and-knife.webp",
       "alt": "One hand points a banana, another points a knife",
       "preview": "/works/previews/banana-and-knife.webp",
