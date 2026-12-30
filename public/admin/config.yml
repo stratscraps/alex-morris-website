@@ -53,6 +53,27 @@ collections:
                   - { label: "URL", name: "url", widget: "string" }
                   - { label: "Description", name: "description", widget: "text", required: false }
 
+      - name: "builds"
+        label: "Builds Page"
+        file: "src/data/builds.json"
+        fields:
+          - { label: "Page Title", name: "pageTitle", widget: "string" }
+          - { label: "Subtitle", name: "pageSubtitle", widget: "string" }
+          - { label: "Description", name: "pageDescription", widget: "text" }
+          - label: "Sections"
+            name: "sections"
+            widget: "list"
+            fields:
+              - { label: "Section Title", name: "title", widget: "string" }
+              - label: "Builds"
+                name: "items"
+                widget: "list"
+                fields:
+                  - { label: "Name", name: "name", widget: "string" }
+                  - { label: "URL", name: "url", widget: "string" }
+                  - { label: "Description", name: "description", widget: "text" }
+                  - { label: "Screenshot (1200x750)", name: "image", widget: "image", required: false }
+
       - name: "private-works"
         label: "Private Practice Page"
         file: "src/data/private-works.json"

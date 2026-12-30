@@ -1,0 +1,81 @@
+{
+  "pageTitle": "BUILDS",
+  "pageSubtitle": "Games · Tools · Archives",
+  "pageDescription": "Things I made to think with. They live all over the internet. This is the list.",
+  "sections": [
+    {
+      "title": "Play",
+      "items": [
+        {
+          "name": "Signal",
+          "url": "https://stratscraps-signal.netlify.app/",
+          "description": "A strategy game about reading markets. The market knows something you don't.",
+          "image": "/builds/signal.jpg"
+        },
+        {
+          "name": "Handy Concepts",
+          "url": "https://handy-concepts.netlify.app/",
+          "description": "554 ideas that have a name, from the Abilene paradox to zugzwang. Deal a card or read the index.",
+          "image": "/builds/handy-concepts.jpg"
+        },
+        {
+          "name": "scrap.cards",
+          "url": "https://scrap.cards/",
+          "description": "One-line thoughts, tips, and ephemera, meant to be flipped through at random.",
+          "image": "/builds/scrap-cards.jpg"
+        },
+        {
+          "name": "Working Models",
+          "url": "https://claude.ai/artifact/5cwgoeLFdeofoK2UUgoGti",
+          "description": "Eight classic models, from desire paths to brand contagion, running live. Drag things and see what breaks."
+        }
+      ]
+    },
+    {
+      "title": "Use",
+      "items": [
+        {
+          "name": "Ad Creation Toolbox",
+          "url": "https://stratscraps-ad-toolbox.netlify.app/",
+          "description": "36 tools for making ads, as an interactive map. Built on Shlomo Genchin's original.",
+          "image": "/builds/ad-toolbox.jpg"
+        },
+        {
+          "name": "WRKFLW",
+          "url": "https://wrkflw-strategy.netlify.app/",
+          "description": "A deep prompt builder to run with the LLM of your choice.",
+          "image": "/builds/wrkflw.jpg"
+        },
+        {
+          "name": "Ask the Archive",
+          "url": "https://research.stratscraps.com/",
+          "description": "Ask 200+ newsletter issues what they think about a topic. Paid subscribers only.",
+          "image": "/builds/archive.jpg"
+        }
+      ]
+    },
+    {
+      "title": "Read",
+      "items": [
+        {
+          "name": "The Scrapbook",
+          "url": "https://scrapbook.stratscraps.com/",
+          "description": "The strategy and planning scrapbook, now a living website.",
+          "image": "/builds/scrapbook.jpg"
+        },
+        {
+          "name": "Stratscraps.net",
+          "url": "https://www.stratscraps.net/",
+          "description": "Every original piece from the newsletter, organized by theme.",
+          "image": "/builds/library.jpg"
+        },
+        {
+          "name": "Creatives on Strategists",
+          "url": "https://creativeonstrategy.stratscraps.net/",
+          "description": "I asked 106 agency people how strategy works inside their buildings.",
+          "image": "/builds/creatives.jpg"
+        }
+      ]
+    }
+  ]
+}

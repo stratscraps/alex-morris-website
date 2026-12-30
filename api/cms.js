@@ -11,7 +11,7 @@ export default async function handler(req, res) {
   }
 
   const { file, data } = req.body;
-  const allowed = ['homepage', 'private-works', 'public-works', 'offerings'];
+  const allowed = ['homepage', 'private-works', 'public-works', 'offerings', 'builds'];
   if (!allowed.includes(file)) {
     return res.status(400).json({ error: 'Invalid file name' });
   }

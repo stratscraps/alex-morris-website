@@ -21,6 +21,11 @@
       "title": "Things I've Built",
       "links": [
         {
+          "label": "See all builds",
+          "url": "/builds",
+          "description": "Games, tools, and archives, with pictures."
+        },
+        {
           "label": "The Scrapbook",
           "url": "https://scrapbook.stratscraps.com",
           "description": "now a living website — something I'll keep iterating on. If it's ever down, I'm probably mid-update (or something broke)."

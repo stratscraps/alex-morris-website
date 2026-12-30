@@ -1,0 +1,170 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import buildsData from '../../data/builds.json';
+
+interface Item { name: string; url: string; description: string; image?: string }
+interface Section { title: string; items: Item[] }
+
+const { pageTitle, pageSubtitle, pageDescription } = buildsData;
+const sections = buildsData.sections as Section[];
+---
+
+<Layout title="Builds - Alex Morris" theme="dark" description={pageDescription}>
+  <a href="/public-works" class="back-nav">&larr; Public Works</a>
+
+  <main class="builds">
+    <header class="masthead">
+      <h1 data-cms="builds" data-cms-path="pageTitle">{pageTitle}</h1>
+      <div class="intro">
+        <p class="nav-text" data-cms="builds" data-cms-path="pageSubtitle">{pageSubtitle}</p>
+        <p data-cms="builds" data-cms-path="pageDescription">{pageDescription}</p>
+      </div>
+    </header>
+
+    {sections.map((section, s) => (
+      <section>
+        <h2 data-cms="builds" data-cms-path={`sections.${s}.title`}>{section.title}</h2>
+        <ul>
+          {section.items.map((item, i) => (
+            <li>
+              <a href={item.url} target="_blank" rel="noopener noreferrer">
+                <div class="shot">
+                  {item.image
+                    ? <img src={item.image} alt="" width="1200" height="750" loading="lazy" />
+                    : <span aria-hidden="true">{item.name}</span>}
+                </div>
+                <h3 data-cms="builds"
+                    data-cms-path={`sections.${s}.items.${i}.name`}>{item.name}</h3>
+              </a>
+              <p data-cms="builds" data-cms-path={`sections.${s}.items.${i}.description`}>{item.description}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </main>
+
+  <a href="mailto:alex@stratscraps.com" class="contact-link">Contact</a>
+
+  <script is:inline define:vars={{ _cmsData: buildsData, _cmsFile: 'builds' }}>
+    window.__cms = window.__cms || {};
+    window.__cms[_cmsFile] = _cmsData;
+  </script>
+</Layout>
+
+<style>
+  .builds {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 6rem 2rem 4rem;
+  }
+
+  .masthead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 1.5rem 3rem;
+    margin-bottom: 5rem;
+  }
+
+  h1 {
+    font: 900 clamp(72px, 17vw, 230px) / 0.76 'Archivo', sans-serif;
+    letter-spacing: -0.05em;
+    margin-left: -0.04em;
+  }
+
+  .intro {
+    max-width: 34ch;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #a8a8a8;
+  }
+
+  .intro .nav-text { margin-bottom: 0.75rem; }
+
+  section {
+    display: grid;
+    grid-template-columns: 8rem minmax(0, 1fr);
+    gap: 2rem;
+    padding: 1.25rem 0 5rem;
+    border-top: 1px solid #444;
+  }
+
+  h2 { font-size: 14px; font-weight: 400; }
+
+  ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 3.5rem 2rem;
+    align-items: start;
+  }
+
+  /* One big, one small, then swapped. */
+  li { grid-column: span 5; }
+  li:nth-child(4n + 1), li:nth-child(4n) { grid-column: span 7; }
+  li:nth-child(4n + 2), li:nth-child(4n + 3) { margin-top: 4rem; }
+
+  li a { display: block; }
+
+  .shot {
+    container-type: inline-size;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #111;
+    border: 1px solid #3a3a3a;
+    transition: border-color 200ms;
+  }
+
+  .shot img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top left;
+    filter: grayscale(1) contrast(1.05);
+    transition: filter 200ms;
+  }
+
+  /* No screenshot: the name fills the frame. */
+  .shot span {
+    display: block;
+    padding: 0.12em;
+    font: 900 21cqw / 0.8 'Archivo', sans-serif;
+    letter-spacing: -0.05em;
+    color: var(--color-accent);
+  }
+
+  a:hover .shot, a:focus-visible .shot { border-color: var(--color-accent); }
+  a:hover img, a:focus-visible img { filter: none; }
+  a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
+
+  h3 {
+    margin-top: 1rem;
+    font: 800 24px / 1.1 'Archivo', sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  a:hover h3 { color: var(--color-accent); }
+
+  li p {
+    margin-top: 0.5rem;
+    max-width: 46ch;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #a8a8a8;
+  }
+
+  @media (max-width: 768px) {
+    .builds { padding: 6rem 1.25rem 3rem; }
+    .masthead { margin-bottom: 3rem; }
+    section { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding-bottom: 3.5rem; }
+    ul { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+    ul li:nth-child(n) { grid-column: 1 / -1; margin-top: 0; }
+    .shot img { filter: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .shot, .shot img { transition: none; }
+  }
+</style>
