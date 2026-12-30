@@ -90,17 +90,7 @@
       "color": "#e4e4e0",
       "ink": "#111111",
       "font": "mono",
-      "wide": false
-    },
-    {
-      "name": "Ask the Archive",
-      "url": "https://research.stratscraps.com/",
-      "description": "Put a question to 200+ newsletters. Paid subscribers only.",
-      "image": "/builds/ask-the-archive.svg",
-      "color": "#24211e",
-      "ink": "#ffffff",
-      "font": "serif",
-      "wide": false
+      "wide": true
     },
     {
       "name": "The Scrapbook",
