@@ -161,9 +161,11 @@ archive keeps working whatever happens to Substack.
 
 ### Keeping it in sync
 
-`.github/workflows/sync-substack.yml` runs once a day. It copies any new issue,
-re-checks the five newest for edits, and commits the result, which triggers the
-normal deploy. It can also be started by hand from the Actions tab.
+A scheduled Claude task, "Sync STRAT_SCRAPS archive", runs once a day. It copies any
+new issue, re-checks the five newest for edits, builds and verifies the site, and pushes
+to `main`, which triggers the normal deploy. Pause or edit it in Claude's scheduled tasks.
+
+It does not run on GitHub Actions because Substack refuses requests from GitHub's servers.
 
 To run it yourself:
 
