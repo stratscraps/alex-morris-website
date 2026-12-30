@@ -1,0 +1,120 @@
+---
+// The wall of illustrated tiles on /builds and /public-works.
+export interface Item {
+  name: string;
+  url: string;
+  description: string;
+  image?: string;
+  color: string;
+  ink: string;
+  font?: string;
+  wide?: boolean;
+}
+
+interface Props {
+  items: Item[];
+  cmsFile: string; // data file the inline editor saves to
+  cmsPath?: string; // where `items` sits in that file
+  heading?: 'h2' | 'h3';
+  eager?: number; // how many images to load up front
+}
+
+const { items, cmsFile, cmsPath = 'items', heading: Name = 'h2', eager = 0 } = Astro.props;
+
+// Longest word each lettering style fits across a square tile at full size.
+const maxChars: Record<string, number> = { archivo: 13, condensed: 8.5, serif: 14, mono: 9 };
+const fit = ({ name, font = 'archivo' }: Item) => {
+  const longest = Math.max(...name.split(/\s+/).map((word) => word.length));
+  return Math.min(1, (maxChars[font] ?? 9) / longest).toFixed(3);
+};
+---
+
+<ul>
+  {items.map((item, i) => (
+    <li class:list={{ wide: item.wide }}>
+      <a href={item.url} {...(item.url.startsWith('/') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}>
+        <div class="tile" style={`background:${item.color};color:${item.ink};--fit:${fit(item)}`}>
+          {item.image && <img src={item.image} alt="" loading={i < eager ? 'eager' : 'lazy'} />}
+          <Name class:list={['name', item.font ?? 'archivo']}
+              data-cms={cmsFile} data-cms-path={`${cmsPath}.${i}.name`}>{item.name}</Name>
+        </div>
+        <p data-cms={cmsFile} data-cms-path={`${cmsPath}.${i}.description`}>{item.description}</p>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    grid-auto-flow: dense;
+    gap: 28px var(--gap);
+  }
+
+  .wide { grid-column: span 2; }
+
+  li a { display: block; }
+
+  .tile {
+    container-type: inline-size;
+    position: relative;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 14px;
+    transition: transform 180ms ease-out;
+  }
+
+  /* Two squares plus the gap between them, so rows stay level. */
+  .wide .tile { aspect-ratio: auto; height: calc((min(100vw, 1400px) - 4rem - (var(--cols) - 1) * var(--gap)) / var(--cols)); }
+
+  .tile img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: bottom right;
+    transform-origin: 60% 70%;
+    transition: transform 260ms ease-out;
+  }
+
+  .name {
+    position: relative;
+    padding: 5cqw 5cqw 0;
+    overflow-wrap: anywhere;
+  }
+
+  .archivo { font: 900 calc(12.5cqw * var(--fit)) / 0.92 'Archivo', sans-serif; letter-spacing: -0.045em; }
+  .condensed { font: 900 calc(19cqw * var(--fit)) / 0.82 'Big Shoulders Display', sans-serif; text-transform: uppercase; }
+  .serif { font: italic 400 calc(17cqw * var(--fit)) / 0.86 'Instrument Serif', serif; letter-spacing: -0.02em; }
+  .mono { font: 700 calc(15cqw * var(--fit)) / 0.95 var(--font-family); letter-spacing: -0.06em; }
+  .wide .name { padding: 2.5cqw 2.5cqw 0; }
+  .wide .archivo { font-size: 10cqw; }
+  .wide .serif { font-size: 11cqw; max-width: 4.2em; }
+  .wide .mono { font-size: 10cqw; }
+
+  li a p {
+    margin-top: 0.7rem;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #b5b5b5;
+  }
+
+  a:hover .tile { transform: translateY(-4px); }
+  a:hover img { transform: scale(1.07) rotate(-2.5deg); }
+  a:hover p, a:focus-visible p { color: #fff; }
+  a:focus-visible { outline: 3px solid #fff; outline-offset: 5px; border-radius: 14px; }
+
+  @media (max-width: 900px) {
+    ul { row-gap: 20px; }
+    .wide .tile { height: calc((100vw - 2rem - var(--gap)) / 2); }
+    .tile { border-radius: 10px; }
+    li a p { font-size: 12px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    a:hover .tile, a:hover img { transform: none; }
+  }
+</style>

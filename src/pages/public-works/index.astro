@@ -1,93 +1,56 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import TileWall from '../../components/TileWall.astro';
 import publicWorksData from '../../data/public-works.json';
+import buildsData from '../../data/builds.json';
+import '../../styles/wall.css';
 
-const { pageTitle, pageSubtitle, pageDescription, sections } = publicWorksData;
+const { pageTitle, pageDescription, sections } = publicWorksData;
+
+// Builds come from builds.json, so a new one lands here and on /builds.
+// They sit after the first section.
+const walls = sections.map((section, i) => ({
+  title: section.title,
+  items: section.items,
+  cmsFile: 'public-works',
+  cmsPath: `sections.${i}.items`,
+  titlePath: `sections.${i}.title`,
+}));
+walls.splice(1, 0, {
+  title: 'Builds',
+  items: buildsData.items,
+  cmsFile: 'builds',
+  cmsPath: 'items',
+  titlePath: '',
+});
 ---
 
-<Layout title="Public Works - Alex Morris" theme="dark">
-  <a href="/" class="back-nav" style="color: #a3a3a3;">&larr; Home</a>
+<Layout title="Public Works - Alex Morris" theme="dark" description={pageDescription}>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Instrument+Serif:ital@1&display=swap" />
+  <a href="/" class="back-nav">&larr; Home</a>
 
-  <div class="logo-header">
-    <a href="/"><img src="/logo-light.svg" alt="Strat Scraps" /></a>
-  </div>
-
-  <main style="padding-top: 6rem;">
-    <header style="text-align: center; padding: 2rem;">
-      <p class="nav-text" style="color: #a3a3a3; margin-bottom: 1rem;"
-         data-cms="public-works" data-cms-path="pageSubtitle">
-        {pageSubtitle}
-      </p>
-      <h1 class="heading-primary"
-          data-cms="public-works" data-cms-path="pageTitle">
-        {pageTitle}
-      </h1>
-      <p style="color: #a8a8a8; max-width: 500px; margin: 1rem auto; line-height: 1.6;"
-         data-cms="public-works" data-cms-path="pageDescription">
-        {pageDescription}
-      </p>
+  <main class="wall">
+    <header>
+      <h1 data-cms="public-works" data-cms-path="pageTitle">{pageTitle}</h1>
+      <p data-cms="public-works" data-cms-path="pageDescription">{pageDescription}</p>
     </header>
 
-    {sections.map((section, sectionIdx) => (
-      <section class="section">
-        <h2 class="section-title"
-            data-cms="public-works" data-cms-path={`sections.${sectionIdx}.title`}>
-          {section.title}
-        </h2>
-        <ul class="links-list">
-          {section.links.map((link, linkIdx) => (
-            <li>
-              <a href={link.url} {...(link.url.startsWith('/') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
-                 data-cms="public-works"
-                 data-cms-path={`sections.${sectionIdx}.links.${linkIdx}.label`}
-                 data-cms-href={`sections.${sectionIdx}.links.${linkIdx}.url`}>
-                {link.label}
-              </a>
-              {link.description && (
-                <p class="link-description"
-                   data-cms="public-works"
-                   data-cms-path={`sections.${sectionIdx}.links.${linkIdx}.description`}>
-                  {link.description}
-                </p>
-              )}
-            </li>
-          ))}
-        </ul>
+    {walls.map((wall, i) => (
+      <section>
+        {wall.titlePath
+          ? <h2 data-cms={wall.cmsFile} data-cms-path={wall.titlePath}>{wall.title}</h2>
+          : <h2>{wall.title}</h2>}
+        <TileWall items={wall.items} cmsFile={wall.cmsFile} cmsPath={wall.cmsPath} heading="h3" eager={i === 0 ? 3 : 0} />
       </section>
     ))}
   </main>
 
-  <a href="mailto:alex@stratscraps.com" class="contact-link" style="color: #a3a3a3;">Contact</a>
+  <a href="mailto:alex@stratscraps.com" class="contact-link">Contact</a>
 
-  <script is:inline define:vars={{ _cmsData: publicWorksData, _cmsFile: 'public-works' }}>
-    window.__cms = window.__cms || {};
-    window.__cms[_cmsFile] = _cmsData;
+  <script is:inline define:vars={{ publicWorksData, buildsData }}>
+    window.__cms = Object.assign(window.__cms || {}, {
+      'public-works': publicWorksData,
+      builds: buildsData,
+    });
   </script>
 </Layout>
-
-<style>
-  .logo-header {
-    position: absolute;
-    top: 2rem;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 100;
-  }
-
-  .logo-header img {
-    width: 50px;
-    height: auto;
-  }
-
-  .links-list li:has(.link-description) {
-    margin-bottom: 1.75rem;
-  }
-
-  .link-description {
-    font-size: 13px;
-    color: #a8a8a8;
-    line-height: 1.6;
-    margin-top: 0.4rem;
-    max-width: 52ch;
-  }
-</style>

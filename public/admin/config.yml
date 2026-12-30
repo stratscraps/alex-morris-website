@@ -35,24 +35,28 @@ collections:
           - { label: "Contact Label", name: "contactLabel", widget: "string" }
 
       - name: "public-works"
-        label: "Public Works Page"
+        label: "Public Works Page (builds are edited under Builds Page)"
         file: "src/data/public-works.json"
         fields:
           - { label: "Page Title", name: "pageTitle", widget: "string" }
-          - { label: "Subtitle", name: "pageSubtitle", widget: "string" }
           - { label: "Description", name: "pageDescription", widget: "text" }
           - label: "Sections"
             name: "sections"
             widget: "list"
             fields:
               - { label: "Section Title", name: "title", widget: "string" }
-              - label: "Links"
-                name: "links"
+              - label: "Tiles"
+                name: "items"
                 widget: "list"
                 fields:
-                  - { label: "Link Text", name: "label", widget: "string" }
+                  - { label: "Name", name: "name", widget: "string" }
                   - { label: "URL", name: "url", widget: "string" }
-                  - { label: "Description", name: "description", widget: "text", required: false }
+                  - { label: "Description", name: "description", widget: "string" }
+                  - { label: "Tile Art (optional)", name: "image", widget: "image", required: false }
+                  - { label: "Tile Color", name: "color", widget: "color", default: "#ff5130" }
+                  - { label: "Lettering Color", name: "ink", widget: "color", default: "#111111" }
+                  - { label: "Lettering", name: "font", widget: "select", options: ["archivo", "condensed", "serif", "mono"], default: "archivo" }
+                  - { label: "Double Width", name: "wide", widget: "boolean", default: false, required: false }
 
       - name: "builds"
         label: "Builds Page"

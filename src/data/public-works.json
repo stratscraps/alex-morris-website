@@ -1,105 +1,124 @@
 {
   "pageTitle": "PUBLIC WORKS",
-  "pageSubtitle": "Resources · Frameworks · Writing",
   "pageDescription": "Free resources, writing, and frameworks for strategists and creative thinkers.",
   "sections": [
     {
       "title": "Newsletter",
-      "links": [
+      "items": [
         {
-          "label": "Read the newsletter",
+          "name": "The Newsletter",
           "url": "/writing/",
-          "description": "Every free issue since 2020. Search it, browse by theme, or start with reader favorites."
+          "description": "Every free issue since 2020. Search it, browse by theme, or start with reader favorites.",
+          "image": "/works/newsletter.svg",
+          "color": "#f1ede4",
+          "ink": "#111",
+          "font": "serif",
+          "wide": true
         },
         {
-          "label": "Subscribe on Substack",
-          "url": "https://stratscraps.substack.com/"
-        }
-      ]
-    },
-    {
-      "title": "Things I've Built",
-      "links": [
-        {
-          "label": "See all builds",
-          "url": "/builds",
-          "description": "Games, tools, and archives. A running list of finished things."
+          "name": "Subscribe",
+          "url": "https://stratscraps.substack.com/",
+          "description": "Get STRAT_SCRAPS by email, on Substack.",
+          "image": "/works/subscribe.svg",
+          "color": "#8fd0ff",
+          "ink": "#111",
+          "font": "archivo",
+          "wide": false
         },
         {
-          "label": "The Scrapbook",
-          "url": "https://scrapbook.stratscraps.com",
-          "description": "now a living website — something I'll keep iterating on. If it's ever down, I'm probably mid-update (or something broke)."
-        },
-        {
-          "label": "Ask the Archive",
+          "name": "Ask the Archive",
           "url": "https://research.stratscraps.com/",
-          "description": "200+ newsletter issues catalogued into a tool that gives you the archive's take on any topic. Paid subscribers — email me for the password."
-        },
-        {
-          "label": "scrap.cards",
-          "url": "https://scrap.cards",
-          "description": "One-line thoughts, tips, and ephemera, meant to be flipped through at random. A thinking habit of mine for years."
-        },
-        {
-          "label": "WRKFLW",
-          "url": "https://wrkflw-strategy.netlify.app/",
-          "description": "A deep prompt builder to run with the LLM of your choice."
-        },
-        {
-          "label": "Stratscraps.net",
-          "url": "https://www.stratscraps.net/",
-          "description": "Every original piece from the newsletter, organized by theme."
-        },
-        {
-          "label": "Creatives on Strategy",
-          "url": "https://creativeonstrategy.stratscraps.net/",
-          "description": "What working creatives really think about strategists — the data as a lightly interactive site."
+          "description": "Put a question to 200+ issues. Paid subscribers — email me for the password.",
+          "image": "/works/ask-the-archive.svg",
+          "color": "#24211e",
+          "ink": "#ffffff",
+          "font": "serif",
+          "wide": false
         }
       ]
     },
     {
-      "title": "Book",
-      "links": [
+      "title": "Book & Resources",
+      "items": [
         {
-          "label": "Read Online",
-          "url": "https://view.publitas.com/thechopshop/theory-of-strategy-and-planning/page/1"
+          "name": "Read the Book",
+          "url": "https://view.publitas.com/thechopshop/theory-of-strategy-and-planning/page/1",
+          "description": "The Strategy Scrapbook, free to read online.",
+          "image": "/works/read-the-book.svg",
+          "color": "#0b6b3a",
+          "ink": "#f1ede4",
+          "font": "serif",
+          "wide": false
         },
         {
-          "label": "Order Physical Copy",
-          "url": "https://www.blurb.com/b/9009720-strategy-scrapbook"
-        }
-      ]
-    },
-    {
-      "title": "Resources",
-      "links": [
-        {
-          "label": "Curated Links & References",
-          "url": "https://docs.google.com/document/d/1zcBnj6X6oLBHPobTg88B9KASCVKV1Nwguwzfop-UQPo/edit?usp=sharing"
+          "name": "Own the Book",
+          "url": "https://www.blurb.com/b/9009720-strategy-scrapbook",
+          "description": "The Strategy Scrapbook in print, from Blurb.",
+          "image": "/works/own-the-book.svg",
+          "color": "#ff5130",
+          "ink": "#111",
+          "font": "serif",
+          "wide": false
         },
         {
-          "label": "Original Works & Projects",
-          "url": "https://docs.google.com/spreadsheets/d/1j3YWw1hat7ybolliCwo_GNOO3T0mN0DZ53Qqjt__5ac/edit?usp=sharing"
+          "name": "100 Questions",
+          "url": "https://docs.google.com/document/d/1cROWyv8FKv_OzoTxvhx6olQ7T82IM7oaVZvi_FQmG3o/edit?usp=sharing",
+          "description": "The first one is “Why are we doing this?”",
+          "image": "/works/100-questions.svg",
+          "color": "#ffd400",
+          "ink": "#111",
+          "font": "archivo",
+          "wide": false
         },
         {
-          "label": "Scrap Card Shuffler",
-          "url": "https://scrap.cards/"
+          "name": "77 Bits",
+          "url": "https://www.dropbox.com/scl/fi/84zw2h4z5rwi038sjhick/77-bits-from-the-last-100-emails.pdf?rlkey=pn7vdh94z12msrs6kksbbtwqc&dl=0",
+          "description": "77 slides to celebrate 100 volumes of the newsletter.",
+          "image": "/works/77-bits.svg",
+          "color": "#1414ff",
+          "ink": "#ffffff",
+          "font": "condensed",
+          "wide": false
         },
         {
-          "label": "77 slides to celebrate 100 volumes of the newsletter",
-          "url": "https://www.dropbox.com/scl/fi/84zw2h4z5rwi038sjhick/77-bits-from-the-last-100-emails.pdf?rlkey=pn7vdh94z12msrs6kksbbtwqc&dl=0"
+          "name": "Curated Links",
+          "url": "https://docs.google.com/document/d/1zcBnj6X6oLBHPobTg88B9KASCVKV1Nwguwzfop-UQPo/edit?usp=sharing",
+          "description": "References I keep going back to.",
+          "image": "/works/curated-links.svg",
+          "color": "#ff9fc0",
+          "ink": "#111",
+          "font": "archivo",
+          "wide": false
         },
         {
-          "label": "100 Questions",
-          "url": "https://docs.google.com/document/d/1cROWyv8FKv_OzoTxvhx6olQ7T82IM7oaVZvi_FQmG3o/edit?usp=sharing"
+          "name": "Original Works",
+          "url": "https://docs.google.com/spreadsheets/d/1j3YWw1hat7ybolliCwo_GNOO3T0mN0DZ53Qqjt__5ac/edit?usp=sharing",
+          "description": "A spreadsheet of my decks, docs, and projects.",
+          "image": "/works/original-works.svg",
+          "color": "#000000",
+          "ink": "#ffffff",
+          "font": "mono",
+          "wide": false
         },
         {
-          "label": "Chrome Dino Strategy tips for when your brain has network connectivity issues",
-          "url": "https://www.dropbox.com/scl/fi/3hsphczu1n14spsbhutqr/Chrome-Dino-Strategy-Advice.pdf?rlkey=pc6hl79591vy6dgm49912n1s4&st=j61uzerh&dl=0"
+          "name": "Chrome Dino Strategy",
+          "url": "https://www.dropbox.com/scl/fi/3hsphczu1n14spsbhutqr/Chrome-Dino-Strategy-Advice.pdf?rlkey=pc6hl79591vy6dgm49912n1s4&st=j61uzerh&dl=0",
+          "description": "Tips for when your brain has network connectivity issues.",
+          "image": "/works/chrome-dino.svg",
+          "color": "#f7f7f5",
+          "ink": "#535353",
+          "font": "mono",
+          "wide": false
         },
         {
-          "label": "Are.na channel",
-          "url": "https://www.are.na/alex-morris/channels"
+          "name": "Are.na",
+          "url": "https://www.are.na/alex-morris/channels",
+          "description": "My channels. Where the scraps start.",
+          "image": "/works/arena.svg",
+          "color": "#b6ff3c",
+          "ink": "#111",
+          "font": "archivo",
+          "wide": false
         }
       ]
     }

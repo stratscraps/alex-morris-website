@@ -57,19 +57,24 @@ Vercel automatically rebuilds and deploys on every push to `main`.
 
 ### Public Works Links
 
-Edit `src/pages/public-works/index.astro`:
+Edit `src/data/public-works.json`, or use `/admin`. Builds live in `src/data/builds.json`
+and appear on both `/builds` and `/public-works`; put new ones first. Each tile looks like:
 
-```javascript
-const sections = [
-  {
-    title: 'Newsletter',
-    links: [
-      { label: 'Your Link Text', url: 'https://your-url.com' }
-    ]
-  },
-  // Add more sections...
-];
+```json
+{
+  "name": "Signal",
+  "url": "https://example.com",
+  "description": "One line.",
+  "image": "/builds/signal.svg",
+  "color": "#04140a",
+  "ink": "#3dff7c",
+  "font": "mono",
+  "wide": true
+}
 ```
+
+`image` is optional. `font` is `archivo`, `condensed`, `serif` or `mono`. Tile art is
+400x400, or 800x400 for a `wide` tile.
 
 ### Private Works Accordions
 

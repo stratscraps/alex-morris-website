@@ -1,0 +1,45 @@
+/* Page frame shared by /builds and /public-works. TileWall reads --cols and --gap. */
+.wall {
+  --cols: 4;
+  --gap: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 5.5rem 2rem 4rem;
+}
+
+.wall header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 3rem;
+  margin-bottom: 2rem;
+}
+
+.wall h1 {
+  font: 900 clamp(64px, 11vw, 150px) / 0.8 'Archivo', sans-serif;
+  letter-spacing: -0.05em;
+  margin-left: -0.04em;
+}
+
+.wall header p {
+  max-width: 38ch;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #b5b5b5;
+}
+
+.wall section + section { margin-top: 4.5rem; }
+
+.wall section h2 {
+  margin-bottom: 1.25rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid #555;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+@media (max-width: 900px) {
+  .wall { --cols: 2; --gap: 12px; padding: 5.5rem 1rem 3rem; }
+  .wall section + section { margin-top: 3rem; }
+}
