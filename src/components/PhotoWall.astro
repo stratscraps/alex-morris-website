@@ -11,6 +11,7 @@ export interface Item {
   description: string;
   image: string;
   alt: string;
+  preview?: string; // what the link opens, shown on hover
   imageSource?: string; // where the photo came from; not shown yet
 }
 
@@ -58,7 +59,10 @@ const phone = share(rowsFrom(0, 2, 2));
   {items.map((item, i) => (
     <li style={`--part:${wide[i].part.toFixed(4)};--gaps:${wide[i].gaps};--phone-part:${phone[i].part.toFixed(4)};--phone-gaps:${phone[i].gaps}`}>
       <a href={item.url} {...(item.url.startsWith('/') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}>
-        <img src={item.image} alt={item.alt} width={photos[i].width} height={photos[i].height} loading={eager ? 'eager' : 'lazy'} />
+        <div class="frame">
+          <img src={item.image} alt={item.alt} width={photos[i].width} height={photos[i].height} loading={eager ? 'eager' : 'lazy'} />
+          {item.preview && <img class="preview" src={item.preview} alt="" loading="lazy" />}
+        </div>
         <h3 data-cms={cmsFile} data-cms-path={`${cmsPath}.${i}.name`}>{item.name}</h3>
         <p data-cms={cmsFile} data-cms-path={`${cmsPath}.${i}.description`}>{item.description}</p>
       </a>
@@ -86,6 +90,25 @@ const phone = share(rowsFrom(0, 2, 2));
     width: 100%;
     height: auto;
     background: #2a2a2a;
+  }
+
+  .frame { position: relative; }
+
+  /* Hover swaps the photo for a look at what it links to. Screens without a mouse
+     never download these. */
+  .preview { display: none; }
+
+  @media (hover: hover) {
+    .preview {
+      display: block;
+      position: absolute;
+      inset: 0;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      opacity: 0;
+    }
+    a:hover .preview, a:focus-visible .preview { opacity: 1; }
   }
 
   h3 {

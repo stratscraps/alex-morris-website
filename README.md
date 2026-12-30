@@ -67,13 +67,15 @@ put new ones first. `/builds` redirects to that section. Each work looks like:
   "description": "One line.",
   "image": "/works/photos/camera-pigeon.webp",
   "alt": "A pigeon with camera lenses for an eye",
+  "preview": "/works/previews/camera-pigeon.webp",
   "imageSource": "https://www.are.na/block/15238741"
 }
 ```
 
 The photo should not illustrate the title; the title should explain the photo. Use one at
 least 800px wide, in any shape: rows are worked out from the photos' proportions when the
-site builds. `imageSource` records where the photo came from and is not shown yet.
+site builds. `preview` replaces the photo on hover: a screenshot of the linked page, cropped to
+the photo's shape. It is optional, and has to be retaken when that page changes. `imageSource` records where the photo came from and is not shown yet.
 
 ### Private Works Accordions
 

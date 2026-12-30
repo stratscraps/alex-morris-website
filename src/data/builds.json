@@ -6,15 +6,17 @@
       "description": "Vandalism or gift? Sort 24 things people did to a street, then see the rule you follow.",
       "image": "/works/photos/cave-painting-car.webp",
       "alt": "Cave paintings on the wing of a rusting car",
+      "preview": "/works/previews/cave-painting-car.webp",
       "imageSource": "https://www.are.na/block/24650506"
     },
     {
       "name": "Sideways",
       "url": "https://sideways.stratscraps.chatgpt.site/",
       "description": "Almost everything I've saved, written, and scribbled, mapped by subject.",
-      "image": "/works/photos/banked-track.webp",
-      "alt": "Cars driving along a steeply banked concrete track",
-      "imageSource": "https://www.are.na/block/9834400"
+      "image": "/works/photos/bird-drawers.webp",
+      "alt": "A curator among hundreds of open drawers of birds, sorted by kind",
+      "preview": "/works/previews/bird-drawers.webp",
+      "imageSource": "https://www.are.na/block/13568646"
     },
     {
       "name": "It's Funny Because It's True",
@@ -22,6 +24,7 @@
       "description": "Human truths hidden in comedy, filed in a Rolodex.",
       "image": "/works/photos/drawing-a-smiley.webp",
       "alt": "An unsmiling man at a desk drawing a smiley face",
+      "preview": "/works/previews/drawing-a-smiley.webp",
       "imageSource": "https://www.are.na/block/2240481"
     },
     {
@@ -30,6 +33,7 @@
       "description": "Keep what you read, watch, hear, and think.",
       "image": "/works/photos/zip-bag.webp",
       "alt": "An empty zip-top bag",
+      "preview": "/works/previews/zip-bag.webp",
       "imageSource": "https://www.are.na/block/2002608"
     },
     {
@@ -38,6 +42,7 @@
       "description": "Eight classic models, running live. Drag things.",
       "image": "/works/photos/crash-test-dummies.webp",
       "alt": "Two crash test dummies embracing",
+      "preview": "/works/previews/crash-test-dummies.webp",
       "imageSource": "https://www.are.na/block/2442013"
     },
     {
@@ -46,6 +51,7 @@
       "description": "554 ideas that have a name. Deal a card.",
       "image": "/works/photos/hand-in-armchair.webp",
       "alt": "A hand sitting in an orange armchair",
+      "preview": "/works/previews/hand-in-armchair.webp",
       "imageSource": "https://www.are.na/block/2588033"
     },
     {
@@ -54,6 +60,7 @@
       "description": "A strategy game about reading markets. The market knows something you don't.",
       "image": "/works/photos/camera-pigeon.webp",
       "alt": "A pigeon with camera lenses for an eye",
+      "preview": "/works/previews/camera-pigeon.webp",
       "imageSource": "https://www.are.na/block/15238741"
     },
     {
@@ -62,6 +69,7 @@
       "description": "One-line thoughts to flip through at random.",
       "image": "/works/photos/crowded-die.webp",
       "alt": "A die with its dots crowded onto one side",
+      "preview": "/works/previews/crowded-die.webp",
       "imageSource": "https://www.are.na/block/32835782"
     },
     {
@@ -70,6 +78,7 @@
       "description": "A deep prompt builder for writing briefs.",
       "image": "/works/photos/tangled-road-sign.webp",
       "alt": "A road sign showing an impossibly tangled junction",
+      "preview": "/works/previews/tangled-road-sign.webp",
       "imageSource": "https://www.are.na/block/16470173"
     },
     {
@@ -78,6 +87,7 @@
       "description": "The strategy and planning scrapbook, now a living website.",
       "image": "/works/photos/orchid-macintosh.webp",
       "alt": "An old Macintosh with orchids growing in the screen",
+      "preview": "/works/previews/orchid-macintosh.webp",
       "imageSource": "https://www.are.na/block/11758140"
     },
     {
@@ -86,6 +96,7 @@
       "description": "36 tools for making ads. Built on Shlomo Genchin's original.",
       "image": "/works/photos/fishing-lures.webp",
       "alt": "Rows of fishing lures",
+      "preview": "/works/previews/fishing-lures.webp",
       "imageSource": "https://www.are.na/block/17178916"
     },
     {
@@ -94,6 +105,7 @@
       "description": "The best pieces from the newsletter, pulled out and sorted by theme.",
       "image": "/works/photos/sea-glass.webp",
       "alt": "Pieces of sea glass",
+      "preview": "/works/previews/sea-glass.webp",
       "imageSource": "https://www.are.na/block/4296618"
     },
     {
@@ -102,6 +114,7 @@
       "description": "What 106 agency people really think.",
       "image": "/works/photos/banana-and-knife.webp",
       "alt": "One hand points a banana, another points a knife",
+      "preview": "/works/previews/banana-and-knife.webp",
       "imageSource": "https://www.are.na/block/5448472"
     }
   ]

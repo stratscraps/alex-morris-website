@@ -11,6 +11,7 @@
           "description": "STRAT_SCRAPS, by email. Read the latest and subscribe on Substack.",
           "image": "/works/photos/alpaca-delivery.webp",
           "alt": "An alpaca standing in a delivery truck among boxes",
+          "preview": "/works/previews/alpaca-delivery.webp",
           "imageSource": "https://www.are.na/block/9599023"
         },
         {
@@ -19,6 +20,7 @@
           "description": "All the free newsletter issues since 2020. Search them, or browse by theme.",
           "image": "/works/photos/sauce-binder.webp",
           "alt": "Condiment packets filed in a ring binder",
+          "preview": "/works/previews/sauce-binder.webp",
           "imageSource": "https://www.are.na/block/11608934"
         },
         {
@@ -27,6 +29,7 @@
           "description": "Put a question to 200+ issues. Paid subscribers — email me for the password.",
           "image": "/works/photos/goldfish-phone-booth.webp",
           "alt": "A phone booth filled with water and goldfish",
+          "preview": "/works/previews/goldfish-phone-booth.webp",
           "imageSource": "https://www.are.na/block/16140975"
         }
       ]
@@ -40,6 +43,7 @@
           "description": "The Strategy Scrapbook, free to read online.",
           "image": "/works/photos/bird-on-bird-guide.webp",
           "alt": "A bird perched on a bird guide open to its own picture",
+          "preview": "/works/previews/bird-on-bird-guide.webp",
           "imageSource": "https://www.are.na/block/7496698"
         },
         {
@@ -48,6 +52,7 @@
           "description": "The Strategy Scrapbook in print, from Blurb.",
           "image": "/works/photos/gum-in-ring-box.webp",
           "alt": "Chewed gum in a ring box",
+          "preview": "/works/previews/gum-in-ring-box.webp",
           "imageSource": "https://www.are.na/block/3287975"
         },
         {
@@ -56,6 +61,7 @@
           "description": "The first one is “Why are we doing this?”",
           "image": "/works/photos/cat-staircase.webp",
           "alt": "A man wearing a staircase on his back for a cat",
+          "preview": "/works/previews/cat-staircase.webp",
           "imageSource": "https://www.are.na/block/2781399"
         },
         {
@@ -64,6 +70,7 @@
           "description": "77 slides to celebrate 100 volumes of the newsletter.",
           "image": "/works/photos/sprinkled-broccoli.webp",
           "alt": "Broccoli covered in sprinkles",
+          "preview": "/works/previews/sprinkled-broccoli.webp",
           "imageSource": "https://www.are.na/block/3285734"
         },
         {
@@ -72,6 +79,7 @@
           "description": "References I keep going back to.",
           "image": "/works/photos/grass-wheel.webp",
           "alt": "A man with a briefcase walking inside a grass-lined wheel",
+          "preview": "/works/previews/grass-wheel.webp",
           "imageSource": "https://www.are.na/block/2207937"
         },
         {
@@ -80,6 +88,7 @@
           "description": "A spreadsheet of my decks, docs, and projects.",
           "image": "/works/photos/statue-tanning-bed.webp",
           "alt": "A marble statue on a tanning bed",
+          "preview": "/works/previews/statue-tanning-bed.webp",
           "imageSource": "https://www.are.na/block/16233418"
         },
         {
@@ -88,6 +97,7 @@
           "description": "Tips for when your brain has network connectivity issues.",
           "image": "/works/photos/phone-in-lake.webp",
           "alt": "A hand holding a phone above the water of a lake",
+          "preview": "/works/previews/phone-in-lake.webp",
           "imageSource": "https://www.are.na/block/6384755"
         },
         {
@@ -96,6 +106,7 @@
           "description": "My channels. Where the scraps start.",
           "image": "/works/photos/parrot-on-tv.webp",
           "alt": "A parrot perched on a television",
+          "preview": "/works/previews/parrot-on-tv.webp",
           "imageSource": "https://www.are.na/block/930634"
         }
       ]
