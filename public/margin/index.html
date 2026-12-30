@@ -62,6 +62,7 @@ footer a:hover{text-decoration:underline}
 #prompt strong{display:block;font-size:21px;font-weight:600;margin:0 0 6px;letter-spacing:-.4px}
 #prompt p{max-width:92ch}
 .briefs button{min-height:35px}
+.teamline p{max-width:72ch}
 .tools .label{padding:0 10px;border-right:1px solid var(--rule)}
 .tools button:not(.primary){font-weight:500}
 .guide{padding:0 24px 18px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
@@ -388,7 +389,7 @@ function compose(){
   const c=cases[chosen];
   page.innerHTML=`<div class="row between headline"><h1>Brief the team</h1>
     ${choices(cases.map(x=>x.name),chosen,'brief','Choose a sample brief','tabs briefs')}</div>
-  <div class="row between teamline"><p>Choose a brief, compare two AI strategists and coach their next draft.</p>
+  <div class="row between teamline"><p>Choose a brief, compare two AI strategists and coach their next draft. In the real app, one strategist is Claude and the other is ChatGPT. Margin shuffles them and hides who’s who.</p>
     <small>Fictional examples · No live AI calls</small></div>
   <section class="card compose" aria-label="Sample brief">
     <div id="prompt"><strong>${c.title}</strong><p>${c.brief}</p></div>
@@ -541,6 +542,7 @@ function methods(){
 }
 function help(){
   dialog('Inside Margin',`<p>I built Margin to see how two AI strategists approach the same problem, give them feedback and keep a notebook of the lessons worth using again.</p>
+    <p>In the real app, one strategist is Claude and the other is ChatGPT. Margin shuffles them and hides who’s who.</p>
     <div class="dialog-note"><h3>Try a comparison</h3><p>Choose a brief and select <b>Brief both</b>. Read the answers, pick a coaching note and select <b>Revise both</b>. Approve a principle to see it applied to another brief.</p></div>
     <p>This is a replay of Team mode. The briefs are fictional and every answer is prewritten. No prompts are sent to an AI service.</p>
     <small>History, highlights and approvals are temporary. Reloading starts a fresh replay.</small>
