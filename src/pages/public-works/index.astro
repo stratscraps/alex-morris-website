@@ -1,6 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import TileWall from '../../components/TileWall.astro';
+import PhotoWall from '../../components/PhotoWall.astro';
 import publicWorksData from '../../data/public-works.json';
 import buildsData from '../../data/builds.json';
 import '../../styles/wall.css';
@@ -26,7 +26,6 @@ walls.splice(1, 0, {
 ---
 
 <Layout title="Public Works - Alex Morris" theme="dark" description={pageDescription}>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Instrument+Serif:ital@1&display=swap" />
   <a href="/" class="back-nav">&larr; Home</a>
 
   <main class="wall">
@@ -40,7 +39,7 @@ walls.splice(1, 0, {
         {wall.titlePath
           ? <h2 data-cms={wall.cmsFile} data-cms-path={wall.titlePath}>{wall.title}</h2>
           : <h2>{wall.title}</h2>}
-        <TileWall items={wall.items} cmsFile={wall.cmsFile} cmsPath={wall.cmsPath} heading="h3" eager={i === 0 ? 3 : 0} />
+        <PhotoWall items={wall.items} cmsFile={wall.cmsFile} cmsPath={wall.cmsPath} lead={wall.cmsFile === 'builds' ? 2 : 0} eager={i === 0} />
       </section>
     ))}
   </main>

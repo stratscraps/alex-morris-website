@@ -44,18 +44,16 @@ collections:
             widget: "list"
             fields:
               - { label: "Section Title", name: "title", widget: "string" }
-              - label: "Tiles"
+              - label: "Works"
                 name: "items"
                 widget: "list"
                 fields:
                   - { label: "Name", name: "name", widget: "string" }
                   - { label: "URL", name: "url", widget: "string" }
                   - { label: "Description", name: "description", widget: "string" }
-                  - { label: "Tile Art (optional)", name: "image", widget: "image", required: false }
-                  - { label: "Tile Color", name: "color", widget: "color", default: "#ff5130" }
-                  - { label: "Lettering Color", name: "ink", widget: "color", default: "#111111" }
-                  - { label: "Lettering", name: "font", widget: "select", options: ["archivo", "condensed", "serif", "mono"], default: "archivo" }
-                  - { label: "Double Width", name: "wide", widget: "boolean", default: false, required: false }
+                  - { label: "Photo", name: "image", widget: "image" }
+                  - { label: "What the photo shows (for screen readers)", name: "alt", widget: "string" }
+                  - { label: "Photo source link", name: "imageSource", widget: "string", required: false }
 
       - name: "builds"
         label: "Builds"
@@ -68,11 +66,9 @@ collections:
               - { label: "Name", name: "name", widget: "string" }
               - { label: "URL", name: "url", widget: "string" }
               - { label: "Description", name: "description", widget: "string" }
-              - { label: "Tile Art (optional)", name: "image", widget: "image", required: false }
-              - { label: "Tile Color", name: "color", widget: "color", default: "#ff5130" }
-              - { label: "Lettering Color", name: "ink", widget: "color", default: "#111111" }
-              - { label: "Lettering", name: "font", widget: "select", options: ["archivo", "condensed", "serif", "mono"], default: "archivo" }
-              - { label: "Double Width", name: "wide", widget: "boolean", default: false, required: false }
+              - { label: "Photo", name: "image", widget: "image" }
+              - { label: "What the photo shows (for screen readers)", name: "alt", widget: "string" }
+              - { label: "Photo source link", name: "imageSource", widget: "string", required: false }
 
       - name: "private-works"
         label: "Private Practice Page"

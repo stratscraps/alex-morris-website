@@ -1,7 +1,5 @@
-/* Page frame for /public-works. TileWall reads --cols and --gap. */
+/* Page frame for /public-works. */
 .wall {
-  --cols: 4;
-  --gap: 20px;
   max-width: 1400px;
   margin: 0 auto;
   padding: 5.5rem 2rem 4rem;
@@ -40,6 +38,6 @@
 }
 
 @media (max-width: 900px) {
-  .wall { --cols: 2; --gap: 12px; padding: 5.5rem 1rem 3rem; }
+  .wall { padding: 5.5rem 1rem 3rem; }
   .wall section + section { margin-top: 3rem; }
 }

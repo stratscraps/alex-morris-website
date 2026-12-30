@@ -4,131 +4,105 @@
       "name": "The Permission Line",
       "url": "/permission-line/",
       "description": "Vandalism or gift? Sort 24 things people did to a street, then see the rule you follow.",
-      "image": "/builds/permission-line.svg",
-      "color": "#00a08a",
-      "ink": "#111",
-      "font": "archivo",
-      "wide": false
-    },
-    {
-      "name": "It's Funny Because It's True",
-      "url": "https://scraps-the-joke-is-on-us.stratscraps.chatgpt.site/#flip",
-      "description": "Human truths hidden in comedy, filed in a Rolodex.",
-      "image": "/builds/its-funny.svg",
-      "color": "#ff5130",
-      "ink": "#111111",
-      "font": "archivo",
-      "wide": false
+      "image": "/works/photos/cave-painting-car.webp",
+      "alt": "Cave paintings on the wing of a rusting car",
+      "imageSource": "https://www.are.na/block/24650506"
     },
     {
       "name": "Sideways",
       "url": "https://sideways.stratscraps.chatgpt.site/",
       "description": "Almost everything I've saved, written, and scribbled, mapped by subject.",
-      "image": "/builds/sideways.svg",
-      "color": "#f7f7f5",
-      "ink": "#111111",
-      "font": "archivo",
-      "wide": true
+      "image": "/works/photos/banked-track.webp",
+      "alt": "Cars driving along a steeply banked concrete track",
+      "imageSource": "https://www.are.na/block/9834400"
+    },
+    {
+      "name": "It's Funny Because It's True",
+      "url": "https://scraps-the-joke-is-on-us.stratscraps.chatgpt.site/#flip",
+      "description": "Human truths hidden in comedy, filed in a Rolodex.",
+      "image": "/works/photos/drawing-a-smiley.webp",
+      "alt": "An unsmiling man at a desk drawing a smiley face",
+      "imageSource": "https://www.are.na/block/2240481"
     },
     {
       "name": "Commonplace",
       "url": "https://commonplace-alex-collect.stratscraps.chatgpt.site/",
       "description": "Keep what you read, watch, hear, and think.",
-      "image": "/builds/commonplace.svg",
-      "color": "#e0162b",
-      "ink": "#ffffff",
-      "font": "condensed",
-      "wide": false
+      "image": "/works/photos/zip-bag.webp",
+      "alt": "An empty zip-top bag",
+      "imageSource": "https://www.are.na/block/2002608"
     },
     {
       "name": "Working Models",
       "url": "https://claude.ai/artifact/5cwgoeLFdeofoK2UUgoGti",
       "description": "Eight classic models, running live. Drag things.",
-      "image": "/builds/working-models.svg",
-      "color": "#0b0b0a",
-      "ink": "#f1ede4",
-      "font": "condensed",
-      "wide": false
+      "image": "/works/photos/crash-test-dummies.webp",
+      "alt": "Two crash test dummies embracing",
+      "imageSource": "https://www.are.na/block/2442013"
     },
     {
       "name": "Handy Concepts",
       "url": "https://handy-concepts.netlify.app/",
       "description": "554 ideas that have a name. Deal a card.",
-      "image": "/builds/handy-concepts.svg",
-      "color": "#1414ff",
-      "ink": "#ffffff",
-      "font": "archivo",
-      "wide": false
+      "image": "/works/photos/hand-in-armchair.webp",
+      "alt": "A hand sitting in an orange armchair",
+      "imageSource": "https://www.are.na/block/2588033"
     },
     {
       "name": "Signal",
       "url": "https://stratscraps-signal.netlify.app/",
       "description": "A strategy game about reading markets. The market knows something you don't.",
-      "image": "/builds/signal.svg",
-      "color": "#04140a",
-      "ink": "#3dff7c",
-      "font": "mono",
-      "wide": true
+      "image": "/works/photos/camera-pigeon.webp",
+      "alt": "A pigeon with camera lenses for an eye",
+      "imageSource": "https://www.are.na/block/15238741"
     },
     {
       "name": "scrap.cards",
       "url": "https://scrap.cards/",
       "description": "One-line thoughts to flip through at random.",
-      "image": "/builds/scrap-cards.svg",
-      "color": "#ffd400",
-      "ink": "#111111",
-      "font": "archivo",
-      "wide": false
-    },
-    {
-      "name": "Ad Creation Toolbox",
-      "url": "https://stratscraps-ad-toolbox.netlify.app/",
-      "description": "36 tools for making ads. Built on Shlomo Genchin's original.",
-      "image": "/builds/ad-toolbox.svg",
-      "color": "#000000",
-      "ink": "#ffffff",
-      "font": "archivo",
-      "wide": false
+      "image": "/works/photos/crowded-die.webp",
+      "alt": "A die with its dots crowded onto one side",
+      "imageSource": "https://www.are.na/block/32835782"
     },
     {
       "name": "WRKFLW",
       "url": "https://wrkflw-strategy.netlify.app/",
       "description": "A deep prompt builder for writing briefs.",
-      "image": "/builds/wrkflw.svg",
-      "color": "#e4e4e0",
-      "ink": "#111111",
-      "font": "mono",
-      "wide": false
+      "image": "/works/photos/tangled-road-sign.webp",
+      "alt": "A road sign showing an impossibly tangled junction",
+      "imageSource": "https://www.are.na/block/16470173"
     },
     {
       "name": "The Scrapbook",
       "url": "https://scrapbook.stratscraps.com/",
       "description": "The strategy and planning scrapbook, now a living website.",
-      "image": "/builds/scrapbook.svg",
-      "color": "#ffffff",
-      "ink": "#111111",
-      "font": "serif",
-      "wide": true
+      "image": "/works/photos/orchid-macintosh.webp",
+      "alt": "An old Macintosh with orchids growing in the screen",
+      "imageSource": "https://www.are.na/block/11758140"
+    },
+    {
+      "name": "Ad Creation Toolbox",
+      "url": "https://stratscraps-ad-toolbox.netlify.app/",
+      "description": "36 tools for making ads. Built on Shlomo Genchin's original.",
+      "image": "/works/photos/fishing-lures.webp",
+      "alt": "Rows of fishing lures",
+      "imageSource": "https://www.are.na/block/17178916"
     },
     {
       "name": "Stratscraps.net",
       "url": "https://www.stratscraps.net/",
       "description": "The best pieces from the newsletter, pulled out and sorted by theme.",
-      "image": "/builds/stratscraps-net.svg",
-      "color": "#4caf7c",
-      "ink": "#111111",
-      "font": "archivo",
-      "wide": false
+      "image": "/works/photos/sea-glass.webp",
+      "alt": "Pieces of sea glass",
+      "imageSource": "https://www.are.na/block/4296618"
     },
     {
       "name": "Creatives on Strategists",
       "url": "https://creativeonstrategy.stratscraps.net/",
       "description": "What 106 agency people really think.",
-      "image": "/builds/creatives-on-strategists.svg",
-      "color": "#ff9fc0",
-      "ink": "#111111",
-      "font": "archivo",
-      "wide": false
+      "image": "/works/photos/banana-and-knife.webp",
+      "alt": "One hand points a banana, another points a knife",
+      "imageSource": "https://www.are.na/block/5448472"
     }
   ]
 }

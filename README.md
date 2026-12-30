@@ -58,23 +58,22 @@ Vercel automatically rebuilds and deploys on every push to `main`.
 ### Public Works Links
 
 Edit `src/data/public-works.json`, or use `/admin`. Builds live in `src/data/builds.json`;
-put new ones first. `/builds` redirects to that section. Each tile looks like:
+put new ones first. `/builds` redirects to that section. Each work looks like:
 
 ```json
 {
   "name": "Signal",
   "url": "https://example.com",
   "description": "One line.",
-  "image": "/builds/signal.svg",
-  "color": "#04140a",
-  "ink": "#3dff7c",
-  "font": "mono",
-  "wide": true
+  "image": "/works/photos/camera-pigeon.webp",
+  "alt": "A pigeon with camera lenses for an eye",
+  "imageSource": "https://www.are.na/block/15238741"
 }
 ```
 
-`image` is optional. `font` is `archivo`, `condensed`, `serif` or `mono`. Tile art is
-400x400, or 800x400 for a `wide` tile.
+The photo should not illustrate the title; the title should explain the photo. Use one at
+least 800px wide, in any shape: rows are worked out from the photos' proportions when the
+site builds. `imageSource` records where the photo came from and is not shown yet.
 
 ### Private Works Accordions
 

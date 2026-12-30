@@ -1,0 +1,118 @@
+---
+// The wall of photos on /public-works. Photos keep their own proportions and are
+// packed into full-width rows, so a new one can be any shape.
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { imageMetadata } from 'astro/assets/utils';
+
+export interface Item {
+  name: string;
+  url: string;
+  description: string;
+  image: string;
+  alt: string;
+  imageSource?: string; // where the photo came from; not shown yet
+}
+
+interface Props {
+  items: Item[];
+  cmsFile: string; // data file the inline editor saves to
+  cmsPath: string; // where `items` sits in that file
+  lead?: number; // how many items get a large first row to themselves
+  eager?: boolean; // load images up front
+}
+
+const { items, cmsFile, cmsPath, lead = 0, eager = false } = Astro.props;
+
+const photos = await Promise.all(
+  items.map(async ({ image }) => {
+    const { width, height } = await imageMetadata(await readFile(join('public', image)), image);
+    return { width, height, ratio: width / height };
+  })
+);
+const ratios = photos.map((p) => p.ratio);
+const sum = (from: number, to: number) => ratios.slice(from, to).reduce((a, b) => a + b, 0);
+
+// Splits items from `start` on into rows whose combined width:height is closest to `target`.
+function rowsFrom(start: number, target: number, max: number): number[][] {
+  const best: { cost: number; rows: number[][] }[] = [];
+  best[items.length] = { cost: 0, rows: [] };
+  for (let i = items.length - 1; i >= start; i--) {
+    for (let end = i + 1; end <= Math.min(items.length, i + max); end++) {
+      const cost = (sum(i, end) - target) ** 2 + best[end].cost;
+      if (!best[i] || cost < best[i].cost) best[i] = { cost, rows: [[i, end], ...best[end].rows] };
+    }
+  }
+  return best[start]?.rows ?? [];
+}
+
+// Each item's share of its row, and the number of gaps in that row.
+const share = (rows: number[][]) =>
+  rows.flatMap(([from, to]) => ratios.slice(from, to).map((r) => ({ part: r / sum(from, to), gaps: to - from - 1 })));
+
+const wide = share(lead ? [[0, Math.min(lead, items.length)], ...rowsFrom(lead, 4, 5)] : rowsFrom(0, 4, 5));
+const phone = share(rowsFrom(0, 2, 2));
+---
+
+<ul>
+  {items.map((item, i) => (
+    <li style={`--part:${wide[i].part.toFixed(4)};--gaps:${wide[i].gaps};--phone-part:${phone[i].part.toFixed(4)};--phone-gaps:${phone[i].gaps}`}>
+      <a href={item.url} {...(item.url.startsWith('/') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}>
+        <img src={item.image} alt={item.alt} width={photos[i].width} height={photos[i].height} loading={eager ? 'eager' : 'lazy'} />
+        <h3 data-cms={cmsFile} data-cms-path={`${cmsPath}.${i}.name`}>{item.name}</h3>
+        <p data-cms={cmsFile} data-cms-path={`${cmsPath}.${i}.description`}>{item.description}</p>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  ul {
+    --gap: 20px;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 3rem var(--gap);
+  }
+
+  /* The 0.1px keeps rounding from pushing the last photo onto a new row. */
+  li { width: calc((100% - var(--gaps) * var(--gap)) * var(--part) - 0.1px); }
+
+  a { display: block; }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #2a2a2a;
+  }
+
+  h3 {
+    margin-top: 0.8rem;
+    font: 800 clamp(17px, 1.75vw, 25px) / 1.05 'Archivo', sans-serif;
+    letter-spacing: -0.03em;
+  }
+
+  p {
+    margin-top: 0.4rem;
+    max-width: 44ch;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #b5b5b5;
+  }
+
+  a:hover h3, a:focus-visible h3 {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 4px;
+  }
+  a:focus-visible { outline: 3px solid #fff; outline-offset: 6px; }
+
+  @media (max-width: 900px) {
+    ul { --gap: 12px; row-gap: 28px; }
+    li { width: calc((100% - var(--phone-gaps) * var(--gap)) * var(--phone-part) - 0.1px); }
+    h3 { font-size: 15.5px; }
+    p { font-size: 12px; }
+  }
+</style>
