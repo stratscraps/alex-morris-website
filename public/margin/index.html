@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f6f1">
+<title>Margin · Interactive replay</title>
+<meta name="description" content="Give two AI strategists the same brief, compare their first drafts and coach a revision. An interactive replay by Alex Morris.">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iMTEiIGZpbGw9IiMyNDI0MWYiLz48cGF0aCBkPSJNOSAzMFYxMGg0bDcgMTIgNy0xMmg0djIwaC00VjE3bC03IDEyLTctMTJ2MTN6IiBmaWxsPSIjZmZmYWVmIi8+PGNpcmNsZSBjeD0iMjAiIGN5PSIxMSIgcj0iMy4yIiBmaWxsPSIjZmY3NzQ4Ii8+PC9zdmc+Cg==">
+<style>
+/* Original Margin interface */
+*{box-sizing:border-box} :root{--bg:#f7f6f1;--ink:#23241f;--muted:#686961;--rule:#deded5;--orange:#ff7547;--paper:#fffefa;--serif:Georgia,'Times New Roman',serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif;-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit;color:inherit}button,select{cursor:pointer}button,select,input,textarea{border:1px solid var(--rule);border-radius:9px;background:var(--paper);padding:9px 13px}
+button,select{font-size:14px;font-weight:520;line-height:1.3}button{transition:background .16s,border-color .16s}button:hover,select:hover{background:#eeeee6;border-color:#c1c1b6}button:disabled{cursor:default;opacity:.53}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #467193;outline-offset:2px}
+textarea{width:100%;resize:vertical;display:block;line-height:1.55;min-height:96px}input[type=text],input[type=search]{width:100%}input[type=checkbox]{accent-color:var(--ink);width:17px;height:17px;flex-shrink:0}
+a{color:#395e83}h1,h2,h3,p{margin:0}h1,h2{font:normal 46px/1.12 var(--serif);letter-spacing:-1.7px}h2{font-size:29px;letter-spacing:-.7px}h3{font-size:17px;font-weight:600;line-height:1.35}
+header{border-bottom:1px solid var(--rule)}.top,main{width:min(1140px,91%);margin:auto}.top,.row,nav,.tag,.tabs,.brand,.status,.buttons,.check,.pill{display:flex;align-items:center;gap:10px}.top{height:78px;justify-content:space-between}.row,.buttons{flex-wrap:wrap}.between{justify-content:space-between}.grow{flex:1}.brand,nav button,.link{border:0;background:none;padding:5px 3px}.brand{font-size:26px;letter-spacing:-1.35px;font-weight:650;padding:0}.brand:hover,nav button:hover,.link:hover{background:none}.link:hover{text-decoration:underline}
+nav{height:100%;gap:32px}nav button{height:100%;border-radius:0;color:var(--muted);position:relative}nav button.active{color:var(--ink);font-weight:630}nav button.active:after{content:'';height:3px;background:var(--ink);position:absolute;bottom:-1px;left:0;right:0}#count:not(:empty){background:#efdfcc;border-radius:10px;font-size:11px;padding:2px 6px;color:#844527}
+.status{font-size:13px;color:#55564c;gap:7px}.dot{display:inline-block;width:8px;height:8px;border-radius:20px;background:#d38c33}.green{background:#478367}
+main{padding:46px 0 92px}.headline{margin-bottom:25px;gap:15px}.tabs{gap:2px;background:#ebeae3;padding:4px;border-radius:11px;flex-wrap:wrap}.tabs button{border:1px solid transparent;background:none;color:var(--muted);padding:7px 15px}.tabs button.active{color:var(--ink);background:var(--paper);border-color:#dfded7;box-shadow:0 1px 2px #2721290d}
+.primary,.dark{background:var(--orange);border-color:transparent;padding:12px 21px;font-weight:640;color:#271e17}.primary:hover{background:#ff895e;border-color:transparent}.dark{color:#fff;background:var(--ink)}.dark:hover{background:#41423b}
+.card{border:1px solid var(--rule);border-radius:16px;background:var(--paper);padding:24px;min-width:0}.compose{padding:0;box-shadow:0 4px 14px #29200b06,0 1px 3px #29200b08;border-color:#d6d5cb}
+#prompt{background:none;border:0;padding:23px 24px 12px;min-height:134px;font-size:19px;resize:vertical;outline:none}.compose:focus-within{border-color:#aaa99d}textarea::placeholder,input::placeholder{color:#83847c}
+.tools{padding:14px 18px;gap:8px;border-top:1px solid #eeede7}.tools select,.tools button:not(.primary){background:none;border-color:transparent}.tools select:hover,.tools button:hover:not(.primary){background:#f4f3ed}
+.label,.kicker{font:550 11px/1.4 'SFMono-Regular',Consolas,monospace;text-transform:uppercase;letter-spacing:1.1px;color:var(--muted)}.kicker{margin-bottom:11px}.muted,small,.hint{color:var(--muted);font-size:13px;font-weight:400}.hint{margin-top:9px}.bar{margin:29px 0 13px}.bar .link{font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}.one{grid-template-columns:1fr}.answer{padding:0;overflow:hidden;display:flex;flex-direction:column}.answerhead{padding:17px 21px;border-bottom:1px solid #eae9e1;gap:9px}.badge{display:grid;place-items:center;border-radius:8px;background:#ffe1d0;color:#883f23;font:600 16px var(--serif);width:31px;height:31px}.badge.B{background:#e3e4fb;color:#46407c}.answerhead strong{font-size:15px}.answerhead button{padding:5px 8px;font-size:13px}
+.empty{min-height:238px;padding:34px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;color:var(--muted);font-size:14px}.empty svg{width:172px;max-width:75%;height:110px}.empty.busy svg{animation:breath 2.1s ease infinite}@keyframes breath{50%{opacity:.38;transform:scale(.94)}}
+.prose{padding:23px 25px;line-height:1.68;overflow-wrap:anywhere;font-size:16px;white-space:pre-wrap}.prose h3{margin:7px 0}.prose code{background:#efeee7;border-radius:4px;padding:1px 3px;font-size:14px}.prose::selection,.prose *::selection,mark{background:#ffe19a;color:#19180f}
+.stack{display:grid;gap:15px;min-width:0}.space{margin-top:20px}.smallgap{margin-top:10px}.review{margin-top:20px}.selected,.selected:hover{background:var(--ink);color:white;border-color:var(--ink)}.quote{border-left:3px solid #eaa273;padding:8px 13px;background:#fbf4e9;font-size:14px;overflow-wrap:anywhere}.quote .link{float:right;margin-left:8px}.rule{border:0;border-top:1px solid var(--rule);margin:5px 0}.check{gap:7px;cursor:pointer;font-size:14px}.check.topline{align-items:flex-start}.pill{display:inline-flex;background:#ecece4;border-radius:20px;padding:4px 10px;font-size:12px;font-weight:550;color:#56574f}.pill.Approved{background:#e0ede1;color:#31604e}.pill.Review{background:#fbe5d4;color:#974928}.pill.Retired{color:#6b6b62}
+.tile{display:flex;flex-direction:column;gap:14px;overflow-wrap:anywhere}.tile p{white-space:pre-wrap}.tile .row:last-child{margin-top:auto}.tile h3{font:normal 24px/1.2 var(--serif);letter-spacing:-.4px}.line{border-bottom:1px solid var(--rule);padding:16px 0}.line button{max-width:100%;text-align:left;overflow-wrap:anywhere}.line button:first-child{font-size:17px}.truncate{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}.break{overflow-wrap:anywhere;white-space:pre-wrap}.record{max-height:300px;overflow:auto}.field{display:grid;gap:6px;font-size:14px}.filter{margin:18px 0}.filter input{flex:1;min-width:150px}summary{cursor:pointer;font-size:14px}.promptline{font-size:18px}.promptline summary{font-size:17px;font-weight:520;overflow-wrap:anywhere}.promptline p{padding:12px 0;font-size:15px}
+dialog{width:min(570px,94vw);max-height:88vh;padding:27px;border:1px solid #d5d4ce;border-radius:19px;background:var(--paper);color:var(--ink);box-shadow:0 30px 100px #201f1b25}dialog::backdrop{background:#19191152}dialog .stack{gap:17px}dialog h2{font-size:30px}.close{font-size:23px;font-weight:350;line-height:1;padding:1px 6px}#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;max-width:90%;border-radius:12px;padding:12px 18px;z-index:15}#issue{color:#943a21;font-size:14px}#issue:empty{display:none}
+@media(max-width:760px){.top{height:auto;flex-wrap:wrap;padding-top:14px;gap:4px}.top nav{order:3;width:100%;height:44px;justify-content:center;gap:23px}.grid{grid-template-columns:1fr}h1{font-size:38px}main{padding-top:27px}.tabs button{padding:7px 10px}.tools{padding:10px}.tools button,.tools select{padding:8px 6px;font-size:13px}.tools .primary{padding:11px 15px}.card:not(.answer,.compose){padding:17px}.empty{min-height:150px;padding:14px}.empty svg{height:76px}.answerhead{padding:13px}.prose{padding:17px}.tabs{max-width:100%}.headline{margin-bottom:18px}.bar{margin-top:19px}.review .buttons{gap:6px}.buttons button{padding:8px 10px}.brand{font-size:23px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.teamline{margin-bottom:16px;font-size:14px;color:#54574d}.teamline select{color:var(--ink)}.intro{padding:20px 25px 30px;gap:12px;justify-content:flex-start}.intro h2{color:var(--ink);font-size:25px;letter-spacing:-.6px}.intro p{max-width:345px;line-height:1.5}.intro svg{height:85px}.review label{font-size:15px}.review .field textarea{font-size:15px}.review .check{font-size:14px}.teamline .check{margin:0}@media(max-width:550px){.headline .tabs button{padding:7px 8px;font-size:13px}.intro h2{font-size:22px}}
+.answer .prose{min-width:0;max-width:100%}.prose pre{white-space:pre-wrap;overflow:auto}.tablebox{border:1px solid var(--rule);border-radius:10px;overflow:hidden;white-space:normal;margin:6px 0;font-size:14px;line-height:1.45}.tabletools{display:flex;justify-content:flex-end;background:#f3f2eb;padding:4px 7px}.tabletools button{font-size:12px;background:transparent;padding:3px 7px}.tablewrap{overflow:auto;max-height:min(70vh,700px)}.tablewrap:focus-visible{outline:2px solid #467193;outline-offset:-2px}table{width:100%;border-collapse:separate;border-spacing:0}th,td{min-width:8.75rem;padding:11px 12px;vertical-align:top;border-top:1px solid var(--rule);overflow-wrap:anywhere;text-align:left}th{background:#edeee7;position:sticky;top:0;font-weight:650;z-index:1}td+td,th+th{border-left:1px solid #e8e7df}tbody tr:nth-child(even){background:#f9f8f3}tbody tr:hover{background:#fff2df}.align-right{text-align:right}.align-center{text-align:center}.answerhead{flex-wrap:wrap}.grid.wide{grid-template-columns:minmax(0,1fr)}.answer .tablebox mark{white-space:normal}.judge-title{font-size:19px}.test-grid{display:flex;gap:10px;flex-wrap:wrap}.test-grid label{flex:1;min-width:135px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--paper);border-radius:16px;border:1px solid var(--rule);padding:23px 0}
+.stats>div{padding:0 24px}.stats>div+div{border-left:1px solid var(--rule)}.stats h2{font-size:26px;margin:8px 0}.stats p,.option span span{font-size:14px;color:var(--muted)}.stats>div:nth-child(2) .label{color:#9b4527}.stats>div:last-child .label{color:#555499}
+.option{padding:13px 0;border-top:1px solid var(--rule);overflow-wrap:anywhere}.option:first-of-type{margin-top:12px}.option small{display:block;color:#855126;margin:3px 0}.exception{font-size:14px;color:#644c3c;margin-top:4px}.sticky{position:sticky;bottom:-27px;background:var(--paper);padding:13px 0;border-top:1px solid var(--rule)}.evidence{padding:12px;background:var(--bg);border-radius:10px;min-width:0}.evidence select{width:100%;max-width:100%}dialog .stack{grid-template-columns:minmax(0,1fr)}.option input{margin-top:2px}.tile .link{text-align:left}
+@media(max-width:760px){.stats{grid-template-columns:1fr;padding:0 17px}.stats>div{padding:15px 0}.stats>div+div{border:0;border-top:1px solid var(--rule)}.stats h2{font-size:21px;margin:3px 0}}
+
+#upgrade{background:#ffeadb;color:#683b24;padding:12px 5%;font-size:14px;text-align:center;overflow-wrap:anywhere}
+
+.tools{flex-wrap:wrap}.tools #project{max-width:100%}.tools #project:has(option:checked:not([value=""])){background:#f0eee5}
+
+/* Replay controls */
+[hidden]{display:none!important}
+:root{--muted:#62635a}
+html{scroll-padding-top:18px}
+body{min-height:100vh;display:flex;flex-direction:column}
+main{flex:1;padding-bottom:56px}
+.brand img{width:35px;height:35px}
+nav button,.brand{border-radius:0}
+.status{display:flex;gap:8px;font-weight:500}
+.status svg{width:16px;height:16px}
+footer{border-top:1px solid var(--rule);width:min(1140px,91%);margin:auto;padding:18px 0 24px;color:var(--muted);font-size:13px}
+footer a{color:inherit;text-decoration:none}
+footer a:hover{text-decoration:underline}
+#prompt{min-height:0;font-size:19px;line-height:1.56;padding:22px 24px}
+#prompt strong{display:block;font-size:21px;font-weight:600;margin:0 0 6px;letter-spacing:-.4px}
+#prompt p{max-width:92ch}
+.briefs button{min-height:35px}
+.tools .label{padding:0 10px;border-right:1px solid var(--rule)}
+.tools button:not(.primary){font-weight:500}
+.guide{padding:0 24px 18px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.guide p{flex:1 1 270px;font-size:15px}
+.guidance .option p{margin-top:4px}
+.bar .link{font-size:14px}
+.intro svg{width:165px}
+.intro p{font-size:15px}
+.empty.intro{min-height:230px}
+.prose{white-space:normal;padding:20px 22px 22px;line-height:1.55}
+.prose h3{margin:0 0 8px;font:normal 25px/1.16 var(--serif);letter-spacing:-.5px}
+.prose p+p{margin-top:11px}
+.prose .test{font-size:14px;color:#57584f}
+.prose .test b{font-weight:600;color:var(--ink)}
+.prose mark{box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.prose mark::selection{background:#fcbf71}
+.answerhead{padding:14px 21px}
+.answerhead button{font-weight:500}
+.review{gap:14px}
+.review .buttons{gap:8px}
+.review .quote,.note{font-size:16px;line-height:1.5}
+.review .quote{padding:12px 16px}
+.note{margin-top:12px}
+.judgment{border-top:1px solid var(--rule);padding-top:14px}
+.judgment summary{color:var(--muted)}
+.judgment .buttons{margin-top:12px}
+.review .primary,.next .primary{min-width:140px}
+.takeaway{border-left:3px solid #ff8655;padding-left:16px}
+.takeaway h3{font:normal 24px/1.2 var(--serif);margin-bottom:6px}
+.takeaway p{max-width:76ch}
+.next{padding-top:16px;border-top:1px solid var(--rule)}
+details>summary{font-weight:500}
+#toast{width:max-content;max-width:min(500px,90vw);text-align:center;pointer-events:none}
+#page:focus,[tabindex="-1"]:focus{outline:none}
+.hist{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px}
+.hist p{margin:6px 0}
+.hist h3{font-weight:550}
+.history-list{display:grid;gap:14px}
+.tile .link{text-align:left}
+.tile p{line-height:1.55}
+.new{white-space:nowrap}
+.actions{gap:14px}
+.bar:has(+.comparisons){margin-top:19px}
+[data-do="help"]{white-space:nowrap}
+.dialog-note{padding:14px 16px;background:var(--bg);border-radius:10px}
+.dialog-note h3{margin-bottom:5px}
+.roleintro{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+dialog .close{min-height:34px;min-width:34px}
+dialog p{line-height:1.55}
+#page .promptline{padding:17px 22px}
+.promptline .quote{margin-top:12px}
+.promptline details p{max-width:90ch}
+.hintline{margin:14px 0 0;color:var(--muted);font-size:14px}
+.fine{font-size:13px;color:var(--muted)}
+label.check>input{margin:0}
+button:focus-visible,summary:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #506f9c;outline-offset:3px}
+@media(min-width:761px){.top{display:grid;grid-template-columns:1fr auto 1fr}.brand{justify-self:start}.status{justify-self:end}}
+@media(max-width:760px){
+ main{padding-bottom:36px}.teamline{margin-bottom:12px}.top nav{height:48px}.headline{gap:13px}
+ .headline .tabs{max-width:100%}.briefs{width:100%}.briefs button{flex:1}
+ [data-do="wide"]{display:none}
+ .judgment .primary{flex:1 0 auto;min-height:44px}
+ .headline .briefs button{padding:8px 5px;font-size:14px}
+ .teamline p{max-width:52ch}.tools .label{display:none}
+ #prompt{font-size:16px;padding:17px}#prompt strong{font-size:19px;line-height:1.3}
+ .guide{padding:0 17px 16px;gap:5px}
+ .empty.intro{min-height:0;padding:12px 17px 19px;gap:6px}.intro svg{height:65px}
+ .intro h2{font-size:23px}.intro p{font-size:14px}
+ .prose{padding:17px;font-size:15px}.prose h3{font-size:23px}
+ .answerhead{gap:7px;padding:12px 14px}.answerhead button{padding:7px 9px}
+ .bar .link{font-size:13px}.bar{gap:6px}.bar button{font-size:13px}
+ .grid{gap:13px}.review{gap:13px}.review .quote{font-size:15px;padding:10px 12px}
+ .review .primary,.next .primary{min-height:44px}
+ .hist{grid-template-columns:1fr}.hist>button{justify-self:start}
+ .actions{gap:8px}.actions button,.actions .primary{min-height:44px}
+ .review .actions{align-items:stretch}
+ .review .actions .primary{flex:1 1 auto}
+ dialog{padding:19px}dialog h2{font-size:26px}
+ #page .promptline{padding:15px}.promptline summary{font-size:16px}
+ .new{padding:10px 12px;font-size:13px}.step-head h1{font-size:33px}
+ .review .buttons button{min-height:40px}
+ footer{font-size:12px}
+}
+@media(max-width:490px){
+ .step-head .new{padding:7px;background:transparent;color:var(--ink);border-color:var(--rule)}
+ .step-head h1{font-size:30px;letter-spacing:-1px}
+ .feedback{display:grid;grid-template-columns:1fr 1fr}.feedback button:last-child{grid-column:1/-1}
+ .tools .primary{padding:12px 16px}.bar .buttons{gap:5px}
+ .status{font-size:12px;gap:5px}.brand{gap:7px}.brand img{width:30px;height:30px}
+ .step-head{gap:8px}.review .actions .primary{width:100%}
+ .review .actions .link{margin:auto}
+ .next .primary{width:100%}
+}
+@media(max-width:370px){
+ .answerhead{padding:10px;gap:5px}.answerhead button{padding:7px;font-size:12px}
+ .answerhead strong{font-size:14px}.badge{width:26px;height:26px}
+ .step-head h1{font-size:28px}.step-head .new{font-size:12px}.tools{gap:2px}
+}
+</style>
+</head>
+<body>
+<header><div class="top">
+<button class="brand" data-do="home" aria-label="Margin home"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iMTEiIGZpbGw9IiMyNDI0MWYiLz48cGF0aCBkPSJNOSAzMFYxMGg0bDcgMTIgNy0xMmg0djIwaC00VjE3bC03IDEyLTctMTJ2MTN6IiBmaWxsPSIjZmZmYWVmIi8+PGNpcmNsZSBjeD0iMjAiIGN5PSIxMSIgcj0iMy4yIiBmaWxsPSIjZmY3NzQ4Ii8+PC9zdmc+Cg==" alt="">Margin</button>
+<nav aria-label="Notebook">
+<button data-do="compare">Compare</button>
+<button data-do="history">History</button>
+<button data-do="principles">Principles <span id="count"></span></button>
+</nav>
+<button class="link status" data-do="help"><i class="dot"></i>Interactive replay<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 5.5v1.8"/></svg></button>
+</div></header>
+<main id="page" tabindex="-1"><noscript>This interactive replay needs JavaScript. No live AI services are used.</noscript></main>
+<footer class="row between"><a href="https://www.stratscraps.com/public-works/">← Public Works</a><span>Margin by Alex Morris</span></footer>
+<dialog id="panel" aria-labelledby="dialogTitle"></dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+'use strict';
+(()=>{
+function art(side){
+ let lines='';
+ for(let i=0;i<22;i++){
+   const x=i/21;
+   const d=side==='A'?`M ${9+20*x} ${80-46*x} C ${45+20*x} ${84-4*x}, ${48+23*x} ${2+18*x}, ${83+19*x} ${11+36*x} S ${133+19*x} ${119-24*x}, ${160+9*x} ${69-37*x}`:
+   `M ${13+32*x} ${71-49*x} C ${85-12*x} ${125-50*x}, ${125-45*x} ${-50+93*x}, ${155+8*x} ${43+42*x}`;
+   lines+=`<path d="${d}"/>`;
+ }
+ return `<svg viewBox="0 0 180 112" fill="none" stroke="${side==='A'?'#e96535':'#7470b1'}" stroke-width="1.35" aria-hidden="true">${lines}</svg>`
+}
+
+// All material below is fictional and bundled with this replay.
+// Each answer contains a headline, a recommendation and the evidence to look for.
+// A lesson includes one example of applying it to the next brief in sequence.
+const feedback=['Too similar','Push the thinking','Challenge the assumption'];
+const cases=[
+{
+  name:'Theater', scope:'Strategy', title:'How do we get first-timers back for a second show?',
+  brief:'We’re an independent theater. Audiences love their first visit, but few come back. The box office says most people who do return bring a friend. We can afford to try one thing next season. What should it be?',
+  guidance:'Name the moment a second visit falls apart. Give the box office one change it can try next season.',
+  first:[
+    ['Catch them on the way out.','While the applause is still ringing in their ears, offer 20% off if they book their next show before leaving the lobby. Tomorrow, the tab is closed and the calendar fills up.','Compare return visits with the same offer sent the next morning.'],
+    ['Make it a night for two.','Give first-timers a reason to introduce a friend to the theater. Print a second ticket on the back of the program that lets a guest come along for half price next time.','Count how many first-timers actually return with a guest.']
+  ],
+  routes:[
+    {
+      note:'You’ve both given me a discount. What’s hard about inviting a friend? Keep the tickets full price.',
+      pair:[
+        ['Give them time to ask.','“I’ll check with Sam” is where a booking can die. Hold two seats for 48 hours and let the buyer text a link to their friend. Put a real pair of seats in the conversation.','If friends open the link but holds expire, ask which part of the plan fell through.'],
+        ['Let them play critic.','Picking a play for a friend can feel like a test of taste. Give each show a postcard that’s easy to pass on. “For the friend who still brings up the ending of Succession.”','Compare invitations shared from these cards with ones that lead with the usual plot synopsis.']
+      ],
+      lesson:['Write the invitation first.','Before reaching for a discount, write the text someone would send a friend. Where do they get stuck?'],
+      carry:'What would someone say when handing a friend a refill pouch instead of the beautiful tin?'
+    },
+    {
+      note:'Take the best part of the first night and turn it into a reason to return. What could only a theater do?',
+      pair:[
+        ['Use the curtain call.','When the cast takes a bow, let one actor perform the opening minute of their next play. Cut it at the first question the audience wants answered. Put that show’s dates in the program.','Alternate curtain calls with and without the scene. Track first-timers who book that show.'],
+        ['Give the audience a part.','Invite first-timers to a table read where the director tries two endings. Give them a vote and an invitation to see which ending makes it to opening night.','Track how many readers buy a ticket to see the finished production.']
+      ],
+      lesson:['Borrow from the product itself.','Find a moment the audience already loves. Use the mechanics of that moment to earn the next visit.'],
+      carry:'Could opening a fresh pouch reproduce the little ceremony of opening the tin for the first time?'
+    },
+    {
+      note:'We know returners bring friends. Do we know that bringing a friend is what makes them return? Show me a rival explanation.',
+      pair:[
+        ['Check how far ahead they can plan.','People with predictable schedules may be better at both coming back and coordinating with friends. Try a return ticket that lets people choose the date later, even if they come alone.','If flexible tickets lift solo returns, scheduling deserves a closer look.'],
+        ['Look at who chose the show.','The box office sees the buyer. A “first-timer” may have attended for years as somebody else’s guest. Their first purchase might mark the moment they became the organizer.','Ask new buyers when they last came as a guest. If many have, count first purchases and first visits separately.']
+      ],
+      lesson:['Check who the record represents.','Describe exactly what the system counted. Find one plausible story in which the customer did something else.'],
+      carry:'A second tin purchase may be a gift for someone else. How would we identify a refill occasion in the sales data?'
+    }
+  ]
+},
+{
+  name:'Coffee', scope:'Creative', title:'Why do people keep buying the tin?',
+  brief:'Our coffee comes in a beautiful metal tin. We launched a cheaper refill pouch with exactly the same beans. Regulars still buy the tin, and some say they have a cupboard full of them. What should we change?',
+  guidance:'Separate the value of the coffee from the value of its container. Make the idea visible on a real shelf.',
+  first:[
+    ['Put the savings on the shelf.','People are doing price math before their first coffee. Put the tin and pouch side by side with a shelf tag that says exactly how much they save per refill.','Run it in half the stores and track the mix of pouches and tins.'],
+    ['Give thrift a better line.','Make a refill feel like the choice of someone who knows coffee. Put “Spend it on the beans” across the pouch, with the price difference printed below.','Ask shoppers what choosing the pouch says about them. Listen for pride or compromise.']
+  ],
+  routes:[
+    {
+      note:'Both ideas assume another reminder about price will do it. Take price off the table. Give me two different reasons to want the pouch.',
+      pair:[
+        ['Make the pour the easy part.','A full bag, a narrow tin and beans rolling under the fridge. Give the pouch a stiff pouring corner that locks onto the rim. Demonstrate the one-handed refill on the shelf.','Watch people fill their tins at home. If nobody spills or hesitates, drop the redesign.'],
+        ['Give the tin a history.','Borrow the travel sticker from vintage luggage. Each pouch comes with a small illustrated label from the grower. A well-used tin becomes a record of everywhere your coffee has come from.','See whether people put the first sticker on the tin and come back for another origin.']
+      ],
+      lesson:['Take away the easy lever.','Ban the obvious incentive for one round. Look for a practical obstacle and a social reward that would survive without it.'],
+      carry:'Take automated reminders away. What would make someone want to submit a receipt on the day they get it?'
+    },
+    {
+      note:'Everyone can put a line on a bag. Use the pile of tins in the cupboard. Make it the most interesting part of the launch.',
+      pair:[
+        ['Turn the cupboard into stock.','Run a Saturday tin exchange. Bring two empty tins to the store and leave with one filled from a pouch. The spare goes into a cleaned starter pool for new customers.','Track the next purchase. Was the exchange a one-off clear-out or the start of buying pouches?'],
+        ['Open a museum of second jobs.','Photograph customers’ tins holding screws, dog treats and birthday candles. In the window, display every second job beside a lone pouch. “We thought you might be out of coffee tins by now.”','Check whether regulars who see the window pick a pouch on their next visit.']
+      ],
+      lesson:['Use the evidence as material.','Find the physical thing that proves the problem exists. Try putting that object at the center of the idea.'],
+      carry:'What would happen if the pile of crumpled receipts became the opening screen of the expense app?'
+    },
+    {
+      note:'What if people know exactly what the tin costs and are happy to pay it? Tell me what else they might be buying and how you’d find out.',
+      pair:[
+        ['Check the seal.','A new tin comes sealed. A pouch goes into a tin that might still smell of last month’s dark roast. Offer a clean replacement lid with the pouch to test whether freshness is worth paying for.','If the lid makes no difference, ask customers to show how they store beans between brews.'],
+        ['Follow the tin out of the shop.','A tin looks like a present. A pouch looks like groceries. Regulars could be buying for a host, a teacher or the office. Ask who gets this particular coffee before changing the pack.','Compare purchase formats for gifts and home use. A strong split would change the brief.']
+      ],
+      lesson:['Follow the purchase home.','Ask who gets to use the thing and what occasion it serves. One buyer can be shopping for several different jobs.'],
+      carry:'Who actually benefits when an employee files an expense early, and who does the extra work?'
+    }
+  ]
+},
+{
+  name:'Expenses', scope:'Product', title:'Can we retire the Friday reminder email?',
+  brief:'Our expense app sends a Friday email asking employees to file their receipts. Nearly everyone opens it. Finance still spends the last two days of the month chasing people. We get one product change this quarter. Where would you spend it?',
+  guidance:'Find the missing step between opening the email and closing the books. Pick a change the product team can ship in a quarter.',
+  first:[
+    ['Move the nudge closer to lunch.','By Friday, the receipt is at the bottom of a bag. Send a notification when the company card is charged and open the camera in one tap.','Watch the time between the charge and the receipt upload.'],
+    ['Make the reminder come from a person.','A generic Friday email is easy to ignore. Let the finance lead sign it with a short note about the work they can finish once the last receipts are in.','Compare end-of-month chasers for teams receiving personal and generic reminders.']
+  ],
+  routes:[
+    {
+      note:'A better-timed nag and a friendlier nag. Lose the reminders. What could we change about the work itself?',
+      pair:[
+        ['File it from the inbox.','For emailed receipts, let employees forward the message to one address. Match the amount and date to a card charge, then ask the employee only about ambiguous matches.','Track the share of forwarded receipts that close a charge without anyone opening the app.'],
+        ['Make settling up the host’s job.','A team lunch can leave six people holding six receipts. Give the organizer one group expense, a list of attendees and one place to attach the bill. Borrow the host role from a dinner party.','Count unresolved charges per team meal. Check whether the host takes on more work than the group saves.']
+      ],
+      lesson:['Delete the reminder.','Imagine you can never send another notification. Which step would you remove, combine or give to someone better placed to do it?'],
+      carry:'If the theater could never email a first-timer again, what could it settle before they leave the building?'
+    },
+    {
+      note:'Make “done” feel as satisfying as sending the last email before vacation. Show me the exact screen someone sees.',
+      pair:[
+        ['Give them a last one.','Open on a stack of the three charges that still need attention. Each swipe files one. The last card flips to “All caught up through Thursday. You can close this.” Then stop.','Watch whether people finish the stack in one visit or abandon it at the first missing detail.'],
+        ['Give them their Friday back.','Show “Your part is done” with a small handoff slip. “Three receipts handed to Finance at 2:14. Jo reviews them Monday.” A clean handoff gives people permission to stop checking.','Track repeat status checks and messages to Finance after submission.']
+      ],
+      lesson:['Write the last screen.','Describe the exact words someone sees when the job is finished. What are they now free to stop thinking about?'],
+      carry:'What could a ticket confirmation say that settles the question of who needs to organize the next outing?'
+    },
+    {
+      note:'An open email tells us very little. What if the employees have already done their part? Find where the work is actually waiting.',
+      pair:[
+        ['Time each handoff.','Pull a sample of late claims and sort them by time spent waiting for a receipt, a project code and approval. If project codes dominate, let the app suggest the last verified code for that merchant.','Compare time to approval and correction rates. A fast wrong code creates more work.'],
+        ['Ask who can question the boss.','A junior employee may have filed on Tuesday and spent a week waiting for a director to approve it. Give Finance an approval queue grouped by manager so staff can stop chasing their own bosses.','Check whether late claims cluster under a few approvers before building the queue.']
+      ],
+      lesson:['Find the person who can act.','Trace a late case from start to finish. At each handoff, ask who has the authority to move it along.'],
+      carry:'Who usually chooses the play, who pays, and who has the final say on whether the date works?'
+    }
+  ]
+}
+];
+const principles=[
+  ['Find the moment of choice.','Describe what someone does today and why it makes sense to them. Name the moment your idea could change.','Behavior'],
+  ['Name the social risk.','Put the decision in front of someone whose opinion matters. What does the choice say about the person making it?','Culture'],
+  ['Give the idea a way to lose.','Name one observation that would make you change your recommendation. Make it something the team could actually check.','Shared']
+];
+
+// Prewritten responses to the optional question carried in from a previous case.
+// Keys use the source case and the coaching choice, in the same order as above.
+const applications=[
+  [
+    ['Offer a paper gift sleeve next to the pouch. See whether shoppers choose it when buying for someone else.','Try printing “I saved you the good stuff” on the sleeve. A friend who already has the tin gets a knowing gift.'],
+    ['Build in a pull tab that opens the whole top in one clean motion. Let people smell the beans before they pour.','Print a tiny tasting invitation inside the tear strip. Make opening the refill the start of a ritual.'],
+    ['Ask regulars at checkout which pack will live in their kitchen. Calculate the refill rate on those purchases.','Give gift buyers a tag to write on. Watch which format they choose once either one can carry a message.']
+  ],
+  [
+    ['Let people attach the receipt to the payment confirmation they’re already looking at.','Give the person who paid a ready-made way to tell the team, “Lunch is sorted.”'],
+    ['Start with a photo of the whole pile. Let the employee confirm individual matches one by one.','Show the pile shrinking as Finance accepts each receipt. Make the invisible work of clearing it visible.'],
+    ['Watch the employee and the reviewer file the same claim. Look for a detail they both type.','Let the reviewer name the project once for everyone at the table. They’re the one who knows which budget paid for lunch.']
+  ],
+  [
+    ['Let visitors reserve a return date at coat check and take home two printed seat holds.','Invite each guest to sign a postcard for a friend. The theater posts it on Monday.'],
+    ['Print “You’ve booked the seats. Sam can pick dinner” beside a shareable calendar invite.','Put the host’s name on the guest ticket. “You’re going with Alex” makes the plan feel settled.'],
+    ['Let one person suggest three dates and the other choose. Wait for the choice before charging either of them.','Write a version of the invitation for the person who knows the plays and another for the person who knows everyone’s calendar.']
+  ]
+];
+const $=s=>document.querySelector(s);
+const page=$('#page'), panel=$('#panel'), toast=$('#toast');
+const roles=['Behavior','Culture'];
+const verdicts=['Both added something','A changed my mind','B changed my mind','Neither'];
+const visited=[], approved=new Set();
+let view='compare', current=null, chosen=0, round=0, pick=0, wide=false, carry=null, filter='All', timer;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const btn=(doWhat,label,arg='',cl='')=>`<button type="button" class="${cl}" data-do="${doWhat}" data-arg="${arg}">${label}</button>`;
+const choices=(values,selected,action,name,style='buttons')=>`<div class="${style}" role="group" aria-label="${name}">${values.map((v,i)=>`<button type="button" data-do="${action}" data-arg="${i}" aria-pressed="${selected===i}" class="${selected===i?(style.startsWith('tabs')?'active':'selected'):''}">${v}</button>`).join('')}</div>`;
+const role=i=>`<span class="badge ${'AB'[i]}">${'AB'[i]}</span><strong>${roles[i]}</strong>`;
+const lesson=id=>cases[Math.floor(id/3)].routes[id%3];
+const nextId=id=>(Math.floor(id/3)+1)%3;
+const available=i=>[...approved].reverse().filter(id=>nextId(id)===i);
+const label=id=>cases[Math.floor(id/3)].name+' · '+feedback[id%3];
+function say(text){
+  clearTimeout(timer);toast.textContent=text;toast.hidden=false;
+  timer=setTimeout(()=>toast.hidden=true,2700);
+}
+function dialog(title,body){
+  panel.innerHTML=`<div class="stack"><div class="row between"><h2 id="dialogTitle">${title}</h2><button class="link close" data-do="close" aria-label="Close">×</button></div>${body}</div>`;
+  if(!panel.open)panel.showModal();
+  panel.scrollTop=0;
+}
+function updateHeader(){
+  for(const b of document.querySelectorAll('nav button')){
+    b.classList.toggle('active',b.dataset.do===view);
+    if(b.dataset.do===view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
+  }
+  $('#count').textContent=approved.size||'';
+  document.title='Margin · '+(view==='compare'?(current?'Review the team':'Brief the team'):view==='history'?'History':'Principles');
+}
+function render(target=''){
+  if(panel.open)panel.close();
+  toast.hidden=true;updateHeader();
+  if(view==='history')historyPage();
+  else if(view==='principles')notebook();
+  else if(current)review();
+  else compose();
+  if(target){
+    const el=$(target);
+    if(el){el.focus({preventScroll:true});el.scrollIntoView({block:'nearest'});}
+  }else{
+    window.scrollTo(0,0);
+    page.focus({preventScroll:true});
+  }
+}
+function home(i=chosen,id=available(i)[0]??null){
+  chosen=i;carry=id;current=null;view='compare';round=pick=0;render();
+}
+function compose(){
+  const c=cases[chosen];
+  page.innerHTML=`<div class="row between headline"><h1>Brief the team</h1>
+    ${choices(cases.map(x=>x.name),chosen,'brief','Choose a sample brief','tabs briefs')}</div>
+  <div class="row between teamline"><p>Choose a brief, compare two AI strategists and coach their next draft.</p>
+    <small>Fictional examples · No live AI calls</small></div>
+  <section class="card compose" aria-label="Sample brief">
+    <div id="prompt"><strong>${c.title}</strong><p>${c.brief}</p></div>
+    ${carry!==null?`<div class="guide"><span class="pill Approved">From Principles</span><p>${lesson(carry).carry}</p>${btn('removeCarry','Remove','','link')}</div>`:''}
+    <div class="row tools"><span class="label">${c.scope}</span>
+    ${btn('guidance','Guidance · '+(carry===null?3:4))}<span class="grow"></span>${btn('start','Brief both ↗','','primary')}</div>
+  </section>
+  <div class="row between bar">${btn('methods','How the strategists think ↗','','link')}${btn('brief','Next brief →',(chosen+1)%3,'link')}</div>
+  <div class="grid">${roles.map((name,i)=>`<section class="card answer"><div class="row answerhead">${role(i)}</div>
+    <div class="empty intro">${art('AB'[i])}<h2>${i?'What does that choice say about them?':'What do people do instead?'}</h2>
+    <p>${i?'Question a social convention. Borrow a way to change it from another field.':'Find the moment, the workaround and the reason it persists.'}</p></div></section>`).join('')}</div>
+  <div class="row between smallgap"><small>Team mode · Same brief, different perspectives</small><small>⌘ / Ctrl + Enter to brief both</small></div>`;
+}
+function guidance(){
+  const options=available(chosen);
+  dialog('Guidance',`<div class="guidance"><p>${cases[chosen].guidance}</p>
+    ${principles.map(([title,body,audience])=>`<div class="option"><small>${audience} · Core</small><b>${title}</b><p>${body}</p></div>`).join('')}</div>
+    ${options.length?`<div class="stack"><h3>From your notebook</h3><p class="muted">Choose one question to carry into this example.</p>
+      ${[null,...options].map(id=>`<label class="check topline"><input type="radio" name="lesson" value="${id??''}" ${carry===id?'checked':''}><span>${id===null?'Use core guidance only':lesson(id).carry}</span></label>`).join('')}</div>`:''}
+    ${btn('apply',options.length?'Apply to brief':'Back to brief','','dark')}`);
+}
+function start(){
+  current={index:chosen,carry,seen:[],verdict:null,quotes:{},choice:0,round:0};
+  visited.unshift(current);round=0;pick=0;render();
+}
+function openRecord(index,branch){
+  current=visited[index];chosen=current.index;carry=current.carry;
+  pick=branch??current.choice;round=branch===undefined?current.round:1;
+  view='compare';render();
+}
+function answer(i,data){
+  const key=(round?pick+1:0)+'-'+i;
+  const [title,body,test]=data;
+  const add=carry!==null&&!round?applications[Math.floor(carry/3)][carry%3][i]:null;
+  return `<section class="card answer"><div class="row answerhead">${role(i)}<span class="grow"></span>
+    ${btn('highlight',current.quotes[key]?'Unmark':'Highlight',i)}${btn('copy','Copy',i)}</div>
+    <div class="prose" data-key="${key}"><h3>${title}</h3><p>${body}</p><p class="test"><b>What to check</b> · ${test}</p>
+    ${add?`<p class="quote"><b>From Principles</b> · ${add}</p>`:''}</div></section>`;
+}
+function paintHighlights(){
+  for(const block of document.querySelectorAll('.prose')){
+    const text=current.quotes[block.dataset.key];if(!text)continue;
+    const start=block.textContent.indexOf(text);if(start<0)continue;
+    const walker=document.createTreeWalker(block,NodeFilter.SHOW_TEXT),spans=[];
+    let pos=0,n;
+    while((n=walker.nextNode())){
+      const end=pos+n.length;
+      if(start<end&&start+text.length>pos)spans.push([n,Math.max(0,start-pos),Math.min(n.length,start+text.length-pos)]);
+      pos=end;
+    }
+    for(const [node,a,b] of spans){const r=document.createRange();r.setStart(node,a);r.setEnd(node,b);r.surroundContents(document.createElement('mark'));}
+  }
+}
+function highlight(i){
+  const block=document.querySelectorAll('.prose')[i],key=block.dataset.key;
+  const selection=window.getSelection();
+  if(current.quotes[key])delete current.quotes[key];
+  else if(selection.rangeCount&&block.contains(selection.anchorNode)&&block.contains(selection.focusNode)&&selection.toString().trim()){
+    current.quotes[key]=selection.getRangeAt(0).toString().trim();
+  }else{
+    current.quotes[key]=block.querySelector('p').textContent.match(/^.*?[.?!](?:”)?(?= |$)|^.+$/)[0];
+    say('Opening line marked. Select a passage first to mark your own.');
+  }
+  selection.removeAllRanges();render(`[data-do="highlight"][data-arg="${i}"]`);
+}
+async function copyAnswer(i){
+  const block=document.querySelectorAll('.prose')[i];
+  try{await navigator.clipboard.writeText(block.innerText);say('Copied '+roles[i]+'.');}
+  catch{
+    const range=document.createRange();range.selectNodeContents(block);
+    const s=window.getSelection();s.removeAllRanges();s.addRange(range);
+    say('Answer selected. Use your device’s Copy command.');
+  }
+}
+function coach(){
+  const c=cases[chosen];
+  return `<section class="card review stack" id="coach" tabindex="-1">
+  <div class="row between"><h2>Coach the team</h2><small>Choose a note for both strategists.</small></div>
+  ${choices(feedback,pick,'feedback','Coaching note','buttons feedback')}
+  <div class="quote" id="note" aria-live="polite">${c.routes[pick].note}</div>
+  <div class="row between judgment"><details ${current.verdict!==null?'open':''}><summary>Optional verdict · stays in History</summary>
+    ${choices(verdicts,current.verdict,'verdict','Verdict')}</details>
+    ${btn('revise','Revise both ↗','','primary')}</div></section>`;
+}
+function lessonPanel(id){
+  const route=lesson(id),saved=approved.has(id),next=nextId(id);
+  return `<section class="card review stack" id="coach" tabindex="-1"><div class="row between"><h2>${saved?'Approved principle':'Possible lesson'}</h2>
+    <span class="pill ${saved?'Approved':'Review'}">${saved?'Approved':'Review'}</span></div>
+    <div class="takeaway"><h3>${route.lesson[0]}</h3><p>${route.lesson[1]}</p></div>
+    ${saved?`<div><div class="kicker">On the ${cases[next].name.toLowerCase()} brief</div><p>${route.carry}</p></div>`:''}
+    <div class="row between actions next">
+      ${btn('recoach','← Try different feedback','','link')}
+      ${saved?btn('use','Try on '+cases[next].name+' →',id,'primary'):btn('approve','Approve principle',id,'primary')}
+    </div></section>`;
+}
+function review(){
+  const c=cases[chosen],branch=c.routes[pick],id=chosen*3+pick;
+  const revisions=current.seen.map(k=>btn('revision',feedback[k],k,round&&k===pick?'selected':''));
+  page.innerHTML=`<div class="row between headline step-head"><h1>Review the team</h1>${btn('home','＋ New brief','','dark new')}</div>
+    <section class="card promptline"><div class="row between"><span class="label">${c.name} · ${round?'Revision':'First drafts'}</span>${btn('reuse','Reuse brief ↗','','link')}</div>
+    <details class="smallgap"><summary>${c.title}</summary><p>${c.brief}</p><small>${c.guidance}</small></details>
+    ${carry!==null?`<p class="hintline">From Principles · ${lesson(carry).carry}</p>`:''}
+    ${round?`<div class="quote"><b>Feedback</b> · ${branch.note}</div>`:''}</section>
+    <div class="row between bar"><div class="buttons">${revisions.length?btn('original','Original','',round?'':'selected')+revisions.join(''):'<small>Two perspectives</small>'}</div>
+    <div class="buttons">${btn('jump',round?'See lesson ↓':'Coach the team ↓','','link')}${btn('wide',wide?'Side by side':'Full width')}</div></div>
+    <div class="grid comparisons ${wide?'wide':''}">${(round?branch.pair:c.first).map((a,i)=>answer(i,a)).join('')}</div>
+    ${round?lessonPanel(id):coach()}
+    <div class="row between smallgap"><small>Highlights and verdicts stay in this tab.</small>
+      ${btn('brief','Next brief →',(chosen+1)%3,'link')}</div>`;
+  paintHighlights();
+}
+function historyPage(){
+  page.innerHTML=`<div class="row between headline step-head"><h1>History</h1>${btn('home','＋ New brief','','dark new')}</div>
+    <div class="history-list">${visited.length?visited.map((r,i)=>{
+      const count=Object.keys(r.quotes).length;
+      return `<article class="card hist"><div><div class="kicker">${cases[r.index].name} · Replay ${visited.length-i}</div>
+        <h3>${cases[r.index].title}</h3><p>${r.seen.length?r.seen.map(k=>feedback[k]).join(' · '):'First drafts'}</p>
+        ${r.verdict!==null?`<p class="muted">Verdict · ${verdicts[r.verdict]}</p>`:''}
+        ${count?`<details><summary>${count} highlight${count===1?'':'s'}</summary>${Object.entries(r.quotes).map(([key,q])=>`<p class="quote">${Number(key[0])?feedback[Number(key[0])-1]:'Original'} · ${roles[Number(key[2])]} — ${esc(q)}</p>`).join('')}</details>`:''}
+        </div>${btn('record','Open replay →',i)}</article>`;
+    }).join(''):`<div class="card stack"><h2>Your first comparison will appear here.</h2><p>Open a brief to see both answers. You can come back here to revisit your choices.</p><div>${btn('home','Choose a brief →','','primary')}</div></div>`}</div>
+    <p class="hint">This replay keeps your history in memory until you reload or close the page.</p>`;
+}
+function notebook(){
+  const filters=['All','Approved','Review'];
+  const seen=[...new Set(visited.flatMap(r=>r.seen.map(k=>r.index*3+k)))];
+  const tiles=seen.map(id=>{
+    const a=approved.has(id),route=lesson(id);
+    const source=visited.findIndex(r=>r.index===Math.floor(id/3)&&r.seen.includes(id%3));
+    return {state:a?'Approved':'Review',title:route.lesson[0],body:route.lesson[1],sub:'Shared · '+cases[Math.floor(id/3)].name,
+      controls:btn('source','View source ↗',source+'-'+(id%3),'link')+(a?btn('use','Try on '+cases[nextId(id)].name+' →',id):btn('approve','Approve principle',id,'dark'))};
+  });
+  for(const [title,body,roleName] of principles)tiles.push({title,body,state:'Approved',sub:roleName+' · Core',controls:''});
+  const visible=tiles.filter(t=>filter==='All'||t.state===filter);
+  page.innerHTML=`<div class="row between headline"><h1>Principles</h1>
+    ${choices(filters,filters.indexOf(filter),'filter','Filter principles','tabs')}</div>
+    <p class="teamline">Each revision suggests a lesson. Approve one to see how it changes another sample brief.</p>
+    <div class="grid">${visible.map(t=>`<article class="card tile"><div class="row"><span class="pill ${t.state}">${t.state}</span><small>${t.sub}</small></div>
+    <h3>${t.title}</h3><p>${t.body}</p>${t.controls?`<div class="row between">${t.controls}</div>`:''}</article>`).join('')}</div>
+    ${!visible.length?`<div class="card stack"><p>No lessons waiting for review. Coach a revision to see a suggested principle.</p><div>${btn('compare','Go to Compare →','','dark')}</div></div>`:''}
+    <p class="hint">Examples only. Your approvals last until you reload or close this page.</p>`;
+}
+
+function methods(){
+  dialog('How the strategists think',`<p>In Margin, I give two AI strategists the same brief. Each gets a different job and its own coaching.</p>
+    <div><div class="roleintro">${role(0)}</div><p>Find the decision people make today. What makes their current workaround worth keeping? Change something at the moment they choose.</p></div>
+    <div><div class="roleintro">${role(1)}</div><p>Ask what the choice says about someone. Look for a convention they’re following and borrow an idea from another field that could change it.</p></div>
+    <div class="dialog-note">Both have to say what evidence would change their mind. I decide which lessons deserve a place in the notebook.</div>
+    ${btn('close','Back to the brief','','dark')}`);
+}
+function help(){
+  dialog('Inside Margin',`<p>I built Margin to see how two AI strategists approach the same problem, give them feedback and keep a notebook of the lessons worth using again.</p>
+    <div class="dialog-note"><h3>Try a comparison</h3><p>Choose a brief and select <b>Brief both</b>. Read the answers, pick a coaching note and select <b>Revise both</b>. Approve a principle to see it applied to another brief.</p></div>
+    <p>This is a replay of Team mode. The briefs are fictional and every answer is prewritten. No prompts are sent to an AI service.</p>
+    <small>History, highlights and approvals are temporary. Reloading starts a fresh replay.</small>
+    ${btn('close','Got it','','dark')}`);
+}
+function selectButton(b,which){
+  for(const button of b.parentNode.querySelectorAll('button')){
+    const on=Number(button.dataset.arg)===which;
+    button.setAttribute('aria-pressed',String(on));button.classList.toggle('selected',on);
+  }
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-do]');if(!b)return;
+  const arg=b.dataset.arg,k=Number(arg),action=b.dataset.do;
+  switch(action){
+    case 'compare':case 'principles':case 'history':
+      view=action;if(view==='principles')filter='All';render();break;
+    case 'home':home();break;
+    case 'reuse':home(chosen,carry);break;
+    case 'brief':home(k);break;
+    case 'start':start();break;
+    case 'guidance':guidance();break;
+    case 'apply':{
+      const input=panel.querySelector('input:checked');
+      if(input)carry=input.value===''?null:Number(input.value);
+      render('[data-do="guidance"]');break;
+    }
+    case 'removeCarry':carry=null;render('[data-do="guidance"]');break;
+    case 'methods':methods();break;
+    case 'help':help();break;
+    case 'close':panel.close();break;
+    case 'copy':copyAnswer(k);break;
+    case 'highlight':highlight(k);break;
+    case 'wide':wide=!wide;render('[data-do="wide"]');break;
+    case 'verdict':
+      current.verdict=current.verdict===k?null:k;selectButton(b,current.verdict);break;
+    case 'feedback':
+      pick=k;current.choice=k;selectButton(b,k);$('#note').textContent=cases[chosen].routes[k].note;break;
+    case 'revise':case 'revision':
+      if(action==='revision')pick=k;
+      if(!current.seen.includes(pick))current.seen.push(pick);
+      current.choice=pick;current.round=round=1;render();break;
+    case 'original':case 'recoach':
+      current.round=round=0;render(action==='recoach'?'#coach':'');break;
+    case 'approve':
+      approved.add(k);
+      if(view==='principles'&&filter==='Review')filter='All';
+      render(`[data-do="use"][data-arg="${k}"]`);break;
+    case 'use':home(nextId(k),k);break;
+    case 'filter':filter=['All','Approved','Review'][k];render(`[data-do="filter"][data-arg="${k}"]`);break;
+    case 'source':openRecord(...arg.split('-').map(Number));break;
+    case 'record':openRecord(k);break;
+    case 'jump':$('#coach').focus();$('#coach').scrollIntoView({block:'center'});break;
+  }
+});
+document.addEventListener('keydown',e=>{
+  if(!panel.open&&view==='compare'&&!current&&(e.metaKey||e.ctrlKey)&&e.key==='Enter'){
+    e.preventDefault();start();
+  }
+});
+panel.addEventListener('click',e=>{
+  if(e.target!==panel)return;
+  const r=panel.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)panel.close();
+});
+render();
+})();
+</script>
+</body>
+</html>

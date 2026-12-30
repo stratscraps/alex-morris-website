@@ -1,6 +1,15 @@
 {
   "items": [
     {
+      "name": "Margin · Interactive replay",
+      "url": "/margin/",
+      "description": "I built myself a small AI strategy department. Two strategists with different ways of thinking, a shared notebook, and an increasingly long list of things I’ve told them never to do again.",
+      "image": "/works/photos/chimps-on-sofa.webp",
+      "alt": "Two chimpanzees in wigs laughing on a sofa with teacups",
+      "preview": "/works/previews/chimps-on-sofa.webp",
+      "imageSource": "https://www.are.na/block/16334929"
+    },
+    {
       "name": "The Permission Line",
       "url": "/permission-line/",
       "description": "Vandalism or gift? Sort 24 things people did to a street, then see the rule you follow.",
