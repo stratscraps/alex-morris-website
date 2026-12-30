@@ -163,6 +163,11 @@ const { pageTitle, pageSubtitle, pageDescription, sections } = privateWorksData;
     color: inherit;
   }
 
+  /* The shared 500px cap cuts off the end of the client list. */
+  #clients.open {
+    max-height: 2000px;
+  }
+
   .client-list {
     list-style: none;
     padding: 0;

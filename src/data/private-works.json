@@ -7,6 +7,8 @@
       "id": "clients",
       "title": "Past Clients",
       "clients": [
+        { "name": "OpenAI", "description": "Campaign Strategy, Partnerships" },
+        { "name": "Docusign", "description": "Brand Strategy, Creative Briefing" },
         { "name": "Hinge", "description": "GTM Campaign Strategy, Brand Campaign Ideation" },
         { "name": "Upwork", "description": "GTM Strategy" },
         { "name": "Stink Studios", "description": "Pitch Support" },
