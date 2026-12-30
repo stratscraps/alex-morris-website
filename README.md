@@ -155,7 +155,7 @@ archive keeps working whatever happens to Substack.
 
 ### How visitors find things
 
-- **Start here** lists the six most-liked issues. The daily sync keeps
+- **Start here** lists the six most-liked issues. The monthly sync keeps
   `src/data/writing-popular.json` current.
 - **Browse by theme** comes from `src/data/writing-themes.json`, a copy of the themes and
   pieces on stratscraps.net. It is edited by hand: the sync does not sort new issues into
@@ -166,7 +166,7 @@ archive keeps working whatever happens to Substack.
 
 ### Keeping it in sync
 
-A scheduled Claude task, "Sync STRAT_SCRAPS archive", runs once a day. It copies any
+A scheduled Claude task, "Sync STRAT_SCRAPS archive", runs on the 1st of each month. It copies any
 new issue, re-checks the five newest for edits, builds and verifies the site, and pushes
 to `main`, which triggers the normal deploy. Pause or edit it in Claude's scheduled tasks.
 
