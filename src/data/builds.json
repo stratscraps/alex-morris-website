@@ -75,7 +75,7 @@
     {
       "name": "scrap.cards",
       "url": "https://scrap.cards/",
-      "description": "One-line thoughts to flip through at random.",
+      "description": "One-line thoughts to flip through at random. It's meant as a digital version of my notecard box.",
       "image": "/works/photos/crowded-die.webp",
       "alt": "A die with its dots crowded onto one side",
       "preview": "/works/previews/crowded-die.webp",
@@ -84,7 +84,7 @@
     {
       "name": "WRKFLW",
       "url": "https://wrkflw-strategy.netlify.app/",
-      "description": "A deep prompt builder for writing briefs.",
+      "description": "A deep prompt builder for writing briefs. The first thing I built while learning to use Claude Code better.",
       "image": "/works/photos/tangled-road-sign.webp",
       "alt": "A road sign showing an impossibly tangled junction",
       "preview": "/works/previews/tangled-road-sign.webp",
@@ -102,7 +102,7 @@
     {
       "name": "Ad Creation Toolbox",
       "url": "https://stratscraps-ad-toolbox.netlify.app/",
-      "description": "36 tools for making ads. Built on Shlomo Genchin's original.",
+      "description": "36 tools for making ads. I couldn't be bothered to type in each url one at a time, so I made it into a website. Built on Shlomo Genchin's original.",
       "image": "/works/photos/fishing-lures.webp",
       "alt": "Rows of fishing lures",
       "preview": "/works/previews/fishing-lures.webp",
@@ -120,7 +120,7 @@
     {
       "name": "Creatives on Strategists",
       "url": "https://creativeonstrategy.stratscraps.net/",
-      "description": "What 106 agency people (mostly creatives) think about strategy.",
+      "description": "What 106 agency people (mostly creatives) think about strategy. I ask every new creative team I work with to fill it out.",
       "image": "/works/photos/banana-and-knife.webp",
       "alt": "One hand points a banana, another points a knife",
       "preview": "/works/previews/banana-and-knife.webp",
